@@ -10,8 +10,11 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="wrap footer-in">
-        <img src="/logo.svg" alt="" width="72" height="72" />
-        <span className="brand-name">{BRAND}</span>
+        <span className="lockup" aria-label={BRAND}>
+          <small>Private Chef</small>
+          <b>Robert Drążewski Abad</b>
+          <small className="est">Est. Mendoza 2026</small>
+        </span>
         <span>{t('footer.note')}</span>
         {canInstall && <button type="button" className="btn sm" onClick={install}>{t('footer.install')}</button>}
         <Link to="/admin" className="footer-admin"><Icon name="lock" />{t('footer.admin')}</Link>

@@ -10,8 +10,11 @@ export default function Header() {
     <header className="site">
       <div className="wrap">
         <Link to="/" className="brand" aria-label={BRAND}>
-          <img src="/logo.svg" alt="" width="84" height="84" />
-          <span><small>Private Chef</small>Robert Drążewski Abad</span>
+          <span className="lockup">
+            <small>Private Chef</small>
+            <b>Robert Drążewski Abad</b>
+            <small className="est">Est. Mendoza 2026</small>
+          </span>
         </Link>
         <nav className="nav" aria-label="principal">
           {LINKS.map((k) => (
