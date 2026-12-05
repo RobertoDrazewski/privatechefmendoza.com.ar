@@ -1,3 +1,4 @@
+import { store } from './db.js';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import express from 'express';
@@ -33,6 +34,12 @@ app.use((err, _req, res, _next) => {
   console.error(err);
   res.status(500).json({ error: 'server' });
 });
+
+// Las reservas que quedaron sin pagar (el cliente vio el precio y se fue) se marcan «Rechazada» al día siguiente.
+const STALE_MS = 24 * 60 * 60 * 1000;
+const sweep = () => { try { store.rejectStale(STALE_MS); } catch (e) { console.error('sweep', e.message); } };
+sweep();
+setInterval(sweep, 60 * 60 * 1000).unref();
 
 app.listen(env.port, () => {
   console.log(`API lista en http://localhost:${env.port}`);

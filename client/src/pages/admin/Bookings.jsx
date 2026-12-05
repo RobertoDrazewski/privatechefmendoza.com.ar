@@ -5,7 +5,7 @@ import { admin, hours, money } from '../../lib/adminApi.js';
 import { downloadPurchaseList } from '../../lib/purchasePdf.js';
 import { useLoad } from './hooks.jsx';
 
-const STATUS = { pending: 'Pendiente', paid: 'Pagada', done: 'Realizada', cancelled: 'Cancelada' };
+const STATUS = { paid: 'Pagada', pending: 'Sin pagar', done: 'Realizada', rejected: 'Rechazada', cancelled: 'Cancelada' };
 const FORMAT = { menu: 'Menú', grill: 'Parrilla', diet: 'Dieta médica', fridge: 'Con los productos del cliente' };
 const LABEL = { vegano: 'vegano', vegetariano: 'vegetariano', carne: 'carne', pescado: 'pescado', lactosa: 'sin lactosa', gluten: 'sin gluten', full: 'sin restricciones' };
 const counts = (o = {}) => Object.entries(o).filter(([, n]) => n).map(([k, n]) => `${n} ${LABEL[k]}`).join(', ');
@@ -13,17 +13,41 @@ const load = () => Promise.all([admin.bookings(), admin.blocks(), admin.catalog(
 
 export default function Bookings() {
   const { data, reload } = useLoad(load);
-  const [filter, setFilter] = useState('all');
+  const [filter, setFilter] = useState('paid');
+  const [editing, setEditing] = useState(null); // { code, date, slot, name, phone, email, address, allergies }
+  const [err, setErr] = useState('');
   const [block, setBlock] = useState({ date: '', slot: 'all' }); // se bloquea el día completo
   if (!data) return null;
   const [bookings, blocks, catalog, costs] = data;
   const list = bookings.filter((b) => filter === 'all' || b.status === filter);
+  const unpaid = bookings.filter((b) => b.status === 'pending').length;
+
+  const setStatus = async (code, status) => { await admin.setStatus(code, status); reload(); };
+  const remove = async (b) => {
+    if (!window.confirm(`¿Eliminar la reserva de ${b.client.name} (${b.code})? No se puede deshacer.`)) return;
+    await admin.delBooking(b.code);
+    reload();
+  };
+  const startEdit = (b) => { setErr(''); setEditing({ code: b.code, date: b.date, slot: slotTime(b.slot), ...b.client }); };
+  const saveEdit = async (e) => {
+    e.preventDefault();
+    const { code, date, slot, name, email, phone, address, allergies } = editing;
+    try {
+      await admin.editBooking(code, { date, slot, client: { name, email, phone, address, allergies: allergies || '' } });
+      setEditing(null);
+      reload();
+    } catch { setErr('Revisá los datos: nombre, email, teléfono y dirección son obligatorios.'); }
+  };
+  const field = (k, label, type = 'text') => (
+    <label className="field"><span>{label}</span>
+      <input type={type} value={editing[k] ?? ''} onChange={(e) => setEditing({ ...editing, [k]: e.target.value })} required={k !== 'allergies'} /></label>
+  );
 
   return (
     <section className="admin-sec">
       <div className="tabs">
-        {['all', ...Object.keys(STATUS)].map((k) => (
-          <button key={k} aria-pressed={filter === k} onClick={() => setFilter(k)}>{k === 'all' ? 'Todas' : STATUS[k]}</button>
+        {[...Object.keys(STATUS), 'all'].map((k) => (
+          <button key={k} aria-pressed={filter === k} onClick={() => setFilter(k)}>{k === 'all' ? 'Todas' : STATUS[k]}{k === 'pending' && unpaid ? ` (${unpaid})` : ''}</button>
         ))}
       </div>
 
@@ -57,11 +81,32 @@ export default function Bookings() {
                 <span>{money(q.total, q.currency)} <small className="mute">({b.code})</small></span>
                 <span className="inline-form">
                   {shop && <button className="btn sm" onClick={() => downloadPurchaseList(b, catalog, costs)}>Lista de compras</button>}
-                  <select value={b.status} onChange={async (e) => { await admin.setStatus(b.code, e.target.value); reload(); }}>
+                  <select value={b.status} onChange={(e) => setStatus(b.code, e.target.value)}>
                     {Object.entries(STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                   </select>
                 </span>
               </div>
+              <div className="inline-form">
+                {b.status === 'pending' && <button className="btn sm" onClick={() => setStatus(b.code, 'rejected')}>Rechazar</button>}
+                <button className="btn sm" onClick={() => startEdit(b)}>Editar</button>
+                <button className="btn sm danger" onClick={() => remove(b)}>Eliminar</button>
+              </div>
+              {editing?.code === b.code && (
+                <form className="stack" onSubmit={saveEdit}>
+                  {field('date', 'Fecha', 'date')}
+                  {field('slot', 'Hora', 'time')}
+                  {field('name', 'Nombre')}
+                  {field('email', 'Email', 'email')}
+                  {field('phone', 'Teléfono')}
+                  {field('address', 'Dirección')}
+                  {field('allergies', 'Alergias o restricciones')}
+                  {err && <p className="notice">{err}</p>}
+                  <div className="inline-form">
+                    <button className="btn gold sm">Guardar</button>
+                    <button type="button" className="btn sm" onClick={() => setEditing(null)}>Cancelar</button>
+                  </div>
+                </form>
+              )}
             </article>
           );
         })}

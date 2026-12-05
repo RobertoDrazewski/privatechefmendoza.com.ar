@@ -232,7 +232,7 @@ input[type='date'], input[type='number'], input[type='password'] { min-height: 4
 .link:disabled { opacity: 0.35; cursor: default; }
 .badge { padding: 3px 12px; border-radius: 999px; font-size: 0.78rem; border: 1px solid var(--line); }
 .badge.paid, .badge.done { color: #9fd8a8; border-color: rgba(159, 216, 168, 0.4); }
-.badge.cancelled { color: var(--danger); border-color: rgba(224, 138, 122, 0.4); }
+.badge.cancelled, .badge.rejected { color: var(--danger); border-color: rgba(224, 138, 122, 0.4); }
 .plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .fees { display: grid; gap: 14px; }
 .fee-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
@@ -511,3 +511,4 @@ html { scroll-padding-top: 96px; }
   .creds li + li { border-top: 1px solid var(--line); }
   .ref-block { padding: 2px 18px; }
 }
+.btn.danger { color: var(--danger); border-color: rgba(224, 138, 122, 0.4); }

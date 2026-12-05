@@ -12,7 +12,7 @@ db.exec(`
   CREATE TABLE IF NOT EXISTS bookings (
     id INTEGER PRIMARY KEY,
     code TEXT NOT NULL UNIQUE,
-    status TEXT NOT NULL DEFAULT 'pending',   -- pending | paid | done | cancelled
+    status TEXT NOT NULL DEFAULT 'pending',   -- pending | paid | done | cancelled | rejected
     hold_until INTEGER NOT NULL,
     date TEXT NOT NULL,
     slot TEXT NOT NULL,
@@ -86,6 +86,10 @@ const q = {
   creditsUsed: db.prepare(`SELECT COUNT(*) AS n FROM bookings WHERE json_extract(client, '$.email') = ? AND credit_used = 1
     AND (status IN ('paid', 'done') OR (status = 'pending' AND hold_until > ?))`),
   setStatus: db.prepare('UPDATE bookings SET status = ? WHERE code = ?'),
+  delReviewOf: db.prepare('DELETE FROM reviews WHERE booking_id = (SELECT id FROM bookings WHERE code = ?)'),
+  delBooking: db.prepare('DELETE FROM bookings WHERE code = ?'),
+  editBooking: db.prepare('UPDATE bookings SET date = ?, slot = ?, client = ? WHERE code = ?'),
+  rejectStale: db.prepare("UPDATE bookings SET status = 'rejected' WHERE status = 'pending' AND hold_until < ?"),
   getSetting: db.prepare('SELECT value FROM settings WHERE key = ?'),
   putSetting: db.prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value'),
   delSetting: db.prepare('DELETE FROM settings WHERE key = ?'),
@@ -122,6 +126,10 @@ export const store = {
   paidByEmail: (email) => q.paidByEmail.get(email).n,
   creditsAvailable: (email) => q.creditsEarned.get(email).n - q.creditsUsed.get(email, Date.now()).n,
   setStatus: (code, status) => q.setStatus.run(status, code),
+  delBooking: (code) => { q.delReviewOf.run(code); q.delBooking.run(code); },
+  editBooking: (code, date, slot, client) => q.editBooking.run(date, slot, JSON.stringify(client), code),
+  /** Reservas que nunca se pagaron y cuya espera ya venció pasan a «Rechazada». */
+  rejectStale: (olderThanMs) => Number(q.rejectStale.run(Date.now() - olderThanMs).changes),
   getSetting: (key) => { const r = q.getSetting.get(key); return r ? JSON.parse(r.value) : null; },
   putSetting: (key, value) => q.putSetting.run(key, JSON.stringify(value)),
   delSetting: (key) => q.delSetting.run(key),

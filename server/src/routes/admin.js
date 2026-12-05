@@ -3,7 +3,8 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { env } from '../config.js';
 import { store } from '../db.js';
-import { isoDate } from '../validation.js';
+import { isoDate, clientSchema } from '../validation.js';
+import { TIME_RE } from '../../../shared/constants.js';
 import { DEFAULT_PRICING, getPricing, simulate } from '../pricing.js';
 import { DEFAULT_CATALOG } from '../../../shared/catalog.js';
 import { DEFAULT_DISHINFO, publicInfo } from '../../../shared/dishinfo.js';
@@ -44,8 +45,20 @@ router.get('/bookings', (_req, res) => {
   }));
 });
 router.patch('/bookings/:code', (req, res) => {
-  const { status } = z.object({ status: z.enum(['pending', 'paid', 'done', 'cancelled']) }).parse(req.body);
+  const { status } = z.object({ status: z.enum(['pending', 'paid', 'done', 'cancelled', 'rejected']) }).parse(req.body);
   store.setStatus(req.params.code.toUpperCase(), status);
+  ok(res);
+});
+router.put('/bookings/:code', (req, res) => {
+  const code = req.params.code.toUpperCase();
+  const b = store.bookingByCode(code);
+  if (!b) return res.status(404).json({ error: 'not_found' });
+  const body = z.object({ date: isoDate, slot: z.string().regex(TIME_RE), client: clientSchema }).parse(req.body);
+  store.editBooking(code, body.date, body.slot, { ...b.client, ...body.client });
+  ok(res);
+});
+router.delete('/bookings/:code', (req, res) => {
+  store.delBooking(req.params.code.toUpperCase());
   ok(res);
 });
 router.get('/blocks', (_req, res) => res.json(store.allBlocks()));
@@ -58,7 +71,7 @@ router.get('/clients', (_req, res) => {
   for (const b of store.allBookings()) {
     const key = String(b.client.email || '').toLowerCase();
     const c = map.get(key) || { email: key, name: b.client.name, phone: b.client.phone, bookings: 0, spent: 0, last: '' };
-    c.bookings += b.status === 'cancelled' || b.status === 'pending' ? 0 : 1;
+    c.bookings += received(b) ? 1 : 0;
     c.spent += received(b);
     if (b.date > c.last) c.last = b.date;
     map.set(key, c);
@@ -86,7 +99,7 @@ router.get('/accounting', (_req, res) => {
   const income = rows.reduce((a, r) => a + r.income, 0);
   const expenses = rows.reduce((a, r) => a + r.expenses, 0);
   const all = store.allBookings();
-  const pending = all.filter((b) => b.status === 'pending').reduce((a, b) => a + b.quote.total, 0);
+  const pending = all.filter((b) => b.status === 'pending' && b.hold_until > Date.now()).reduce((a, b) => a + b.quote.total, 0);
   // Productos estimados de los servicios cobrados, a los precios de compra vigentes.
   const catalog = getBase();
   const { prices } = getCosts();

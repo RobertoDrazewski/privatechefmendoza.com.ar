@@ -23,7 +23,7 @@ const selectionSchema = z
 export const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const slotId = z.string().regex(TIME_RE);
 
-const client = z.object({
+export const clientSchema = z.object({
   name: z.string().trim().min(2).max(80),
   email: z.string().trim().toLowerCase().email().max(120),
   phone: z.string().trim().min(6).max(30),
@@ -44,7 +44,7 @@ export const quoteSchema = z.object({
 export const bookingSchema = quoteSchema.omit({ email: true }).extend({
   date: isoDate,
   slot: slotId,
-  client,
+  client: clientSchema,
   accepts: z.literal(true),
   utensils: z.literal(true),
 });
