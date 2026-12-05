@@ -3,6 +3,7 @@ import { WINES } from '@shared/wines.js';
 import { useCatalog } from '../../catalog.jsx';
 import { useT } from '../../i18n/index.jsx';
 import { Card } from '../ui.jsx';
+import Carousel from '../Carousel.jsx';
 
 export default function Wines() {
   const { t, lang } = useT();
@@ -14,7 +15,7 @@ export default function Wines() {
         <h2>{t('wines.title')}</h2>
         <p className="lead">{t('wines.sub')}</p>
       </div>
-      <div className="grid wine-grid hs">
+      <Carousel className="grid wine-grid">
         {WINES.map((w) => {
           const label = catalog.wines?.[w.id]?.label;
           return (
@@ -24,7 +25,7 @@ export default function Wines() {
             </Card>
           );
         })}
-      </div>
+      </Carousel>
       <p className="note">{t('wines.note')}</p>
     </section>
   );

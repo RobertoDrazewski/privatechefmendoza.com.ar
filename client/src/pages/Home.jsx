@@ -5,7 +5,6 @@ import Wines from '../components/home/Wines.jsx';
 import How from '../components/home/How.jsx';
 import Special from '../components/home/Special.jsx';
 import Referral from '../components/home/Referral.jsx';
-import Reviews from '../components/home/Reviews.jsx';
 import Contact from '../components/home/Contact.jsx';
 
 export default function Home() {
@@ -18,7 +17,6 @@ export default function Home() {
       <How />
       <Special />
       <Referral />
-      <Reviews />
       <Contact />
     </main>
   );

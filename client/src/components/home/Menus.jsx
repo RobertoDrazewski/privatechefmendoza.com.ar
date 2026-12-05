@@ -6,6 +6,7 @@ import { pairWine, wineById } from '@shared/wines.js';
 import { useCatalog } from '../../catalog.jsx';
 import { useT } from '../../i18n/index.jsx';
 import Icon from '../Icon.jsx';
+import Carousel from '../Carousel.jsx';
 import { DESSERT_ICON, DishPhoto, LINE_ICON, SeasonTabs } from '../ui.jsx';
 
 export default function Menus() {
@@ -31,7 +32,7 @@ export default function Menus() {
       {groups.map(([course, title, keys, label]) => (
         <div key={course} className="menu-group">
           <h3 className="group-title">{t(title)}</h3>
-          <div className="dish-grid hs">
+          <Carousel className="dish-grid">
             {keys.map((key) => {
               const [tag, icon] = label(key);
               const dish = menu[course][key];
@@ -50,7 +51,7 @@ export default function Menus() {
                 </article>
               );
             })}
-          </div>
+          </Carousel>
         </div>
       ))}
       <p className="note kcal-note">{t('menus.kcal.note')}</p>

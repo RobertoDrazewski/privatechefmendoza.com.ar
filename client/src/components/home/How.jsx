@@ -18,7 +18,7 @@ export default function How() {
         <h2>{t('how.title')}</h2>
         <p className="lead">{t('how.sub')}</p>
       </div>
-      <div className="grid two hs">
+      <div className="grid three">
         {ITEMS.map(([key, icon]) => (
           <Card key={key} icon={icon} title={t(`how.${key}.t`)}>
             <p>{t(`how.${key}.d`)}</p>

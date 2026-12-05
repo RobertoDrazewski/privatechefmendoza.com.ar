@@ -25,7 +25,7 @@ export default function Hero() {
           <img src="/chef.jpg" alt={BRAND} width="1100" height="1100" fetchpriority="high" />
         </figure>
       </section>
-      <ul className="wrap creds hs">
+      <ul className="wrap creds">
         {CREDENTIALS.map(([key, icon]) => (
           <li key={key}>
             <span className="ico"><Icon name={icon} /></span>

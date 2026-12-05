@@ -106,6 +106,7 @@ export default {
   'rv.thanks': 'Muchas gracias. Su opinión ya fue publicada.',
 
   'err.slot_taken': 'Esa fecha acaba de ser reservada. Le ruego que elija otro día.', 'err.date': 'La fecha no es válida.', 'err.season': 'La fecha no corresponde a la estación de su menú.',
+  'car.prev': 'Anterior', 'car.next': 'Siguiente',
   'err.captcha': 'No pudimos verificar que no es un robot. Por favor, inténtelo nuevamente.',
   'err.generic': 'No fue posible completar la operación. Por favor, inténtelo nuevamente.', 'err.not_client': 'No encontramos un servicio abonado con ese código y correo electrónico.',
   'err.too_early': 'Podrá dejar su opinión una vez realizado el servicio.', 'err.already': 'Ya registró su opinión para este servicio. Muchas gracias.',

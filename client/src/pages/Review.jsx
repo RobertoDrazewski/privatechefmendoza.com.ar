@@ -30,7 +30,7 @@ export default function Review() {
       <main className="narrow reserve">
         <section className="panel">
           <h2 className="ok">{t('rv.thanks')}</h2>
-          <Link to="/#reviews" className="btn">{t('nav.reviews')}</Link>
+          <Link to="/" className="btn">{t('nav.back')}</Link>
         </section>
       </main>
     );

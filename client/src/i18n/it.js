@@ -103,6 +103,7 @@ export default {
   'rv.thanks': 'Grazie di cuore. La Sua opinione è stata pubblicata.',
 
   'err.slot_taken': 'Quella data è appena stata prenotata. La prego di sceglierne un’altra.', 'err.date': 'La data non è valida.', 'err.season': 'La data non corrisponde alla stagione del Suo menù.',
+  'car.prev': 'Precedente', 'car.next': 'Successivo',
   'err.captcha': 'Non è stato possibile verificare che non è un robot. La preghiamo di riprovare.',
   'err.generic': 'Non è stato possibile completare l’operazione. La preghiamo di riprovare.', 'err.not_client': 'Non abbiamo trovato un servizio pagato con quel codice e quell’e-mail.',
   'err.too_early': 'Potrà lasciare la Sua opinione dopo il servizio.', 'err.already': 'Ha già lasciato un’opinione per questo servizio. Grazie.',

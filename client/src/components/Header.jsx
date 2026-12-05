@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { BRAND } from '@shared/constants.js';
 import { LANGS, useT } from '../i18n/index.jsx';
 
-const LINKS = ['menus', 'grill', 'wines', 'how', 'special', 'reviews', 'contact'];
+const LINKS = ['menus', 'grill', 'wines', 'how', 'special', 'contact'];
 
 export default function Header() {
   const { t, lang, setLang } = useT();

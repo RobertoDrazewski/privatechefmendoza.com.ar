@@ -99,6 +99,7 @@ export default {
   'rv.text': 'Your review', 'rv.name': 'Name to display', 'rv.send': 'Publish review', 'rv.thanks': 'Thank you very much. Your review has been published.',
 
   'err.slot_taken': 'That date has just been booked. Please choose another day.', 'err.date': 'The date is not valid.', 'err.season': 'The date does not fall within the season of your menu.',
+  'car.prev': 'Previous', 'car.next': 'Next',
   'err.captcha': 'We could not verify that you are not a robot. Please try again.',
   'err.generic': 'We were unable to complete the operation. Please try again.', 'err.not_client': 'We could not find a paid service with that code and email address.',
   'err.too_early': 'You may leave your review once the service has taken place.', 'err.already': 'You have already left a review for this service. Thank you.',
