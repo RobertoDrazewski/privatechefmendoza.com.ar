@@ -1,0 +1,23 @@
+import { store } from './db.js';
+import { DEFAULT_CATALOG } from '../../shared/catalog.js';
+import { mergeCosts } from '../../shared/costs.js';
+import { mergeInfo, publicInfo } from '../../shared/dishinfo.js';
+
+/** Menús e ingredientes vigentes (panel de administración o de fábrica). */
+export function getBase() {
+  const saved = store.getSetting('catalog');
+  return { menus: saved?.menus || DEFAULT_CATALOG.menus, ingredients: saved?.ingredients || DEFAULT_CATALOG.ingredients };
+}
+
+/** Fichas de los platos: descripción, tiempos y receta. */
+export const getInfo = () => mergeInfo(store.getSetting('dishinfo'));
+
+/** Catálogo público: menús, ingredientes y fichas sin la receta. */
+export function getCatalog() {
+  const { kcal, wines } = getCosts();
+  // Del vino solo se publica la etiqueta; costo y precio quedan en el panel hasta el último paso de la reserva.
+  return { ...getBase(), info: publicInfo(getInfo()), kcal, wines: Object.fromEntries(Object.entries(wines).map(([id, w]) => [id, { label: w.label }])) };
+}
+
+/** Precios de compra, calorías propias y proveedores. */
+export const getCosts = () => mergeCosts(store.getSetting('costs'));

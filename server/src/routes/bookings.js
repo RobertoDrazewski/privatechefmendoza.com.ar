@@ -1,0 +1,65 @@
+import { Router } from 'express';
+import rateLimit from 'express-rate-limit';
+import { codeSchema, bookingSchema, quoteSchema } from '../validation.js';
+import { newCode, store } from '../db.js';
+import { quote } from '../pricing.js';
+import { bookingError, newHold } from '../services/booking.js';
+import { discountFor } from '../services/referral.js';
+
+const router = Router();
+const writeLimit = rateLimit({ windowMs: 60 * 60 * 1000, limit: 30, standardHeaders: true, legacyHeaders: false });
+
+// Presupuesto: el precio aparece recién en el último paso.
+router.post('/quote', (req, res) => {
+  const { selection, zone, email, referral } = quoteSchema.parse(req.body);
+  const d = discountFor(email, referral);
+  const q = quote(selection, zone, d.pct);
+  if (!q) return res.status(400).json({ error: 'zone' });
+  res.json({ ...q, discountReason: d.reason, referralInvalid: d.referralInvalid });
+});
+
+router.post('/', writeLimit, (req, res) => {
+  const { selection, zone, date, slot, client, referral } = bookingSchema.parse(req.body); // `utensils` ya fue validado
+  const d = discountFor(client.email, referral);
+  const q = quote(selection, zone, d.pct);
+  if (!q) return res.status(400).json({ error: 'zone' });
+  const error = bookingError(date, selection);
+  if (error) return res.status(409).json({ error });
+
+  const code = newCode();
+  store.insertBooking({
+    code,
+    hold_until: newHold(),
+    date,
+    slot,
+    zone,
+    persons: selection.persons,
+    format: selection.format,
+    selection: JSON.stringify(selection),
+    client: JSON.stringify({ ...client, utensils: true }),
+    quote: JSON.stringify(q),
+    referrer: d.reason === 'referred' ? d.referrer : null,
+    credit_used: d.reason === 'credit' ? 1 : 0,
+    created_at: Date.now(),
+  });
+  res.status(201).json({ code, quote: q });
+});
+
+router.get('/:code', (req, res) => {
+  const { code } = codeSchema.parse(req.params);
+  const b = store.bookingByCode(code);
+  if (!b) return res.status(404).json({ error: 'not_found' });
+  res.json({
+    code: b.code,
+    status: b.status,
+    date: b.date,
+    slot: b.slot,
+    persons: b.persons,
+    format: b.format,
+    selection: b.selection,
+    quote: b.quote,
+    name: b.client.name,
+  });
+});
+
+export default router;

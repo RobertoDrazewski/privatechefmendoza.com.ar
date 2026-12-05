@@ -1,0 +1,141 @@
+import { useState } from 'react';
+import { DESSERTS, LINES, sum } from '@shared/constants.js';
+import { IDX } from '@shared/ingredients.js';
+import { CUTS, GRILL_TARGET_G } from '@shared/grill.js';
+import { useCatalog } from '../../catalog.jsx';
+import { useT } from '../../i18n/index.jsx';
+import Icon from '../Icon.jsx';
+import { WINES, WINE_MAX, recommendWines, wineById } from '@shared/wines.js';
+import { Counter, DESSERT_ICON, LINE_ICON, SeasonTabs } from '../ui.jsx';
+
+/** Reparte los comensales entre opciones (platos o postres). */
+function Allocation({ title, items, group, b }) {
+  const { t } = useT();
+  const { s, dispatch } = b;
+  const used = sum(s[group]);
+  return (
+    <div className="alloc">
+      <p className="label">{title}</p>
+      <p className="note" aria-live="polite">{t('choose.assigned', { a: used, b: s.persons })}</p>
+      <div className="alloc-rows hs">
+      {items.map((it) => (
+        <div key={it.key} className="alloc-row">
+          <span className="ico"><Icon name={it.icon} /></span>
+          <span>
+            <p><strong>{it.title}</strong></p>
+            <p className="sub">{it.sub}</p>
+          </span>
+          <Counter value={s[group][it.key] || 0} max={s.persons} label={it.title} onChange={(v) => dispatch({ type: 'count', group, key: it.key, value: v })} />
+        </div>
+      ))}
+      </div>
+    </div>
+  );
+}
+
+/** Vinos de Mendoza opcionales: primero los recomendados por el chef para la selección, luego toda la carta. */
+function WinePicker({ b }) {
+  const { t, lang } = useT();
+  const { s, dispatch, selection } = b;
+  const catalog = useCatalog();
+  const [all, setAll] = useState(false);
+  const i = IDX[lang];
+  const rec = recommendWines(selection);
+  const rest = WINES.filter((w) => !rec.includes(w.id));
+  const row = (id, recommended) => {
+    const w = wineById(id);
+    const label = catalog.wines?.[id]?.label;
+    return (
+      <div className="alloc-row" key={id}>
+        <span className="ico"><Icon name="wine" /></span>
+        <span>
+          <p><strong>{w.n[i]}</strong>{recommended && <small className="tag-rec">{t('choose.wines.rec')}</small>}</p>
+          <p className="sub">{w.z[i]}{label ? ` · ${label}` : ''}</p>
+          <p className="sub">{w.d[i]}</p>
+        </span>
+        <Counter value={s.wines[id] || 0} max={WINE_MAX} label={w.n[i]} onChange={(v) => dispatch({ type: 'wine', key: id, value: v })} />
+      </div>
+    );
+  };
+  return (
+    <div className="alloc">
+      <p className="label">{t('choose.wines.t')}</p>
+      <p className="note">{t('choose.wines.hint')}</p>
+      <div className="alloc-rows hs">
+        {rec.map((id) => row(id, true))}
+        {all && rest.map((w) => row(w.id, false))}
+      </div>
+      {rest.length > 0 && (
+        <button type="button" className="link" onClick={() => setAll(!all)}>{all ? t('choose.wines.hide') : t('choose.wines.all')}</button>
+      )}
+    </div>
+  );
+}
+
+export default function StepChoose({ b }) {
+  const { t, lang } = useT();
+  const { s, dispatch } = b;
+  const catalog = useCatalog();
+  const menu = catalog.menus[s.season];
+  const name = (d) => d.n[IDX[lang]];
+
+  const dessertItems = DESSERTS.map((d) => ({ key: d, icon: DESSERT_ICON[d], title: t(`dessert.${d}`), sub: name(menu.pos[d]) }));
+
+  if (s.format === 'diet' || s.format === 'fridge') {
+    return (
+      <>
+        <h2>{t(`choose.${s.format}.t`)}</h2>
+        <label className="field">
+          <textarea value={s.notes} placeholder={t(`choose.${s.format}.ph`)} onChange={(e) => dispatch({ type: 'patch', patch: { notes: e.target.value } })} />
+          <p className="note">{t(`choose.${s.format}.hint`)}</p>
+        </label>
+        {s.format === 'fridge' && <WinePicker b={b} />}
+      </>
+    );
+  }
+
+  return (
+    <>
+      <h2>{t(`format.${s.format}.t`)}</h2>
+      <div>
+        <p className="label" style={{ marginBottom: 10 }}>{t('choose.season')}</p>
+        <SeasonTabs value={s.season} onChange={(v) => dispatch({ type: 'season', value: v })} />
+      </div>
+
+      {s.format === 'menu' && (
+        <>
+          <Allocation
+            title={t('choose.starters')}
+            group="starters"
+            b={b}
+            items={LINES.map((l) => ({ key: l, icon: LINE_ICON[l], title: t(`line.${l}`), sub: name(menu.ent[l]) }))}
+          />
+          <Allocation
+            title={t('choose.mains')}
+            group="lines"
+            b={b}
+            items={LINES.map((l) => ({ key: l, icon: LINE_ICON[l], title: t(`line.${l}`), sub: name(menu.main[l]) }))}
+          />
+        </>
+      )}
+
+      {s.format === 'grill' && (
+        <div className="field">
+          <span>{t('choose.cuts')}</span>
+          <div className="chips">
+            {CUTS.map((c) => (
+              <button key={c.key} type="button" className="chip" aria-pressed={s.cuts.includes(c.key)} onClick={() => dispatch({ type: 'cut', key: c.key })}>
+                <Icon name={s.cuts.includes(c.key) ? 'check' : 'flame'} />{catalog.ingredients[c.key][IDX[lang]]}
+              </button>
+            ))}
+          </div>
+          <p className="note">{t('choose.cuts.note', { g: GRILL_TARGET_G })}</p>
+          <p className="note">{t('choose.grill.note')}</p>
+        </div>
+      )}
+
+      <Allocation title={s.format === 'grill' ? t('choose.desserts.opt') : t('choose.desserts')} group="desserts" b={b} items={dessertItems} />
+      <WinePicker b={b} />
+    </>
+  );
+}

@@ -1,0 +1,59 @@
+import { Router } from 'express';
+import { z } from 'zod';
+import { devPayments, env } from '../config.js';
+import { store } from '../db.js';
+import { codeSchema } from '../validation.js';
+import { bookingError, newHold } from '../services/booking.js';
+import { confirmPayment, createCheckout, paymentCode } from '../services/mercadopago.js';
+
+const router = Router();
+
+const pendingBooking = (code) => {
+  const b = store.bookingByCode(code);
+  return b?.status === 'pending' ? b : null;
+};
+
+// Devuelve la URL de pago. Si la reserva venció, la renueva solo si el turno sigue libre.
+router.post('/checkout', async (req, res) => {
+  const { code } = codeSchema.parse(req.body);
+  const b = pendingBooking(code);
+  if (!b) return res.status(404).json({ error: 'not_found' });
+
+  if (b.hold_until < Date.now()) {
+    if (bookingError(b.date, b.selection)) return res.status(409).json({ error: 'slot_taken' });
+    store.extendHold(code, newHold());
+  }
+  const url = devPayments ? `${env.siteUrl}/reserva/${code}` : await createCheckout(b);
+  res.json({ url });
+});
+
+// Vuelta desde Mercado Pago: se verifica el pago contra su API.
+router.post('/confirm', async (req, res) => {
+  const { code, paymentId } = z.object({ ...codeSchema.shape, paymentId: z.string().regex(/^\d+$/) }).parse(req.body);
+  const b = await confirmPayment(code, paymentId);
+  res.json({ status: b?.status ?? 'unknown' });
+});
+
+// Webhook de Mercado Pago (requiere WEBHOOK_URL pública).
+router.post('/webhook', async (req, res) => {
+  const id = req.body?.data?.id || req.query['data.id'] || req.query.id;
+  res.sendStatus(200);
+  if (!id || (req.body?.type ?? req.query.type ?? req.query.topic) !== 'payment') return;
+  try {
+    const code = await paymentCode(id);
+    if (code) await confirmPayment(code, id);
+  } catch (e) {
+    console.error('webhook', e.message);
+  }
+});
+
+// Solo desarrollo sin token: simula el pago aprobado.
+router.post('/dev-confirm', (req, res) => {
+  if (!devPayments) return res.status(404).json({ error: 'not_found' });
+  const { code } = codeSchema.parse(req.body);
+  if (!pendingBooking(code)) return res.status(404).json({ error: 'not_found' });
+  store.markPaid(code, 'dev');
+  res.json({ status: 'paid' });
+});
+
+export default router;

@@ -1,0 +1,28 @@
+import { fileURLToPath } from 'node:url';
+
+process.env.TZ ||= 'America/Argentina/Mendoza';
+
+const prod = process.env.NODE_ENV === 'production';
+
+export const env = {
+  prod,
+  port: Number(process.env.PORT) || 3001,
+  // URL pública del sitio (vuelta desde Mercado Pago). En desarrollo es el front de Vite.
+  siteUrl: process.env.SITE_URL || 'http://localhost:5173',
+  // URL pública de la API para el webhook (opcional; en local se confirma al volver del pago).
+  webhookUrl: process.env.WEBHOOK_URL || '',
+  mpToken: process.env.MP_ACCESS_TOKEN || '',
+  adminToken: process.env.ADMIN_TOKEN || '',
+  // Contacto público (opcional): se muestra si el cliente debe escribirme antes de reservar.
+  contactWhatsapp: (process.env.CONTACT_WHATSAPP || '').replace(/\D/g, ''),
+  contactEmail: process.env.CONTACT_EMAIL || '',
+  // Correo del formulario: cuenta de Gmail con clave de aplicación. Las consultas llegan a contactTo.
+  smtpUser: process.env.SMTP_USER || 'drazewski@gmail.com',
+  smtpPass: (process.env.SMTP_PASS || '').replace(/\s/g, ''),
+  contactTo: process.env.CONTACT_TO || 'drazewski@gmail.com',
+  dbPath: process.env.DB_PATH || fileURLToPath(new URL('../data/chef.db', import.meta.url)),
+  clientDist: fileURLToPath(new URL('../../client/dist', import.meta.url)),
+};
+
+/** Sin token de Mercado Pago y fuera de producción, el pago se simula. */
+export const devPayments = !env.mpToken && !env.prod;

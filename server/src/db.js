@@ -1,0 +1,132 @@
+import { DatabaseSync } from 'node:sqlite';
+import { mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { randomBytes } from 'node:crypto';
+import { env } from './config.js';
+
+mkdirSync(dirname(env.dbPath), { recursive: true });
+const db = new DatabaseSync(env.dbPath);
+
+db.exec(`
+  PRAGMA journal_mode = WAL;
+  CREATE TABLE IF NOT EXISTS bookings (
+    id INTEGER PRIMARY KEY,
+    code TEXT NOT NULL UNIQUE,
+    status TEXT NOT NULL DEFAULT 'pending',   -- pending | paid | done | cancelled
+    hold_until INTEGER NOT NULL,
+    date TEXT NOT NULL,
+    slot TEXT NOT NULL,
+    zone TEXT NOT NULL,
+    persons INTEGER NOT NULL,
+    format TEXT NOT NULL,
+    selection TEXT NOT NULL,
+    client TEXT NOT NULL,
+    quote TEXT NOT NULL,
+    payment_id TEXT,
+    created_at INTEGER NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_bookings_date ON bookings(date);
+  CREATE TABLE IF NOT EXISTS blocks (
+    date TEXT NOT NULL,
+    slot TEXT NOT NULL,                        -- lunch | dinner | all
+    PRIMARY KEY (date, slot)
+  );
+  CREATE TABLE IF NOT EXISTS settings (
+    key TEXT PRIMARY KEY,                      -- pricing | catalog
+    value TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS expenses (
+    id INTEGER PRIMARY KEY,
+    date TEXT NOT NULL,
+    concept TEXT NOT NULL,
+    category TEXT NOT NULL,
+    amount INTEGER NOT NULL,
+    created_at INTEGER NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS reviews (
+    id INTEGER PRIMARY KEY,
+    booking_id INTEGER NOT NULL UNIQUE REFERENCES bookings(id),
+    name TEXT NOT NULL,
+    rating INTEGER NOT NULL,
+    text TEXT NOT NULL,
+    hidden INTEGER NOT NULL DEFAULT 0,
+    created_at INTEGER NOT NULL
+  );
+`);
+
+// Migración: columnas de recomendación para bases creadas antes de este cambio.
+const cols = db.prepare('PRAGMA table_info(bookings)').all().map((c) => c.name);
+if (!cols.includes('referrer')) db.exec("ALTER TABLE bookings ADD COLUMN referrer TEXT");
+if (!cols.includes('credit_used')) db.exec('ALTER TABLE bookings ADD COLUMN credit_used INTEGER NOT NULL DEFAULT 0');
+
+const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+export const newCode = () =>
+  Array.from(randomBytes(8), (b) => ALPHABET[b % ALPHABET.length]).join('');
+
+const q = {
+  insertBooking: db.prepare(`INSERT INTO bookings (code, hold_until, date, slot, zone, persons, format, selection, client, quote, referrer, credit_used, created_at)
+    VALUES (:code, :hold_until, :date, :slot, :zone, :persons, :format, :selection, :client, :quote, :referrer, :credit_used, :created_at)`),
+  byCode: db.prepare('SELECT * FROM bookings WHERE code = ?'),
+  markPaid: db.prepare("UPDATE bookings SET status = 'paid', payment_id = ? WHERE code = ?"),
+  extendHold: db.prepare('UPDATE bookings SET hold_until = ? WHERE code = ?'),
+  taken: db.prepare(`SELECT date, slot FROM bookings
+    WHERE date BETWEEN ? AND ? AND (status IN ('paid', 'done') OR (status = 'pending' AND hold_until > ?))`),
+  blocks: db.prepare('SELECT date, slot FROM blocks WHERE date BETWEEN ? AND ?'),
+  addBlock: db.prepare('INSERT OR IGNORE INTO blocks (date, slot) VALUES (?, ?)'),
+  delBlock: db.prepare('DELETE FROM blocks WHERE date = ? AND slot = ?'),
+  allBookings: db.prepare('SELECT * FROM bookings ORDER BY date DESC, slot'),
+  addReview: db.prepare('INSERT INTO reviews (booking_id, name, rating, text, created_at) VALUES (?, ?, ?, ?, ?)'),
+  reviewOf: db.prepare('SELECT id FROM reviews WHERE booking_id = ?'),
+  reviews: db.prepare('SELECT id, name, rating, text, created_at FROM reviews WHERE hidden = 0 ORDER BY created_at DESC LIMIT 50'),
+  hideReview: db.prepare('UPDATE reviews SET hidden = ? WHERE id = ?'),
+  allReviews: db.prepare('SELECT id, name, rating, text, hidden, created_at FROM reviews ORDER BY created_at DESC'),
+  paidByEmail: db.prepare(`SELECT COUNT(*) AS n FROM bookings WHERE json_extract(client, '$.email') = ? AND status IN ('paid', 'done')`),
+  creditsEarned: db.prepare(`SELECT COUNT(*) AS n FROM bookings r JOIN bookings o ON r.referrer = o.code
+    WHERE json_extract(o.client, '$.email') = ? AND r.status IN ('paid', 'done')`),
+  creditsUsed: db.prepare(`SELECT COUNT(*) AS n FROM bookings WHERE json_extract(client, '$.email') = ? AND credit_used = 1
+    AND (status IN ('paid', 'done') OR (status = 'pending' AND hold_until > ?))`),
+  setStatus: db.prepare('UPDATE bookings SET status = ? WHERE code = ?'),
+  getSetting: db.prepare('SELECT value FROM settings WHERE key = ?'),
+  putSetting: db.prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value'),
+  delSetting: db.prepare('DELETE FROM settings WHERE key = ?'),
+  expenses: db.prepare('SELECT * FROM expenses ORDER BY date DESC, id DESC'),
+  addExpense: db.prepare('INSERT INTO expenses (date, concept, category, amount, created_at) VALUES (?, ?, ?, ?, ?)'),
+  delExpense: db.prepare('DELETE FROM expenses WHERE id = ?'),
+  allBlocks: db.prepare('SELECT date, slot FROM blocks ORDER BY date'),
+};
+
+const parse = (row) =>
+  row && { ...row, selection: JSON.parse(row.selection), client: JSON.parse(row.client), quote: JSON.parse(row.quote) };
+
+export const store = {
+  insertBooking: (b) => q.insertBooking.run(b),
+  bookingByCode: (code) => parse(q.byCode.get(code)),
+  markPaid: (code, paymentId) => q.markPaid.run(String(paymentId), code),
+  extendHold: (code, until) => q.extendHold.run(until, code),
+  /** { 'YYYY-MM-DD': ['13:00', ...] }: días con reserva o bloqueo en el rango (un servicio por día). */
+  takenSlots(from, to) {
+    const out = {};
+    const put = (date, slot) => { (out[date] ||= []).push(slot); };
+    q.taken.all(from, to, Date.now()).forEach((r) => put(r.date, r.slot));
+    q.blocks.all(from, to).forEach((r) => put(r.date, r.slot));
+    return out;
+  },
+  addBlock: (date, slot) => q.addBlock.run(date, slot),
+  delBlock: (date, slot) => q.delBlock.run(date, slot),
+  allBookings: () => q.allBookings.all().map(parse),
+  addReview: (r) => q.addReview.run(r.bookingId, r.name, r.rating, r.text, Date.now()),
+  hasReview: (bookingId) => Boolean(q.reviewOf.get(bookingId)),
+  reviews: () => q.reviews.all(),
+  hideReview: (id, hidden) => q.hideReview.run(hidden ? 1 : 0, id),
+  allReviews: () => q.allReviews.all(),
+  paidByEmail: (email) => q.paidByEmail.get(email).n,
+  creditsAvailable: (email) => q.creditsEarned.get(email).n - q.creditsUsed.get(email, Date.now()).n,
+  setStatus: (code, status) => q.setStatus.run(status, code),
+  getSetting: (key) => { const r = q.getSetting.get(key); return r ? JSON.parse(r.value) : null; },
+  putSetting: (key, value) => q.putSetting.run(key, JSON.stringify(value)),
+  delSetting: (key) => q.delSetting.run(key),
+  expenses: () => q.expenses.all(),
+  addExpense: (e) => q.addExpense.run(e.date, e.concept, e.category, e.amount, Date.now()),
+  delExpense: (id) => q.delExpense.run(id),
+  allBlocks: () => q.allBlocks.all(),
+};

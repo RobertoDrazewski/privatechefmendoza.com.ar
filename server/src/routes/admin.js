@@ -1,0 +1,177 @@
+import { timingSafeEqual } from 'node:crypto';
+import { Router } from 'express';
+import { z } from 'zod';
+import { env } from '../config.js';
+import { store } from '../db.js';
+import { isoDate } from '../validation.js';
+import { DEFAULT_PRICING, getPricing, simulate } from '../pricing.js';
+import { DEFAULT_CATALOG } from '../../../shared/catalog.js';
+import { DEFAULT_DISHINFO, publicInfo } from '../../../shared/dishinfo.js';
+import { materialsCost } from '../../../shared/shopping.js';
+import { arrivalTime, servicePlan } from '../../../shared/timing.js';
+import { wineOrder } from '../../../shared/wines.js';
+import { SEASONS, LINES, DESSERTS, FORMATS, slotTime } from '../../../shared/constants.js';
+import { getBase, getCosts, getInfo } from '../catalog.js';
+
+const router = Router();
+
+// Panel de administración: protegido con ADMIN_TOKEN (header x-admin-token).
+router.use((req, res, next) => {
+  const given = Buffer.from(String(req.get('x-admin-token') || ''));
+  const real = Buffer.from(env.adminToken);
+  if (!env.adminToken || given.length !== real.length || !timingSafeEqual(given, real)) {
+    return res.status(404).json({ error: 'not_found' });
+  }
+  next();
+});
+
+const ok = (res) => res.json({ ok: true });
+const block = z.object({ date: isoDate, slot: z.literal('all').default('all') });
+const received = (b) => (b.status === 'paid' || b.status === 'done' ? b.quote.total : 0);
+
+router.get('/check', (_req, res) => ok(res));
+
+// ── Reservas ───────────────────────────────────────────
+// Cada reserva trae su plan de tiempos y el costo estimado de los productos a los precios vigentes.
+router.get('/bookings', (_req, res) => {
+  const catalog = { ...getBase(), info: publicInfo(getInfo()) };
+  const { prices, wines } = getCosts();
+  res.json(store.allBookings().map((b) => {
+    const plan = servicePlan(b.selection, catalog);
+    const time = slotTime(b.slot);
+    const cogs = b.format === 'menu' || b.format === 'grill' ? Math.round(materialsCost(b.selection, catalog, prices)) : null;
+    return { ...b, plan: { ...plan, arrival: arrivalTime(time, plan.leadMin) }, cogs, wineOrder: wineOrder(b.selection, wines) };
+  }));
+});
+router.patch('/bookings/:code', (req, res) => {
+  const { status } = z.object({ status: z.enum(['pending', 'paid', 'done', 'cancelled']) }).parse(req.body);
+  store.setStatus(req.params.code.toUpperCase(), status);
+  ok(res);
+});
+router.get('/blocks', (_req, res) => res.json(store.allBlocks()));
+router.post('/blocks', (req, res) => { const b = block.parse(req.body); store.addBlock(b.date, b.slot); res.status(201).json({ ok: true }); });
+router.delete('/blocks', (req, res) => { const b = block.parse(req.body); store.delBlock(b.date, b.slot); ok(res); });
+
+// ── Clientes: se agrupan por email ────────────────────
+router.get('/clients', (_req, res) => {
+  const map = new Map();
+  for (const b of store.allBookings()) {
+    const key = String(b.client.email || '').toLowerCase();
+    const c = map.get(key) || { email: key, name: b.client.name, phone: b.client.phone, bookings: 0, spent: 0, last: '' };
+    c.bookings += b.status === 'cancelled' || b.status === 'pending' ? 0 : 1;
+    c.spent += received(b);
+    if (b.date > c.last) c.last = b.date;
+    map.set(key, c);
+  }
+  res.json([...map.values()].sort((a, b) => b.spent - a.spent));
+});
+
+// ── Contabilidad ──────────────────────────────────────
+const expense = z.object({
+  date: isoDate,
+  concept: z.string().trim().min(1).max(120),
+  category: z.string().trim().min(1).max(40),
+  amount: z.number().int().positive().max(1e9),
+});
+router.get('/expenses', (_req, res) => res.json(store.expenses()));
+router.post('/expenses', (req, res) => { store.addExpense(expense.parse(req.body)); res.status(201).json({ ok: true }); });
+router.delete('/expenses/:id', (req, res) => { store.delExpense(Number(req.params.id)); ok(res); });
+
+router.get('/accounting', (_req, res) => {
+  const months = {};
+  const m = (d) => (months[d.slice(0, 7)] ||= { month: d.slice(0, 7), income: 0, expenses: 0 });
+  for (const b of store.allBookings()) if (received(b)) m(b.date).income += received(b);
+  for (const e of store.expenses()) m(e.date).expenses += e.amount;
+  const rows = Object.values(months).sort((a, b) => b.month.localeCompare(a.month));
+  const income = rows.reduce((a, r) => a + r.income, 0);
+  const expenses = rows.reduce((a, r) => a + r.expenses, 0);
+  const all = store.allBookings();
+  const pending = all.filter((b) => b.status === 'pending').reduce((a, b) => a + b.quote.total, 0);
+  // Productos estimados de los servicios cobrados, a los precios de compra vigentes.
+  const catalog = getBase();
+  const { prices } = getCosts();
+  const cogs = Math.round(all.filter((b) => received(b) && (b.format === 'menu' || b.format === 'grill')).reduce((a, b) => a + materialsCost(b.selection, catalog, prices), 0));
+  res.json({ months: rows, income, expenses, balance: income - expenses, pending, cogs });
+});
+
+// ── Tarifas y zonas ───────────────────────────────────
+const fee = z.object({
+  base: z.number().min(0),
+  perPerson: z.number().min(0),
+  included: z.number().int().min(0).max(20).default(0),
+  dessert: z.number().min(0).default(0),
+});
+const pricingSchema = z.object({
+  currency: z.string().min(3).max(3),
+  fee: z.object({ menu: fee, grill: fee, diet: fee, fridge: fee }),
+  materials: z.object({ markupPct: z.number().min(0).max(200), dietPerPerson: z.number().min(0) }),
+  travel: z.object({ perKm: z.number().min(0), minimum: z.number().min(0) }),
+  zones: z.array(z.object({ id: z.string().regex(/^[a-z0-9-]{2,40}$/), name: z.string().trim().min(1).max(60), km: z.number().min(0).max(500) })).min(1).max(60),
+});
+router.get('/pricing', (_req, res) => res.json(getPricing()));
+router.put('/pricing', (req, res) => { store.putSetting('pricing', pricingSchema.parse(req.body)); ok(res); });
+router.delete('/pricing', (_req, res) => { store.delSetting('pricing'); res.json(DEFAULT_PRICING); });
+
+// ── Menús e ingredientes ──────────────────────────────
+const names = z.tuple([z.string().trim().min(1).max(160), z.string().trim().min(1).max(160), z.string().trim().min(1).max(160)]);
+const dish = z.object({ n: names, i: z.array(z.tuple([z.string(), z.number().positive().max(5000)])).max(30) });
+const shape = (keys) => z.object(Object.fromEntries(keys.map((k) => [k, dish])));
+const catalogSchema = z.object({
+  menus: z.object(Object.fromEntries(SEASONS.map((s) => [s, z.object({ ent: shape(LINES), main: shape(LINES), pos: shape(DESSERTS) })]))),
+  ingredients: z.record(z.string(), z.tuple([z.string(), z.string(), z.string(), z.enum(['g', 'ml', 'u']), z.enum(['v', 'c', 'p', 'l', 'a'])])),
+}).superRefine((c, ctx) => {
+  for (const menu of Object.values(c.menus)) for (const course of Object.values(menu)) for (const d of Object.values(course)) {
+    for (const [k] of d.i) if (!c.ingredients[k]) ctx.addIssue({ code: 'custom', message: `ingrediente inexistente: ${k}` });
+  }
+});
+router.get('/catalog', (_req, res) => res.json(getBase()));
+router.put('/catalog', (req, res) => { store.putSetting('catalog', catalogSchema.parse(req.body)); ok(res); });
+router.delete('/catalog', (_req, res) => { store.delSetting('catalog'); res.json({ menus: DEFAULT_CATALOG.menus, ingredients: DEFAULT_CATALOG.ingredients }); });
+
+// ── Fichas de los platos: descripción, tiempos y receta ──
+const dishId = z.string().regex(/^(ver|oto|inv|pri)-(ent|main|pos)-[a-z]+$/);
+const infoSchema = z.record(dishId, z.object({
+  d: z.tuple([z.string().trim().min(1).max(600), z.string().trim().min(1).max(600), z.string().trim().min(1).max(600)]),
+  p: z.number().min(0).max(600), c: z.number().min(0).max(600), r: z.number().min(0).max(1440),
+  s: z.array(z.string().trim().min(1).max(300)).max(20),
+}));
+router.get('/dishinfo', (_req, res) => res.json(getInfo()));
+router.put('/dishinfo', (req, res) => { store.putSetting('dishinfo', infoSchema.parse(req.body)); ok(res); });
+router.delete('/dishinfo', (_req, res) => { store.delSetting('dishinfo'); res.json(DEFAULT_DISHINFO); });
+
+// ── Precios de compra, calorías propias y proveedores ──
+const costsSchema = z.object({
+  prices: z.record(z.string(), z.number().min(0).max(1e8)),
+  kcal: z.record(z.string(), z.number().min(0).max(1000)),
+  wines: z.record(z.string(), z.object({ label: z.string().trim().max(120).default(''), cost: z.number().min(0).max(1e7), price: z.number().min(0).max(1e7) })).default({}),
+  suppliers: z.array(z.object({
+    id: z.string().regex(/^[a-z0-9-]{2,40}$/),
+    name: z.string().trim().min(1).max(80),
+    cats: z.array(z.enum(['v', 'c', 'p', 'l', 'a', 'b'])).max(6),
+    phone: z.string().trim().max(40).default(''),
+    address: z.string().trim().max(160).default(''),
+    notes: z.string().trim().max(400).default(''),
+  })).max(60),
+});
+router.get('/costs', (_req, res) => res.json(getCosts()));
+router.put('/costs', (req, res) => { store.putSetting('costs', costsSchema.parse(req.body)); ok(res); });
+router.delete('/costs', (_req, res) => { store.delSetting('costs'); res.json(getCosts()); });
+
+// ── Simulador de rentabilidad ──
+router.post('/simulate', (req, res) => {
+  const body = z.object({
+    format: z.enum(FORMATS), persons: z.number().int().min(1).max(20), zone: z.string().max(40), season: z.enum(SEASONS),
+  }).parse(req.body);
+  const r = simulate({ ...body, starters: {}, lines: {}, desserts: {}, cuts: [], notes: '' }, body.zone);
+  if (!r) return res.status(400).json({ error: 'zone' });
+  res.json({ ...r, plan: servicePlan({ ...body, starters: { vegano: body.persons }, lines: { vegano: body.persons }, desserts: { full: body.persons }, cuts: [], notes: '' }, { ...getBase(), info: publicInfo(getInfo()) }) });
+});
+
+// ── Reseñas ───────────────────────────────────────────
+router.get('/reviews', (_req, res) => res.json(store.allReviews()));
+router.patch('/reviews/:id', (req, res) => {
+  store.hideReview(Number(req.params.id), z.object({ hidden: z.boolean() }).parse(req.body).hidden);
+  ok(res);
+});
+
+export default router;

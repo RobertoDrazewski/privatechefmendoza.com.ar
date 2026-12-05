@@ -1,0 +1,36 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import express from 'express';
+import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
+import { ZodError } from 'zod';
+import { devPayments, env } from './config.js';
+import api from './routes/index.js';
+
+const app = express();
+app.disable('x-powered-by');
+// Detrás de Caddy: sin esto todos los clientes comparten la IP del proxy y el límite de pedidos se aplicaría a todos juntos.
+if (env.prod) app.set('trust proxy', 1);
+app.use(helmet({ crossOriginEmbedderPolicy: false }));
+app.use(express.json({ limit: '50kb' }));
+app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, limit: 300, standardHeaders: true, legacyHeaders: false }));
+app.use('/api', api);
+app.use('/api', (_req, res) => res.status(404).json({ error: 'not_found' }));
+
+// En producción el mismo servidor entrega el front compilado.
+if (existsSync(env.clientDist)) {
+  app.use(express.static(env.clientDist));
+  app.get('/{*splat}', (_req, res) => res.sendFile(join(env.clientDist, 'index.html')));
+}
+
+app.use((err, _req, res, _next) => {
+  if (err instanceof ZodError) return res.status(400).json({ error: 'invalid', fields: err.flatten().fieldErrors });
+  console.error(err);
+  res.status(500).json({ error: 'server' });
+});
+
+app.listen(env.port, () => {
+  console.log(`API lista en http://localhost:${env.port}`);
+  if (devPayments) console.log('Pagos simulados (sin MP_ACCESS_TOKEN).');
+  if (!env.smtpPass) console.log('Correo del formulario sin configurar (SMTP_PASS): las consultas se muestran en la consola.');
+});

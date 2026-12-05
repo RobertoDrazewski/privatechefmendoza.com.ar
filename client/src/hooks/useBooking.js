@@ -1,0 +1,91 @@
+import { useMemo, useReducer } from 'react';
+import { WINE_MAX, WINE_TOTAL_MAX } from '@shared/wines.js';
+import { FORMATS, LIMITS, TIME_RE, seasonOf, sum, toISO, validateSelection } from '@shared/constants.js';
+
+export const STEPS = ['who', 'format', 'choose', 'date', 'details', 'pay'];
+export const STEP_ICONS = { who: 'users', format: 'hat', choose: 'list', date: 'calendar', details: 'pin', pay: 'card' };
+
+const initial = (format) => ({
+  persons: 2,
+  zone: '',
+  utensils: '', // '' | 'yes' | 'no': la cocina cuenta con los utensilios básicos
+  format: FORMATS.includes(format) ? format : '',
+  season: seasonOf(toISO(new Date())),
+  starters: {},
+  lines: {},
+  desserts: {},
+  cuts: [],
+  wines: {},
+  notes: '',
+  date: '',
+  slot: '',
+  client: { name: '', email: '', phone: '', address: '', barrio: '', allergies: '', referral: '' },
+  ok: { grill: false, access: false, terms: false },
+});
+
+const dateFits = (s, format = s.format, season = s.season) =>
+  !s.date || !['menu', 'grill'].includes(format) || seasonOf(s.date) === season;
+
+function reducer(s, a) {
+  switch (a.type) {
+    case 'patch':
+      return { ...s, ...a.patch };
+    case 'persons': {
+      // Al cambiar la cantidad se reparten de nuevo los platos; si el formato ya no alcanza, se vuelve a elegir.
+      let format = s.format;
+      if (a.value > LIMITS.menuMax) format = format === 'menu' ? 'grill' : format === 'grill' ? 'grill' : '';
+      return { ...s, persons: a.value, starters: {}, lines: {}, desserts: {}, format };
+    }
+    case 'format':
+      return { ...s, format: a.value, date: dateFits(s, a.value) ? s.date : '', slot: dateFits(s, a.value) ? s.slot : '' };
+    case 'season':
+      return { ...s, season: a.value, date: dateFits(s, s.format, a.value) ? s.date : '', slot: dateFits(s, s.format, a.value) ? s.slot : '' };
+    case 'count': {
+      // No se puede superar la cantidad de comensales entre todas las opciones del grupo.
+      const group = s[a.group];
+      const room = s.persons - (sum(group) - (group[a.key] || 0));
+      return { ...s, [a.group]: { ...group, [a.key]: Math.max(0, Math.min(a.value, room)) } };
+    }
+    case 'wine': {
+      // Hasta 12 botellas por vino y 24 por reserva.
+      const room = WINE_TOTAL_MAX - (sum(s.wines) - (s.wines[a.key] || 0));
+      return { ...s, wines: { ...s.wines, [a.key]: Math.max(0, Math.min(a.value, WINE_MAX, room)) } };
+    }
+    case 'cut':
+      return { ...s, cuts: s.cuts.includes(a.key) ? s.cuts.filter((k) => k !== a.key) : [...s.cuts, a.key] };
+    case 'client':
+      return { ...s, client: { ...s.client, [a.field]: a.value } };
+    case 'ok':
+      return { ...s, ok: { ...s.ok, [a.field]: a.value } };
+    default:
+      return s;
+  }
+}
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function useBooking(format) {
+  const [s, dispatch] = useReducer(reducer, format, initial);
+
+  const selection = useMemo(
+    () => ({ format: s.format, persons: s.persons, season: s.season, starters: s.starters, lines: s.lines, desserts: s.desserts, cuts: s.cuts, wines: s.wines, notes: s.notes }),
+    [s.format, s.persons, s.season, s.starters, s.lines, s.desserts, s.cuts, s.wines, s.notes],
+  );
+
+  const valid = useMemo(() => {
+    const c = s.client;
+    const max = s.format === 'grill' ? LIMITS.grillMax : LIMITS.menuMax;
+    return {
+      who: Boolean(s.zone) && s.persons >= 1 && s.persons <= LIMITS.grillMax && s.utensils === 'yes',
+      format: Boolean(s.format) && s.persons <= max,
+      choose: Boolean(s.format) && !validateSelection(selection),
+      date: Boolean(s.date && TIME_RE.test(s.slot)),
+      details:
+        c.name.trim().length >= 2 && EMAIL.test(c.email.trim()) && c.phone.trim().length >= 6 && c.address.trim().length >= 5 &&
+        s.ok.access && s.ok.terms && (s.format !== 'grill' || s.ok.grill),
+      pay: true,
+    };
+  }, [s, selection]);
+
+  return { s, dispatch, selection, valid };
+}

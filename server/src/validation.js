@@ -1,0 +1,60 @@
+import { z } from 'zod';
+import { DESSERTS, FORMATS, LINES, SEASONS, TIME_RE, validateSelection } from '../../shared/constants.js';
+import { CUTS } from '../../shared/grill.js';
+import { WINE_IDS, WINE_MAX } from '../../shared/wines.js';
+
+const counts = (keys) =>
+  z.object(Object.fromEntries(keys.map((k) => [k, z.number().int().min(0).max(20).optional()]))).strict().default({});
+
+const selectionSchema = z
+  .object({
+    format: z.enum(FORMATS),
+    persons: z.number().int().min(1).max(20),
+    season: z.enum(SEASONS),
+    starters: counts(LINES),
+    lines: counts(LINES),
+    desserts: counts(DESSERTS),
+    wines: z.object(Object.fromEntries(WINE_IDS.map((k) => [k, z.number().int().min(0).max(WINE_MAX).optional()]))).strict().default({}),
+    cuts: z.array(z.enum(CUTS.map((c) => c.key))).max(20).default([]),
+    notes: z.string().trim().max(1500).default(''),
+  })
+  .refine((s) => !validateSelection(s), { message: 'selection' });
+
+export const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const slotId = z.string().regex(TIME_RE);
+
+const client = z.object({
+  name: z.string().trim().min(2).max(80),
+  email: z.string().trim().toLowerCase().email().max(120),
+  phone: z.string().trim().min(6).max(30),
+  address: z.string().trim().min(5).max(200),
+  barrio: z.string().trim().max(80).default(''),
+  allergies: z.string().trim().max(500).default(''),
+});
+
+const referral = z.string().trim().toUpperCase().max(8).optional().default('');
+
+export const quoteSchema = z.object({
+  selection: selectionSchema,
+  zone: z.string().max(40),
+  email: z.string().trim().toLowerCase().max(120).optional().default(''),
+  referral,
+});
+
+export const bookingSchema = quoteSchema.omit({ email: true }).extend({
+  date: isoDate,
+  slot: slotId,
+  client,
+  accepts: z.literal(true),
+  utensils: z.literal(true),
+});
+
+export const codeSchema = z.object({ code: z.string().trim().toUpperCase().length(8) });
+
+export const reviewSchema = z.object({
+  code: z.string().trim().toUpperCase().length(8),
+  email: z.string().trim().toLowerCase().email(),
+  name: z.string().trim().min(2).max(60),
+  rating: z.number().int().min(1).max(5),
+  text: z.string().trim().min(10).max(600),
+});
