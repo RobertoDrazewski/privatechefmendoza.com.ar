@@ -11,7 +11,12 @@ const app = express();
 app.disable('x-powered-by');
 // Detrás de Caddy: sin esto todos los clientes comparten la IP del proxy y el límite de pedidos se aplicaría a todos juntos.
 if (env.prod) app.set('trust proxy', 1);
-app.use(helmet({ crossOriginEmbedderPolicy: false }));
+// Turnstile carga su script y su cuadro desde challenges.cloudflare.com.
+const CF = 'https://challenges.cloudflare.com';
+app.use(helmet({
+  crossOriginEmbedderPolicy: false,
+  contentSecurityPolicy: { useDefaults: true, directives: { 'script-src': ["'self'", CF], 'frame-src': ["'self'", CF], 'connect-src': ["'self'", CF] } },
+}));
 app.use(express.json({ limit: '50kb' }));
 app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, limit: 300, standardHeaders: true, legacyHeaders: false }));
 app.use('/api', api);

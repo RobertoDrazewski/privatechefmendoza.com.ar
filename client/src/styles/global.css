@@ -450,3 +450,8 @@ button.rc[aria-pressed='true'] { background: rgba(201, 162, 75, 0.12); }
 
 /* Reserva */
 .panel, .stepper { background: var(--panel); border-radius: 12px; }
+
+/* Aviso de envío correcto: ícono a la izquierda, texto a la derecha */
+.notice.ok { display: flex; align-items: center; gap: 14px; }
+.notice.ok svg { width: 28px; height: 28px; flex: none; color: var(--gold-hi); }
+.captcha { min-height: 65px; display: flex; justify-content: center; }

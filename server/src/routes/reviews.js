@@ -2,6 +2,7 @@ import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import { toISO } from '../../../shared/constants.js';
 import { store } from '../db.js';
+import { requireCaptcha } from '../services/turnstile.js';
 import { reviewSchema } from '../validation.js';
 
 const router = Router();
@@ -12,7 +13,7 @@ router.get('/', (_req, res) => {
 });
 
 // Solo puede reseñar quien tiene una reserva paga, con su código y email, una vez realizado el servicio.
-router.post('/', writeLimit, (req, res) => {
+router.post('/', writeLimit, requireCaptcha, (req, res) => {
   const { code, email, name, rating, text } = reviewSchema.parse(req.body);
   const b = store.bookingByCode(code);
   if (!b || b.status !== 'paid' || b.client.email !== email) return res.status(403).json({ error: 'not_client' });

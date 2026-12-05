@@ -20,6 +20,9 @@ export const env = {
   smtpUser: process.env.SMTP_USER || 'drazewski@gmail.com',
   smtpPass: (process.env.SMTP_PASS || '').replace(/\s/g, ''),
   contactTo: process.env.CONTACT_TO || 'drazewski@gmail.com',
+  // Captcha de Cloudflare (Turnstile). Sin las dos claves no se exige (desarrollo).
+  turnstileSite: process.env.TURNSTILE_SITE_KEY || '',
+  turnstileSecret: process.env.TURNSTILE_SECRET_KEY || '',
   dbPath: process.env.DB_PATH || fileURLToPath(new URL('../data/chef.db', import.meta.url)),
   clientDist: fileURLToPath(new URL('../../client/dist', import.meta.url)),
 };

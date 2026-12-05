@@ -4,6 +4,7 @@ import { codeSchema, bookingSchema, quoteSchema } from '../validation.js';
 import { newCode, store } from '../db.js';
 import { quote } from '../pricing.js';
 import { bookingError, newHold } from '../services/booking.js';
+import { requireCaptcha } from '../services/turnstile.js';
 import { discountFor } from '../services/referral.js';
 
 const router = Router();
@@ -18,7 +19,7 @@ router.post('/quote', (req, res) => {
   res.json({ ...q, discountReason: d.reason, referralInvalid: d.referralInvalid });
 });
 
-router.post('/', writeLimit, (req, res) => {
+router.post('/', writeLimit, requireCaptcha, (req, res) => {
   const { selection, zone, date, slot, client, referral } = bookingSchema.parse(req.body); // `utensils` ya fue validado
   const d = discountFor(client.email, referral);
   const q = quote(selection, zone, d.pct);

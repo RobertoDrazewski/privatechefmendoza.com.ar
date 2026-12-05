@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
+import { requireCaptcha } from '../services/turnstile.js';
 import { sendContact } from '../services/mailer.js';
 
 const router = Router();
@@ -13,10 +14,11 @@ const contactSchema = z.object({
   email: z.string().trim().toLowerCase().email().max(120),
   phone: z.string().trim().max(30).default(''),
   message: z.string().trim().min(10).max(1500),
+  captcha: z.string().optional(),
   website: z.string().max(0).optional().default(''), // trampa para bots: queda vacío en un formulario real
 });
 
-router.post('/', async (req, res, next) => {
+router.post('/', requireCaptcha, async (req, res, next) => {
   try {
     const body = contactSchema.parse(req.body);
     await sendContact(body);

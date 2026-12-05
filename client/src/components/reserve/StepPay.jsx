@@ -3,6 +3,7 @@ import { slotTime } from '@shared/constants.js';
 import { useT } from '../../i18n/index.jsx';
 import { api } from '../../lib/api.js';
 import Icon from '../Icon.jsx';
+import Captcha, { useCaptcha } from '../Captcha.jsx';
 
 export default function StepPay({ b, config, goTo }) {
   const { t, lang } = useT();
@@ -10,6 +11,7 @@ export default function StepPay({ b, config, goTo }) {
   const [q, setQ] = useState(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const cap = useCaptcha();
 
   useEffect(() => {
     let live = true;
@@ -26,12 +28,13 @@ export default function StepPay({ b, config, goTo }) {
     setBusy(true);
     setError('');
     try {
-      const { code } = await api.book({ selection, zone: s.zone, date: s.date, slot: s.slot, client: s.client, referral: s.client.referral.trim(), accepts: true, utensils: true });
+      const { code } = await api.book({ selection, zone: s.zone, date: s.date, slot: s.slot, client: s.client, referral: s.client.referral.trim(), accepts: true, utensils: true, captcha: cap.token });
       const { url } = await api.checkout(code);
       window.location.href = url;
     } catch (e) {
       setError(e.code || 'generic');
       setBusy(false);
+      cap.reset();
       if (['slot_taken', 'date', 'season'].includes(e.code)) goTo('date');
     }
   };
@@ -60,8 +63,9 @@ export default function StepPay({ b, config, goTo }) {
       {q?.referralInvalid && <p className="note">{t('pay.referral.invalid')}</p>}
       {grill && <p className="note">{t('pay.grill.note')}</p>}
       <p className="note">{t('pay.note')}</p>
+      <Captcha cap={cap} />
       {error && <p className="error" role="alert">{t(`err.${error}`)}</p>}
-      <button type="button" className="btn gold" disabled={!q || busy} onClick={pay}>
+      <button type="button" className="btn gold" disabled={!q || busy || !cap.ok} onClick={pay}>
         <Icon name="card" />{busy ? t('pay.sending') : t('pay.btn')}
       </button>
     </>
