@@ -455,3 +455,22 @@ button.rc[aria-pressed='true'] { background: rgba(201, 162, 75, 0.12); }
 .notice.ok { display: flex; align-items: center; gap: 14px; }
 .notice.ok svg { width: 28px; height: 28px; flex: none; color: var(--gold-hi); }
 .captcha { min-height: 65px; display: flex; justify-content: center; }
+
+/* Cabecera: sello legible y nombre sin apretar */
+html { scroll-padding-top: 96px; }
+.site .wrap { min-height: 84px; gap: 10px; }
+.site .brand { gap: 12px; min-width: 0; white-space: normal; flex: 1 1 auto; }
+.site .brand img { width: 64px; height: 64px; border-radius: 50%; }
+.site .brand span { font-size: 1.12rem; line-height: 1.12; min-width: 0; }
+.site .brand small { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 4px; }
+.site .tools { flex: none; }
+@media (max-width: 380px) { .site .brand span { font-size: 1rem; } .site .brand img { width: 56px; height: 56px; } }
+@media (min-width: 760px) {
+  html { scroll-padding-top: 120px; }
+  .site .wrap { min-height: 104px; gap: 24px; }
+  .site .brand { flex: none; gap: 16px; }
+  .site .brand img { width: 84px; height: 84px; }
+  .site .brand span { font-size: 1.5rem; white-space: nowrap; }
+  .site .brand small { font-size: 0.7rem; }
+}
+.footer-in img { width: 120px; height: 120px; border-radius: 50%; }

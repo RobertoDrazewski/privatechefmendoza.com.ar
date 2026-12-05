@@ -10,7 +10,7 @@ export default function Header() {
     <header className="site">
       <div className="wrap">
         <Link to="/" className="brand" aria-label={BRAND}>
-          <img src="/logo.svg" alt="" width="40" height="40" />
+          <img src="/logo.svg" alt="" width="84" height="84" />
           <span><small>Private Chef</small>Robert Drążewski Abad</span>
         </Link>
         <nav className="nav" aria-label="principal">
