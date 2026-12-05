@@ -5,7 +5,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 COPY client/package.json client/
 COPY server/package.json server/
-RUN npm ci
+RUN npm ci --include=dev
 COPY client client
 COPY shared shared
 RUN npm run build
