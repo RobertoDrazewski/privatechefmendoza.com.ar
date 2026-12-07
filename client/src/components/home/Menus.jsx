@@ -2,12 +2,13 @@ import { useState } from 'react';
 import { DESSERTS, LINES, seasonOf, toISO } from '@shared/constants.js';
 import { IDX } from '@shared/ingredients.js';
 import { dishKcal } from '@shared/nutrition.js';
+import { dishAllergens } from '@shared/dishAllergens.js';
 import { pairWine, wineById } from '@shared/wines.js';
 import { useCatalog } from '../../catalog.jsx';
 import { useT } from '../../i18n/index.jsx';
 import Icon from '../Icon.jsx';
 import Carousel from '../Carousel.jsx';
-import { DESSERT_ICON, DishPhoto, LINE_ICON, SeasonTabs } from '../ui.jsx';
+import { Allergens, DESSERT_ICON, DishPhoto, LINE_ICON, SeasonTabs } from '../ui.jsx';
 
 export default function Menus() {
   const { t, lang } = useT();
@@ -48,6 +49,7 @@ export default function Menus() {
                     <span className="tag"><Icon name={icon} />{' '}{tag}</span>
                     <p className="dish-name">{name}</p>
                     {desc && <p className="dish-desc">{desc}</p>}
+                    <Allergens keys={dishAllergens(dish.i)} />
                     <div className="dish-pair">
                       {pair.img && <img src={pair.img} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} />}
                       <p>
@@ -65,6 +67,7 @@ export default function Menus() {
         </div>
       ))}
       <p className="note kcal-note">{t('menus.kcal.note')}</p>
+      <p className="note kcal-note">{t('menus.allergen.note')}</p>
     </section>
   );
 }

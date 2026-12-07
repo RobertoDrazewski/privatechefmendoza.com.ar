@@ -65,7 +65,7 @@ export default {
 
   'choose.season': 'Stagione', 'choose.assigned': '{a} di {b} ospiti assegnati', 'choose.starters': 'Antipasto di ogni ospite', 'choose.mains': 'Piatto principale di ogni ospite', 'choose.desserts': 'Dessert',
   'choose.desserts.opt': 'Dessert (facoltativo)', 'choose.cuts': 'Tagli di carne', 'choose.cuts.note': 'Si calcolano circa {g} g di carne a persona, ripartiti tra i tagli scelti.',
-  'choose.grill.note': 'Sono indispensabili una griglia e lo spazio sufficiente per lavorare. Tagli, contorni e carbone sono inclusi.', 'choose.diet.t': 'Indicazioni dietetiche',
+  'choose.grill.note': 'L’ospite deve avere la propria griglia (churrasquera) e lo spazio sufficiente per lavorare: non la trasporto. Tagli, contorni e carbone sono inclusi.', 'choose.diet.t': 'Indicazioni dietetiche',
   'choose.diet.ph': 'Indicazioni del medico o del nutrizionista, allergie, alimenti da evitare…',
   'choose.diet.hint': 'Cucino secondo le indicazioni del Suo professionista sanitario; non ne sostituisco il giudizio.', 'choose.fridge.t': 'Prodotti disponibili in casa',
   'choose.fridge.ph': 'Indichi i prodotti di cui dispone (carne, verdure, latticini, dispensa), eventuali restrizioni e il numero di ospiti…',
@@ -80,7 +80,7 @@ export default {
   'f.name': 'Nome e cognome', 'f.email': 'E-mail', 'f.phone': 'Telefono / WhatsApp', 'f.address': 'Indirizzo del servizio', 'f.barrio': 'Quartiere o comunità residenziale',
   'f.allergies': 'Allergie o restrizioni alimentari', 'f.referral': 'Codice di segnalazione (facoltativo)', 'f.referral.ph': 'Codice di prenotazione di chi mi ha raccomandato',
 
-  'ok.grill': 'Dispongo di una parrilla e di spazio per cucinare.', 'ok.access': 'Autorizzerò l’ingresso dello chef alla portineria o al quartiere.',
+  'ok.grill': 'Dispongo della mia griglia (churrasquera) e di spazio per cucinare.', 'ok.access': 'Autorizzerò l’ingresso dello chef alla portineria o al quartiere.',
   'ok.terms': 'Accetto le condizioni: pagamento anticipato, servizio senza assistenza al tavolo e cancellazione senza rimborso (si trattengono il costo degli ingredienti freschi e il giorno riservato).', 'ok.terms.link': 'Vedi le condizioni complete',
 
   'pay.title': 'Riepilogo e pagamento', 'pay.service': 'Servizio', 'pay.guests': 'Ospiti', 'pay.when': 'Data e orario', 'pay.where': 'Luogo', 'pay.fee': 'Compenso dello chef',
@@ -116,7 +116,7 @@ export default {
   'grill.title': 'La griglia argentina', 'grill.sub': 'Una grigliata pensata per riunire la tavola, con il fuoco e il tempo che il prodotto richiede.',
   'grill.p1': 'Braci di legna al punto giusto, tagli selezionati personalmente e una cottura lenta e uniforme, con il giusto sale come unico condimento. La carne arriva in tavola succosa, con la sua crosticina dorata e alla temperatura corretta.',
   'grill.p2': 'Lei sceglie i tagli da un elenco completo, dalle costine e dal vacío alla entraña, al lombo e all\'ojo de bife, alle frattaglie, al chorizo, alla morcilla e alla provoleta, e il servizio si completa con insalate di stagione e patate.',
-  'grill.p3': 'Disponibile per gruppi da cinque fino a venti ospiti; il prezzo base comprende cinque persone e aumenta con ogni ospite in più.', 'grill.cuts': 'Tagli disponibili',
+  'grill.own': 'Per l’asado, l’ospite deve avere la propria griglia (churrasquera); non la trasporto. Tagli, contorni e carbone sono inclusi.', 'grill.p3': 'Disponibile per gruppi da cinque fino a venti ospiti; il prezzo base comprende cinque persone e aumenta con ogni ospite in più.', 'grill.cuts': 'Tagli disponibili',
   'grill.cta': 'Prenotare la griglia',
   'nav.wines': 'Vini', 'wines.title': 'Vini di Mendoza', 'wines.sub': 'Una selezione di vini della regione, scelti personalmente per accompagnare ogni piatto.', 'wines.note': 'Ogni menu include un abbinamento suggerito. Non deve acquistare nulla: se desidera il vino, procuro e porto io le bottiglie.', 'wine.pair': 'Abbinamento suggerito: {w}', 'choose.wines.t': 'Vini di Mendoza (facoltativo)', 'choose.wines.hint': 'Questi sono i vini che consiglio per la Sua selezione. Non acquista nulla: indichi quante bottiglie desidera e le procuro e le porto io. Il prezzo viene mostrato nell\'ultimo passaggio.', 'choose.wines.rec': 'Consigliato', 'choose.wines.all': 'Vedere tutta la carta', 'choose.wines.hide': 'Nascondere il resto della carta', 'pay.wines': 'Vini di Mendoza',
   'nav.contact': 'Contatti', 'contact.title': 'Contatti', 'contact.sub': 'Ci racconti cosa ha in mente. Le risponderò personalmente.', 'contact.name': 'Nome', 'contact.email': 'E-mail', 'contact.phone': 'Telefono (facoltativo)', 'contact.message': 'La Sua richiesta', 'contact.send': 'Invia richiesta', 'contact.sending': 'Invio in corso…', 'contact.sent': 'Grazie. Ho ricevuto la Sua richiesta e Le risponderò a breve.', 'contact.error': 'Non è stato possibile inviare la richiesta. Riprovi tra qualche minuto.', 'contact.note': 'I Suoi dati vengono usati solo per risponderLe e trattati con la massima riservatezza.',
@@ -148,4 +148,13 @@ export default {
   'about.p1': 'Sono Robert Drążewski Abad, chef internazionale formato in cucine inglesi, francesi e italiane di primo livello.',
   'about.p2': 'Un servizio esclusivo e personalizzato, nella comodità della Sua casa. Creo ogni menù personalmente, con ricette imparate nel corso della mia carriera in ristoranti di alto livello, e cucino con prodotti regionali e d’importazione: freschi, di stagione, fatti a mano e di piccoli produttori di Mendoza.',
   'about.p3': 'Ogni piatto è abbinato a vini di Mendoza. Valorizzo i piatti tipici argentini e propongo anche un menù per bambini gourmet. Più di un pasto, un’esperienza di cucina di primo livello, solo su segnalazione e con totale riservatezza.',
+
+  'allergen.contains': 'Contiene',
+  'menus.allergen.note': 'Gli allergeni sono indicati secondo la ricetta base di ogni piatto. Qualsiasi ingrediente può essere tolto dal piatto, su richiesta: lo segnali al momento della prenotazione. È responsabilità dell’ospite assicurarsi, prima di prenotare, di dichiarare e selezionare correttamente le proprie allergie.',
+  'allergens.check': 'Prima di prenotare, verifichi di aver selezionato tutte le sue allergie: è ciò che permette di togliere l’allergene dal piatto.',
+  'origin.title': 'Provenienza responsabile', 'origin.sub': 'Cucina di prossimità, pensata per prendersi cura di ciò che mangia e del luogo in cui viviamo.',
+  'origin.meat.t': 'Manzo grass-fed', 'origin.meat.d': 'Manzo alimentato a pascolo (grass-fed), allevato all’aperto e con allevamento responsabile.',
+  'origin.fish.t': 'Pesca responsabile', 'origin.fish.d': 'Tutti i pesci e i frutti di mare provengono da pesca responsabile.',
+  'origin.veg.t': 'Produttori locali', 'origin.veg.d': 'Ortaggi e verdure di produttori locali, sempre di stagione.',
+  'origin.eco.t': 'Prossimità ed eco friendly', 'origin.eco.d': 'Scelgo i prodotti più vicini possibile per ridurre l’impronta di carbonio. Siamo eco friendly: acquisti calibrati su ogni servizio, per non sprecare cibo.',
 };

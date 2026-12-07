@@ -6,7 +6,7 @@ import { useCatalog } from '../../catalog.jsx';
 import { useT } from '../../i18n/index.jsx';
 import Icon from '../Icon.jsx';
 import Carousel from '../Carousel.jsx';
-import { DishPhoto } from '../ui.jsx';
+import { Allergens, DishPhoto } from '../ui.jsx';
 
 export default function Grill() {
   const { t, lang } = useT();
@@ -29,6 +29,7 @@ export default function Grill() {
                 <span className="tag"><Icon name={d.icon} />{' '}{t('grill.tag')}</span>
                 <p className="dish-name">{d.n[i]}</p>
                 <p className="dish-desc">{d.d[i]}</p>
+                <Allergens keys={d.a} />
                 <div className="dish-pair">
                   {pair.img && <img src={pair.img} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} />}
                   <p>
@@ -45,7 +46,9 @@ export default function Grill() {
           );
         })}
       </Carousel>
+      <p className="note kcal-note">{t('grill.own')}</p>
       <p className="note kcal-note">{t('grill.p3')}</p>
+      <p className="note kcal-note">{t('menus.allergen.note')}</p>
     </section>
   );
 }

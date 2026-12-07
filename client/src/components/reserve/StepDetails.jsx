@@ -39,6 +39,7 @@ export default function StepDetails({ b }) {
           ))}
         </div>
         <p className="note">{t('allergens.promise')}</p>
+        <p className="note"><strong>{t('allergens.check')}</strong></p>
       </div>
       <div className="fields">
         {checks.map((key) => (

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { SEASONS } from '@shared/constants.js';
 import { useT } from '../i18n/index.jsx';
+import { IDX } from '@shared/ingredients.js';
+import { ALLERGEN_ICON, ALLERGEN_SHORT } from '@shared/dishAllergens.js';
 import Icon from './Icon.jsx';
 
 /** Tarjeta con ícono a la izquierda y texto a la derecha. */
@@ -67,5 +69,17 @@ export function DishPhoto({ file, alt, icon = 'hat' }) {
     <span className="photo">
       {ok ? <img src={`/dishes/${file}.jpg`} alt={alt} loading="lazy" width="1200" height="900" onError={() => setOk(false)} /> : <span className="ph"><Icon name={icon} /></span>}
     </span>
+  );
+}
+
+/** Alérgenos que contiene un plato, con su ícono. */
+export function Allergens({ keys }) {
+  const { t, lang } = useT();
+  if (!keys?.length) return null;
+  return (
+    <div className="alg" role="list" aria-label={t('allergen.contains')}>
+      <small>{t('allergen.contains')}</small>
+      {keys.map((k) => <span key={k} role="listitem" className="alg-chip"><Icon name={ALLERGEN_ICON[k]} />{ALLERGEN_SHORT[k][IDX[lang]]}</span>)}
+    </div>
   );
 }

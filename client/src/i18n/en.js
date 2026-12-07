@@ -64,7 +64,7 @@ export default {
 
   'choose.season': 'Season', 'choose.assigned': '{a} of {b} guests assigned', 'choose.starters': 'Each guest’s starter', 'choose.mains': 'Each guest’s main course', 'choose.desserts': 'Desserts', 'choose.desserts.opt': 'Desserts (optional)',
   'choose.cuts': 'Cuts of meat', 'choose.cuts.note': 'Approximately {g} g of meat per person, shared among the cuts you select.',
-  'choose.grill.note': 'A grill and enough room to work are essential. The cuts, side dishes and charcoal are included.', 'choose.diet.t': 'Dietary requirements',
+  'choose.grill.note': 'The guest must have their own grill (churrasquera) and enough room to work: I do not transport one.  The cuts, side dishes and charcoal are included.', 'choose.diet.t': 'Dietary requirements',
   'choose.diet.ph': 'Guidance from your doctor or nutritionist, allergies, foods to avoid…',
   'choose.diet.hint': 'I cook in line with your healthcare professional’s guidance; I do not replace their judgement.', 'choose.fridge.t': 'Products available at home',
   'choose.fridge.ph': 'List the products you have (meat, vegetables, dairy, pantry), any restrictions and the number of guests…',
@@ -79,7 +79,7 @@ export default {
   'f.name': 'Full name', 'f.email': 'Email', 'f.phone': 'Phone / WhatsApp', 'f.address': 'Service address', 'f.barrio': 'Neighbourhood or gated community',
   'f.allergies': 'Allergies or dietary restrictions', 'f.referral': 'Referral code (optional)', 'f.referral.ph': 'Booking code of the person who recommended me',
 
-  'ok.grill': 'I have a parrilla and space to cook.', 'ok.access': 'I will arrange the chef’s access at the gate or reception.',
+  'ok.grill': 'I have my own grill (churrasquera) and space to cook.', 'ok.access': 'I will arrange the chef’s access at the gate or reception.',
   'ok.terms': 'I accept the conditions: advance payment, service without table service and cancellation without refund (the cost of the fresh ingredients and the reserved day are retained).', 'ok.terms.link': 'View the full conditions',
 
   'pay.title': 'Summary and payment', 'pay.service': 'Service', 'pay.guests': 'Guests', 'pay.when': 'Date and time', 'pay.where': 'Venue', 'pay.fee': 'Chef’s fee', 'pay.travel': 'Round-trip travel',
@@ -112,7 +112,7 @@ export default {
   'grill.title': 'The Argentine grill', 'grill.sub': 'A parrillada conceived to bring the table together, with the fire and the time the produce demands.',
   'grill.p1': 'Wood embers at their peak, personally selected cuts and slow, even cooking, with just the right salt as the only seasoning. The meat reaches the table juicy, with a golden crust and at the right temperature.',
   'grill.p2': 'You choose the cuts from a full list, from short ribs and flank steak to skirt, sirloin and ribeye, offal, chorizo, morcilla and provoleta, and the service is completed with seasonal salads and potatoes.',
-  'grill.p3': 'Available for groups of five up to twenty guests; the base price covers five people and grows with each additional guest.', 'grill.cuts': 'Available cuts', 'grill.cta': 'Book the grill',
+  'grill.own': 'For the asado, the guest must have their own grill (churrasquera); I do not transport one. The cuts, side dishes and charcoal are included.', 'grill.p3': 'Available for groups of five up to twenty guests; the base price covers five people and grows with each additional guest.', 'grill.cuts': 'Available cuts', 'grill.cta': 'Book the grill',
   'nav.wines': 'Wines', 'wines.title': 'Wines of Mendoza', 'wines.sub': 'A selection of wines from the region, chosen personally to accompany each dish.', 'wines.note': 'Every menu includes a suggested pairing. You do not need to buy anything: if you would like wine, I source and bring the bottles.', 'wine.pair': 'Suggested pairing: {w}', 'choose.wines.t': 'Wines of Mendoza (optional)', 'choose.wines.hint': 'These are the wines I recommend for your selection. You buy nothing: tell us how many bottles you would like and I will source and bring them. The price is shown in the final step.', 'choose.wines.rec': 'Recommended', 'choose.wines.all': 'View the full list', 'choose.wines.hide': 'Hide the rest of the list', 'pay.wines': 'Wines of Mendoza',
   'nav.contact': 'Contact', 'contact.title': 'Contact', 'contact.sub': 'Tell us what you have in mind. I will reply personally.', 'contact.name': 'Name', 'contact.email': 'Email', 'contact.phone': 'Phone (optional)', 'contact.message': 'Your enquiry', 'contact.send': 'Send enquiry', 'contact.sending': 'Sending…', 'contact.sent': 'Thank you. I have received your enquiry and will reply shortly.', 'contact.error': 'We could not send your enquiry. Please try again in a few minutes.', 'contact.note': 'Your details are used only to reply to you and are treated in strict confidence.',
   'footer.admin': 'Administration',
@@ -143,4 +143,13 @@ export default {
   'about.p1': 'I am Robert Drążewski Abad, an international chef trained in first-class English, French and Italian kitchens.',
   'about.p2': 'An exclusive, personalised service in the comfort of your home. I create every menu myself, with recipes learned over my career in high-level restaurants, and I cook with regional and imported produce: fresh, seasonal, handmade and from small producers in Mendoza.',
   'about.p3': 'Every dish is paired with Mendoza wines. I champion traditional Argentine dishes and also offer a gourmet children’s menu. More than a meal, a first-class culinary experience, by recommendation only and in complete confidence.',
+
+  'allergen.contains': 'Contains',
+  'menus.allergen.note': 'Allergens are listed according to each dish’s base recipe. Any ingredient can optionally be removed from the dish: please tell me when booking. It is the guest’s responsibility to make sure, before booking, that their allergies are declared and selected correctly.',
+  'allergens.check': 'Before booking, please check that you have selected all of your allergies: this is what allows the allergen to be removed from the dish.',
+  'origin.title': 'Responsible sourcing', 'origin.sub': 'Locally minded cooking, caring for what you eat and the place we live in.',
+  'origin.meat.t': 'Grass-fed beef', 'origin.meat.d': 'Grass-fed beef, raised outdoors in open pasture with responsible farming.',
+  'origin.fish.t': 'Responsible fishing', 'origin.fish.d': 'All fish and seafood come from responsible fishing.',
+  'origin.veg.t': 'Local producers', 'origin.veg.d': 'Vegetables and produce from local growers, always in season.',
+  'origin.eco.t': 'Local and eco-friendly', 'origin.eco.d': 'I choose the closest products possible to reduce the carbon footprint. We are eco-friendly: shopping adjusted to each service, so no food is wasted.',
 };

@@ -673,3 +673,11 @@ html { scroll-padding-top: 96px; }
   .ft-links { justify-self: center; align-self: stretch; align-content: center; gap: 16px 48px; padding: 0 56px; border-left: 1px solid rgba(201, 162, 75, 0.2); border-right: 1px solid rgba(201, 162, 75, 0.2); }
   .ft-actions { flex-direction: column; align-items: flex-end; justify-self: end; gap: 18px; }
 }
+
+/* Alérgenos por plato y origen responsable */
+.alg { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.alg small { color: var(--mute); font-size: 0.72rem; letter-spacing: 0.06em; margin-right: 2px; }
+.alg-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.74rem; color: var(--gold-hi); }
+.alg-chip svg { width: 13px; height: 13px; flex: none; }
+.origin-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 720px) { .origin-grid { grid-template-columns: repeat(2, 1fr); } }
