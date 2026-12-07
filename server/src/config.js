@@ -25,6 +25,8 @@ export const env = {
   chefDni: process.env.CHEF_DNI || '',
   // Carpeta con los documentos del chef que se adjuntan al correo de confirmación (ver server/docs/README.md).
   docsDir: process.env.DOCS_DIR || fileURLToPath(new URL('../docs', import.meta.url)),
+  // Alias de Mercado Pago donde el cliente puede enviar una propina (se menciona al final del correo de cierre).
+  tipAlias: process.env.TIP_ALIAS || 'drazewski.roberto',
   // Captcha de Cloudflare (Turnstile). Sin las dos claves no se exige (desarrollo).
   turnstileSite: process.env.TURNSTILE_SITE_KEY || '',
   turnstileSecret: process.env.TURNSTILE_SECRET_KEY || '',

@@ -43,6 +43,12 @@ db.exec(`
     amount INTEGER NOT NULL,
     created_at INTEGER NOT NULL
   );
+  CREATE TABLE IF NOT EXISTS closings (
+    code TEXT PRIMARY KEY,                     -- foto de la cocina al terminar; se borra al enviar el correo final
+    mime TEXT NOT NULL,
+    photo BLOB NOT NULL,
+    created_at INTEGER NOT NULL
+  );
   CREATE TABLE IF NOT EXISTS reviews (
     id INTEGER PRIMARY KEY,
     booking_id INTEGER NOT NULL UNIQUE REFERENCES bookings(id),
@@ -60,6 +66,9 @@ if (!cols.includes('referrer')) db.exec("ALTER TABLE bookings ADD COLUMN referre
 if (!cols.includes('credit_used')) db.exec('ALTER TABLE bookings ADD COLUMN credit_used INTEGER NOT NULL DEFAULT 0');
 // Migración: hora en que el cliente aceptó las condiciones y control del correo de confirmación.
 if (!cols.includes('accepted_at')) db.exec('ALTER TABLE bookings ADD COLUMN accepted_at INTEGER');
+// Migración: etapa del servicio (booked | service | photo | closed) y hora del correo final.
+if (!cols.includes('stage')) db.exec("ALTER TABLE bookings ADD COLUMN stage TEXT NOT NULL DEFAULT 'booked'");
+if (!cols.includes('closed_at')) db.exec('ALTER TABLE bookings ADD COLUMN closed_at INTEGER');
 if (!cols.includes('mail_sent')) db.exec('ALTER TABLE bookings ADD COLUMN mail_sent INTEGER NOT NULL DEFAULT 0');
 
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -102,6 +111,13 @@ const q = {
   addExpense: db.prepare('INSERT INTO expenses (date, concept, category, amount, created_at) VALUES (?, ?, ?, ?, ?)'),
   delExpense: db.prepare('DELETE FROM expenses WHERE id = ?'),
   allBlocks: db.prepare('SELECT date, slot FROM blocks ORDER BY date'),
+  setStage: db.prepare('UPDATE bookings SET stage = ? WHERE code = ?'),
+  claimClose: db.prepare("UPDATE bookings SET stage = 'closed', closed_at = ? WHERE code = ? AND stage != 'closed'"),
+  releaseClose: db.prepare("UPDATE bookings SET stage = 'photo', closed_at = NULL WHERE code = ?"),
+  putPhoto: db.prepare('INSERT INTO closings (code, mime, photo, created_at) VALUES (?, ?, ?, ?) ON CONFLICT(code) DO UPDATE SET mime = excluded.mime, photo = excluded.photo, created_at = excluded.created_at'),
+  getPhoto: db.prepare('SELECT mime, photo FROM closings WHERE code = ?'),
+  delPhoto: db.prepare('DELETE FROM closings WHERE code = ?'),
+  photoCodes: db.prepare('SELECT code FROM closings'),
 };
 
 const parse = (row) =>
@@ -134,7 +150,7 @@ export const store = {
   paidByEmail: (email) => q.paidByEmail.get(email).n,
   creditsAvailable: (email) => q.creditsEarned.get(email).n - q.creditsUsed.get(email, Date.now()).n,
   setStatus: (code, status) => q.setStatus.run(status, code),
-  delBooking: (code) => { q.delReviewOf.run(code); q.delBooking.run(code); },
+  delBooking: (code) => { q.delReviewOf.run(code); q.delPhoto.run(code); q.delBooking.run(code); },
   editBooking: (code, date, slot, client) => q.editBooking.run(date, slot, JSON.stringify(client), code),
   /** Reservas que nunca se pagaron y cuya espera ya venció pasan a «Rechazada». */
   rejectStale: (olderThanMs) => Number(q.rejectStale.run(Date.now() - olderThanMs).changes),
@@ -145,4 +161,12 @@ export const store = {
   addExpense: (e) => q.addExpense.run(e.date, e.concept, e.category, e.amount, Date.now()),
   delExpense: (id) => q.delExpense.run(id),
   allBlocks: () => q.allBlocks.all(),
+  setStage: (code, stage) => q.setStage.run(stage, code),
+  /** Reserva el cierre: true solo la primera vez (evita enviar dos veces el correo final). */
+  claimClose: (code) => Number(q.claimClose.run(Date.now(), code).changes) > 0,
+  releaseClose: (code) => q.releaseClose.run(code),
+  savePhoto: (code, mime, buf) => q.putPhoto.run(code, mime, buf, Date.now()),
+  photo: (code) => q.getPhoto.get(code) || null,
+  clearPhoto: (code) => q.delPhoto.run(code),
+  photoCodes: () => new Set(q.photoCodes.all().map((r) => r.code)),
 };

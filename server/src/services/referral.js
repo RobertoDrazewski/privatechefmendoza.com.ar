@@ -1,6 +1,6 @@
 import { store } from '../db.js';
 
-const REFERRAL_PCT = 20;
+export const REFERRAL_PCT = 20;
 
 /**
  * Descuento aplicable a un cliente:

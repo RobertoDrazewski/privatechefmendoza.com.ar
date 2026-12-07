@@ -5,6 +5,7 @@ import { ALLERGENS } from '../../../shared/allergens.js';
 import { BRAND, slotTime } from '../../../shared/constants.js';
 import { env } from '../config.js';
 import { store } from '../db.js';
+import { REFERRAL_PCT } from './referral.js';
 
 let transport;
 const getTransport = () => (transport ||= nodemailer.createTransport({ service: 'gmail', auth: { user: env.smtpUser, pass: env.smtpPass } }));
@@ -57,6 +58,21 @@ const MAIL = {
     docsIntro: 'Para su tranquilidad, adjunto mi documentación personal y profesional:',
     docs: { cv: 'CV', antecedentes: 'Certificado de antecedentes penales', dni: 'DNI', bromatologia: 'Carnet de manipulación de alimentos', diploma: 'Diploma Food Safety Level 3', constancia: 'Constancia de inscripción en ARCA' },
     bye: 'Quedo a su disposición.',
+    close: {
+      subject: (date) => `Servicio realizado · ${date}`,
+      intro: 'El servicio de hoy concluyó con éxito. Fue un placer cocinar para usted y sus invitados.',
+      desserts: 'Los postres quedaron emplatados en su refrigerador, listos para ser servidos.',
+      kitchenH: 'Su cocina',
+      kitchen: 'Limpié y sanitizé los utensilios y mi estación de trabajo, y dejé la cocina como la encontré. Adjunto una foto como constancia.',
+      photoName: 'Su cocina',
+      againH: 'Volver a solicitar el servicio',
+      again: 'Será un gusto volver a cocinar para usted. Puede reservar una nueva fecha cuando lo desee:',
+      refH: 'Programa de recomendación',
+      ref: (code) => `Si desea recomendar mi servicio, quien reserve con su código (${code}) recibe un ${REFERRAL_PCT} % de descuento en el honorario de su primer servicio, y usted recibe un ${REFERRAL_PCT} % de descuento en el honorario de su próximo servicio por cada cliente nuevo que contrate gracias a su recomendación. Enlace para compartir:`,
+      thanks: 'Muchas gracias por su confianza.',
+      tipH: 'Propina',
+      tip: (alias) => `Si el servicio fue de su agrado y considera que merece una propina, puede enviarla a mi cuenta de Mercado Pago, alias: ${alias}. El monto queda enteramente a su criterio: no hay mínimo ni máximo.`,
+    },
   },
   en: {
     subject: (date) => `Booking confirmed · ${date}`,
@@ -82,6 +98,21 @@ const MAIL = {
     docsIntro: 'For your peace of mind, I attach my personal and professional documents:',
     docs: { cv: 'CV', antecedentes: 'Criminal record certificate', dni: 'National ID (DNI)', bromatologia: 'Food handler card', diploma: 'Food Safety Level 3 diploma', constancia: 'ARCA tax registration certificate' },
     bye: 'I remain at your disposal.',
+    close: {
+      subject: (date) => `Service completed · ${date}`,
+      intro: 'Today’s service was a complete success. It was a pleasure to cook for you and your guests.',
+      desserts: 'The desserts have been plated and left in your fridge, ready to be served.',
+      kitchenH: 'Your kitchen',
+      kitchen: 'I cleaned and sanitised the utensils and my work station, and left the kitchen as I found it. I attach a photo as confirmation.',
+      photoName: 'Your kitchen',
+      againH: 'Book the service again',
+      again: 'It will be a pleasure to cook for you again. You can book a new date whenever you wish:',
+      refH: 'Referral programme',
+      ref: (code) => `If you would like to recommend my service, whoever books with your code (${code}) receives ${REFERRAL_PCT}% off the fee for their first service, and you receive ${REFERRAL_PCT}% off the fee for your next service for each new client who books thanks to your recommendation. Link to share:`,
+      thanks: 'Thank you very much for your trust.',
+      tipH: 'Gratuity',
+      tip: (alias) => `If you enjoyed the service and feel it deserves a tip, you can send it to my Mercado Pago account, alias: ${alias}. The amount is entirely up to you: there is no minimum or maximum.`,
+    },
   },
   it: {
     subject: (date) => `Prenotazione confermata · ${date}`,
@@ -107,6 +138,21 @@ const MAIL = {
     docsIntro: 'Per sua tranquillità, allego la mia documentazione personale e professionale:',
     docs: { cv: 'CV', antecedentes: 'Certificato del casellario giudiziale', dni: 'Documento d\'identità (DNI)', bromatologia: 'Libretto sanitario alimentare', diploma: 'Diploma Food Safety Level 3', constancia: 'Certificato di iscrizione fiscale ARCA' },
     bye: 'Resto a sua disposizione.',
+    close: {
+      subject: (date) => `Servizio concluso · ${date}`,
+      intro: 'Il servizio di oggi si è concluso con successo. È stato un piacere cucinare per lei e per i suoi ospiti.',
+      desserts: 'I dessert sono stati impiattati e lasciati nel suo frigorifero, pronti da servire.',
+      kitchenH: 'La sua cucina',
+      kitchen: 'Ho pulito e igienizzato gli utensili e la mia postazione di lavoro, e ho lasciato la cucina come l\'ho trovata. Allego una foto come conferma.',
+      photoName: 'La sua cucina',
+      againH: 'Richiedere di nuovo il servizio',
+      again: 'Sarà un piacere cucinare di nuovo per lei. Può prenotare una nuova data quando desidera:',
+      refH: 'Programma di segnalazione',
+      ref: (code) => `Se desidera raccomandare il mio servizio, chi prenota con il suo codice (${code}) riceve il ${REFERRAL_PCT} % di sconto sul compenso del primo servizio, e lei riceve il ${REFERRAL_PCT} % di sconto sul compenso del servizio successivo per ogni nuovo cliente che prenota grazie alla sua raccomandazione. Link da condividere:`,
+      thanks: 'La ringrazio molto per la fiducia.',
+      tipH: 'Mancia',
+      tip: (alias) => `Se il servizio è stato di suo gradimento e ritiene che meriti una mancia, può inviarla al mio conto Mercado Pago, alias: ${alias}. L\'importo è interamente a sua discrezione: non c\'è minimo né massimo.`,
+    },
   },
 };
 
@@ -134,6 +180,19 @@ function bookingDocs(lang) {
     }
   }
   return out;
+}
+
+/** Convierte los bloques de un correo en texto plano y HTML. Un bloque puede llevar `img` (foto incrustada por cid). */
+function render(blocks) {
+  const text = blocks.map((x) => [x.h && `${x.h}\n${'-'.repeat(x.h.length)}`, ...(x.lead || []), ...(x.rows || []).map(([k, v]) => `${k}: ${v}`), ...(x.p || [])].filter(Boolean).join('\n')).join('\n\n');
+  const inner = blocks.map((x) => [
+    x.h && `<h3 style="margin:22px 0 6px;font-family:Georgia,serif;font-weight:normal">${esc(x.h)}</h3>`,
+    ...(x.lead || []).map((t) => `<p style="margin:6px 0">${esc(t)}</p>`),
+    x.rows && `<table style="border-collapse:collapse">${x.rows.map(([k, v]) => `<tr><td style="padding:3px 14px 3px 0;color:#666">${esc(k)}</td><td style="padding:3px 0"><strong>${esc(v)}</strong></td></tr>`).join('')}</table>`,
+    ...(x.p || []).map((t) => `<p style="margin:6px 0">${esc(t)}</p>`),
+    x.img && `<p style="margin:12px 0"><img src="cid:${x.img}" alt="" style="max-width:100%;border-radius:8px"></p>`,
+  ].filter(Boolean).join('')).join('');
+  return { text, html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#222;max-width:560px">${inner}</div>` };
 }
 
 /** Arma asunto, texto y HTML del correo de confirmación para una reserva pagada. */
@@ -165,14 +224,8 @@ function buildConfirmation(b) {
   blocks.push({ h: m.cancel, p: [m.cancelText, `${m.terms}: ${link('/informacion#cancelacion')}`] });
   blocks.push({ p: [m.bye, BRAND] });
 
-  const text = blocks.map((x) => [x.h && `${x.h}\n${'-'.repeat(x.h.length)}`, ...(x.lead || []), ...(x.rows || []).map(([k, v]) => `${k}: ${v}`), ...(x.p || [])].filter(Boolean).join('\n')).join('\n\n');
-  const html = blocks.map((x) => [
-    x.h && `<h3 style="margin:22px 0 6px;font-family:Georgia,serif;font-weight:normal">${esc(x.h)}</h3>`,
-    ...(x.lead || []).map((t) => `<p style="margin:6px 0">${esc(t)}</p>`),
-    x.rows && `<table style="border-collapse:collapse">${x.rows.map(([k, v]) => `<tr><td style="padding:3px 14px 3px 0;color:#666">${esc(k)}</td><td style="padding:3px 0"><strong>${esc(v)}</strong></td></tr>`).join('')}</table>`,
-    ...(x.p || []).map((t) => `<p style="margin:6px 0">${esc(t)}</p>`),
-  ].filter(Boolean).join('')).join('');
-  return { subject: m.subject(date), attachments: attachments.map(({ filename, path }) => ({ filename, path })), text, html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#222;max-width:560px">${html}</div>` };
+  const { text, html } = render(blocks);
+  return { subject: m.subject(date), attachments: attachments.map(({ filename, path }) => ({ filename, path })), text, html };
 }
 
 /**
@@ -193,6 +246,36 @@ export async function sendBookingConfirmation(b) {
     replyTo: env.contactTo,
     subject, text, html, attachments,
   });
+  return { simulated: false };
+}
+
+/**
+ * Correo final del servicio: lo envía el chef al terminar, con la foto de la cocina.
+ * Orden: agradecimiento y éxito, foto de la cocina, volver a reservar, recomendación y, al final de todo, la propina.
+ */
+export async function sendServiceClosing(b, photo) {
+  const lang = MAIL[b.client.lang] ? b.client.lang : 'es';
+  const m = MAIL[lang];
+  const c = m.close;
+  const date = new Intl.DateTimeFormat(lang, { dateStyle: 'full' }).format(new Date(`${b.date}T00:00`));
+  const hasDessert = Object.values(b.selection.desserts || {}).some((n) => n > 0);
+  const blocks = [
+    { p: [m.hello(b.client.name), c.intro, ...(hasDessert ? [c.desserts] : [])] },
+    { h: c.kitchenH, p: [c.kitchen], img: 'kitchen' },
+    { h: c.againH, p: [c.again, `${env.siteUrl}/reservar`] },
+    { h: c.refH, p: [c.ref(b.code), `${env.siteUrl}/reservar?ref=${b.code}`] },
+    { p: [c.thanks, m.bye, BRAND] },
+    { h: c.tipH, p: [c.tip(env.tipAlias)] },
+  ];
+  const { text, html } = render(blocks);
+  const subject = c.subject(date);
+  const attachments = [{ filename: `${c.photoName}.jpg`, content: photo, contentType: 'image/jpeg', cid: 'kitchen' }];
+  if (!env.smtpPass) {
+    if (env.prod) throw new Error('mail_not_configured');
+    console.log(`[correo simulado] a ${b.client.email}: ${subject}\n${text}\nAdjuntos: ${attachments[0].filename} (${photo.length} bytes)`);
+    return { simulated: true };
+  }
+  await getTransport().sendMail({ from: `"Private Chef" <${env.smtpUser}>`, to: b.client.email, bcc: env.contactTo, replyTo: env.contactTo, subject, text, html, attachments });
   return { simulated: false };
 }
 

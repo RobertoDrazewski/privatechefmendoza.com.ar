@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import Icon from '../../components/Icon.jsx';
 import { IDX } from '@shared/ingredients.js';
 import { slotTime, startersOf, sum } from '@shared/constants.js';
 import { ALLERGENS } from '@shared/allergens.js';
 import { KIDS_DISHES } from '@shared/kids.js';
-import { admin, hours, money } from '../../lib/adminApi.js';
+import { admin, hours, money, shrinkImage } from '../../lib/adminApi.js';
 import { downloadPurchaseList } from '../../lib/purchasePdf.js';
 import { useLoad } from './hooks.jsx';
 
@@ -11,6 +12,70 @@ const STATUS = { paid: 'Pagada', pending: 'Sin pagar', done: 'Realizada', reject
 const FORMAT = { menu: 'Menú', grill: 'Parrilla', diet: 'Dieta médica', fridge: 'Con los productos del cliente' };
 const LABEL = { vegano: 'vegano', vegetariano: 'vegetariano', carne: 'carne', pescado: 'pescado', lactosa: 'sin lactosa', gluten: 'sin gluten', full: 'sin restricciones' };
 const counts = (o = {}) => Object.entries(o).filter(([, n]) => n).map(([k, n]) => `${n} ${LABEL[k]}`).join(', ');
+const STAGES = [['booked', 'Reservada'], ['service', 'En servicio'], ['photo', 'Cocina lista'], ['closed', 'Cerrada']];
+
+/** Foto de la cocina guardada en el servidor (se pide con el token y se muestra con una URL temporal). */
+function Photo({ code }) {
+  const [src, setSrc] = useState('');
+  useEffect(() => {
+    let url = '';
+    admin.photoUrl(code).then((u) => { url = u; setSrc(u); }).catch(() => {});
+    return () => { if (url) URL.revokeObjectURL(url); };
+  }, [code]);
+  return src ? <img className="close-photo" src={src} alt="Foto de la cocina" /> : null;
+}
+
+/** Cierre del servicio, pensado para el celular: empezar, sacar la foto de la cocina y enviar el correo final con un toque. */
+function Closing({ b, reload }) {
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
+  const stage = b.stage || 'booked';
+  const run = async (fn, ok = '') => {
+    setBusy(true); setMsg('');
+    try { await fn(); setMsg(ok); reload(); } catch { setMsg('No se pudo completar. Probá de nuevo.'); }
+    setBusy(false);
+  };
+  const onPhoto = (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (file) run(async () => admin.uploadPhoto(b.code, await shrinkImage(file)));
+  };
+  return (
+    <div className="close-box">
+      <ul className="stages" aria-label="Etapas del servicio">
+        {STAGES.map(([k, label]) => (
+          <li key={k} className={STAGES.findIndex(([x]) => x === stage) >= STAGES.findIndex(([x]) => x === k) ? 'on' : ''} aria-current={k === stage ? 'step' : undefined}>{label}</li>
+        ))}
+      </ul>
+      {stage === 'closed' ? (
+        <p className="mute">Correo final enviado{b.closed_at ? ` el ${new Date(b.closed_at).toLocaleString('es-AR')}` : ''}.</p>
+      ) : (
+        <div className="close-act">
+          <span className="ico"><Icon name="camera" /></span>
+          <div className="stack">
+            {stage === 'photo' ? (
+              <>
+                <Photo code={b.code} />
+                <button className="btn gold close-btn" disabled={busy} onClick={() => run(() => admin.closeService(b.code), 'Correo final enviado.')}>{busy ? 'Enviando…' : `Enviar el correo final a ${b.client.email}`}</button>
+                <button className="btn sm" disabled={busy} onClick={() => run(() => admin.deletePhoto(b.code))}>Sacar otra foto</button>
+              </>
+            ) : (
+              <>
+                {stage === 'booked' && <button className="btn close-btn" disabled={busy} onClick={() => run(() => admin.setStage(b.code, 'service'))}>Empezar el servicio</button>}
+                <label className={`btn gold close-btn${busy ? ' off' : ''}`}>
+                  {busy ? 'Subiendo la foto…' : 'Terminé: foto de la cocina'}
+                  <input type="file" accept="image/*" capture="environment" onChange={onPhoto} disabled={busy} hidden />
+                </label>
+              </>
+            )}
+            {msg && <p className="notice">{msg}</p>}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 const load = () => Promise.all([admin.bookings(), admin.blocks(), admin.catalog(), admin.costs()]);
 
 export default function Bookings() {
@@ -92,6 +157,7 @@ export default function Bookings() {
                   </select>
                 </span>
               </div>
+              {['paid', 'done'].includes(b.status) && <Closing b={b} reload={reload} />}
               <div className="inline-form">
                 {b.status === 'pending' && <button className="btn sm" onClick={() => setStatus(b.code, 'rejected')}>Rechazar</button>}
                 <button className="btn sm" onClick={() => startEdit(b)}>Editar</button>

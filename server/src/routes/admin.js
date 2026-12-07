@@ -14,6 +14,7 @@ import { parseSupplierPdf } from '../services/supplier.js';
 import { wineOrder } from '../../../shared/wines.js';
 import { SEASONS, LINES, DESSERTS, FORMATS, slotTime, sum } from '../../../shared/constants.js';
 import { getBase, getCosts, getInfo } from '../catalog.js';
+import { sendServiceClosing } from '../services/mailer.js';
 
 const router = Router();
 
@@ -36,19 +37,73 @@ router.get('/check', (_req, res) => ok(res));
 // ── Reservas ───────────────────────────────────────────
 // Cada reserva trae su plan de tiempos y el costo estimado de los productos a los precios vigentes.
 router.get('/bookings', (_req, res) => {
+  const photos = store.photoCodes();
   const catalog = { ...getBase(), info: publicInfo(getInfo()) };
   const { prices, wines } = getCosts();
   res.json(store.allBookings().map((b) => {
     const plan = servicePlan(b.selection, catalog);
     const time = slotTime(b.slot);
     const cogs = b.format === 'menu' || b.format === 'grill' || sum(b.selection.kids) > 0 ? Math.round(materialsCost(b.selection, catalog, prices)) : null;
-    return { ...b, plan: { ...plan, arrival: arrivalTime(time, plan.leadMin) }, cogs, wineOrder: wineOrder(b.selection, wines) };
+    return { ...b, hasPhoto: photos.has(b.code), plan: { ...plan, arrival: arrivalTime(time, plan.leadMin) }, cogs, wineOrder: wineOrder(b.selection, wines) };
   }));
 });
 router.patch('/bookings/:code', (req, res) => {
   const { status } = z.object({ status: z.enum(['pending', 'paid', 'done', 'cancelled', 'rejected']) }).parse(req.body);
   store.setStatus(req.params.code.toUpperCase(), status);
   ok(res);
+});
+// ── Cierre del servicio: etapas, foto de la cocina y correo final al cliente ──
+const bookingOf = (req) => store.bookingByCode(req.params.code.toUpperCase());
+router.patch('/bookings/:code/stage', (req, res) => {
+  const b = bookingOf(req);
+  if (!b) return res.status(404).json({ error: 'not_found' });
+  if (b.stage === 'closed') return res.status(409).json({ error: 'closed' });
+  const { stage } = z.object({ stage: z.enum(['booked', 'service']) }).parse(req.body);
+  store.setStage(b.code, stage);
+  ok(res);
+});
+router.post('/photo/:code', (req, res) => {
+  const b = bookingOf(req);
+  if (!b) return res.status(404).json({ error: 'not_found' });
+  if (b.stage === 'closed') return res.status(409).json({ error: 'closed' });
+  const { data } = z.object({ data: z.string().min(100).max(4_000_000) }).parse(req.body);
+  const buf = Buffer.from(data, 'base64');
+  if (buf.length < 100 || buf.length > 3_000_000 || buf[0] !== 0xff || buf[1] !== 0xd8) return res.status(400).json({ error: 'image' });
+  store.savePhoto(b.code, 'image/jpeg', buf);
+  store.setStage(b.code, 'photo');
+  ok(res);
+});
+router.get('/photo/:code', (req, res) => {
+  const row = store.photo(req.params.code.toUpperCase());
+  if (!row) return res.status(404).json({ error: 'not_found' });
+  res.set('Content-Type', row.mime).set('Cache-Control', 'no-store').send(Buffer.from(row.photo));
+});
+router.delete('/photo/:code', (req, res) => {
+  const b = bookingOf(req);
+  if (!b) return res.status(404).json({ error: 'not_found' });
+  if (b.stage === 'closed') return res.status(409).json({ error: 'closed' });
+  store.clearPhoto(b.code);
+  store.setStage(b.code, 'service');
+  ok(res);
+});
+// Un solo clic: envía el correo final con la foto, marca la reserva como realizada y borra la foto del servidor.
+router.post('/close/:code', async (req, res) => {
+  const b = bookingOf(req);
+  if (!b) return res.status(404).json({ error: 'not_found' });
+  if (!['paid', 'done'].includes(b.status)) return res.status(409).json({ error: 'not_paid' });
+  const row = store.photo(b.code);
+  if (!row) return res.status(409).json({ error: 'no_photo' });
+  if (!store.claimClose(b.code)) return res.status(409).json({ error: 'closed' });
+  try {
+    const r = await sendServiceClosing(b, Buffer.from(row.photo));
+    store.setStatus(b.code, 'done');
+    store.clearPhoto(b.code);
+    res.json({ ok: true, simulated: r.simulated });
+  } catch (e) {
+    store.releaseClose(b.code);
+    console.error('closing_mail', e.message);
+    res.status(502).json({ error: 'mail' });
+  }
 });
 router.put('/bookings/:code', (req, res) => {
   const code = req.params.code.toUpperCase();

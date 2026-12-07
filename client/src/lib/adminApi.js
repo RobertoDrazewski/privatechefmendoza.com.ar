@@ -47,7 +47,27 @@ export const admin = {
   simulate: (body) => call('/simulate', 'POST', body),
   reviews: () => call('/reviews'),
   hideReview: (id, hidden) => call(`/reviews/${id}`, 'PATCH', { hidden }),
+  setStage: (code, stage) => call(`/bookings/${code}/stage`, 'PATCH', { stage }),
+  uploadPhoto: (code, data) => call(`/photo/${code}`, 'POST', { data }),
+  deletePhoto: (code) => call(`/photo/${code}`, 'DELETE'),
+  closeService: (code) => call(`/close/${code}`, 'POST'),
+  /** La foto se pide con el token, así que se baja como archivo y se muestra con una URL temporal. */
+  photoUrl: async (code) => {
+    const res = await fetch(`/api/admin/photo/${code}`, { headers: { 'x-admin-token': token.get() } });
+    if (!res.ok) throw new Error('photo');
+    return URL.createObjectURL(await res.blob());
+  },
 };
+
+/** Achica la foto del celular a un JPEG liviano (máx. 1600 px) y la devuelve en base64, sin el prefijo. */
+export async function shrinkImage(file, max = 1600) {
+  const bmp = await createImageBitmap(file);
+  const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const canvas = Object.assign(document.createElement('canvas'), { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) });
+  canvas.getContext('2d').drawImage(bmp, 0, 0, canvas.width, canvas.height);
+  bmp.close?.();
+  return canvas.toDataURL('image/jpeg', 0.82).split(',')[1];
+}
 
 export const money = (n, cur = 'ARS') => `${cur} ${Math.round(n).toLocaleString('es-AR')}`;
 

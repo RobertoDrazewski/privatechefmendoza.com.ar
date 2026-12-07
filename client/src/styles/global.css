@@ -606,3 +606,16 @@ html { scroll-padding-top: 96px; }
   .creds-5 { grid-template-columns: repeat(5, 1fr); }
   .creds-5 strong { min-height: 2.5em; }
 }
+
+/* Cierre del servicio (admin, pensado para el celular) */
+.close-box { display: grid; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.stages { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.stages li { padding: 3px 12px; border-radius: 999px; font-size: 0.78rem; border: 1px solid var(--line); color: var(--mute); }
+.stages li.on { color: #9fd8a8; border-color: rgba(159, 216, 168, 0.4); }
+.stages li[aria-current] { background: rgba(159, 216, 168, 0.12); }
+.close-act { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; }
+.close-act .ico { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); color: var(--gold-hi); }
+.close-act .ico svg { width: 22px; height: 22px; }
+.close-btn { width: 100%; min-height: 48px; justify-content: center; text-align: center; cursor: pointer; }
+.close-btn.off { opacity: 0.6; pointer-events: none; }
+.close-photo { width: 100%; max-height: 360px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
