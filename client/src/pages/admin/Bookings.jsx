@@ -26,8 +26,9 @@ function Photo({ code }) {
 }
 
 /** Cierre del servicio, pensado para el celular: empezar, sacar la foto de la cocina y enviar el correo final con un toque. */
-function Closing({ b, reload }) {
+function Closing({ b, reload, preview = false }) {
   const [busy, setBusy] = useState(false);
+  const off = busy || preview;
   const [msg, setMsg] = useState('');
   const stage = b.stage || 'booked';
   const run = async (fn, ok = '') => {
@@ -56,21 +57,49 @@ function Closing({ b, reload }) {
             {stage === 'photo' ? (
               <>
                 <Photo code={b.code} />
-                <button className="btn gold close-btn" disabled={busy} onClick={() => run(() => admin.closeService(b.code), 'Correo final enviado.')}>{busy ? 'Enviando…' : `Enviar el correo final a ${b.client.email}`}</button>
-                <button className="btn sm" disabled={busy} onClick={() => run(() => admin.deletePhoto(b.code))}>Sacar otra foto</button>
+                <button className="btn gold close-btn" disabled={off} onClick={() => run(() => admin.closeService(b.code), 'Correo final enviado.')}>{busy ? 'Enviando…' : `Enviar el correo final a ${b.client.email}`}</button>
+                <button className="btn sm" disabled={off} onClick={() => run(() => admin.deletePhoto(b.code))}>Sacar otra foto</button>
               </>
             ) : (
               <>
-                {stage === 'booked' && <button className="btn close-btn" disabled={busy} onClick={() => run(() => admin.setStage(b.code, 'service'))}>Empezar el servicio</button>}
-                <label className={`btn gold close-btn${busy ? ' off' : ''}`}>
+                {stage === 'booked' && <button className="btn close-btn" disabled={off} onClick={() => run(() => admin.setStage(b.code, 'service'))}>Empezar el servicio</button>}
+                <label className={`btn gold close-btn${off ? ' off' : ''}`}>
                   {busy ? 'Subiendo la foto…' : 'Terminé: foto de la cocina'}
-                  <input type="file" accept="image/*" capture="environment" onChange={onPhoto} disabled={busy} hidden />
+                  <input type="file" accept="image/*" capture="environment" onChange={onPhoto} disabled={off} hidden />
                 </label>
               </>
             )}
             {msg && <p className="notice">{msg}</p>}
           </div>
         </div>
+      )}
+    </div>
+  );
+}
+
+
+const DEMO = { code: 'DEMO', stage: 'booked', client: { email: 'cliente@correo.com' } };
+
+/** Herramienta de cierre siempre visible: se elige la reserva de un selector. Sin reservas pagadas se muestra de ejemplo, sin acciones. */
+function ClosingPanel({ bookings, reload }) {
+  const open = bookings.filter((b) => ['paid', 'done'].includes(b.status));
+  const [code, setCode] = useState('');
+  const current = open.find((b) => b.code === code) || open[0];
+  return (
+    <div className="card">
+      <h3>Cierre del servicio</h3>
+      <label className="field"><span>Reserva</span>
+        <select value={current?.code || ''} onChange={(e) => setCode(e.target.value)} disabled={!open.length}>
+          {open.length
+            ? open.map((b) => <option key={b.code} value={b.code}>{b.date} · {b.client.name} ({b.code})</option>)
+            : <option value="">Sin reservas pagadas todavía</option>}
+        </select>
+      </label>
+      {current ? <Closing key={current.code} b={current} reload={reload} /> : (
+        <>
+          <Closing b={DEMO} reload={reload} preview />
+          <p className="mute">Vista de ejemplo. Cuando una reserva esté pagada, la elegís arriba y los botones se activan.</p>
+        </>
       )}
     </div>
   );
@@ -112,6 +141,7 @@ export default function Bookings() {
 
   return (
     <section className="admin-sec">
+      <ClosingPanel bookings={bookings} reload={reload} />
       <div className="tabs">
         {[...Object.keys(STATUS), 'all'].map((k) => (
           <button key={k} aria-pressed={filter === k} onClick={() => setFilter(k)}>{k === 'all' ? 'Todas' : STATUS[k]}{k === 'pending' && unpaid ? ` (${unpaid})` : ''}</button>

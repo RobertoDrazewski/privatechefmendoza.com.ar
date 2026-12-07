@@ -635,3 +635,6 @@ html { scroll-padding-top: 96px; }
   .footer-seal { grid-column: auto; order: 0; }
   .footer-seal img { width: 220px; }
 }
+.footer-seal { display: grid; justify-items: center; gap: 10px; }
+.footer-note { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); text-align: center; }
+.footer-side:not(.end) .footer-links { align-items: flex-start; }

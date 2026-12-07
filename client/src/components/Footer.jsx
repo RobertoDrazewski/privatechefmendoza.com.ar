@@ -9,24 +9,20 @@ export default function Footer() {
   const { t, lang } = useT();
   const { canInstall, install } = useInstall();
   const links = (INFO[lang] || INFO.es).links;
+  const half = Math.ceil(INFO_LINKS.length / 2);
+  const list = (ids) => ids.map((id) => <Link key={id} to={{ pathname: '/informacion', hash: `#${id}` }}>{links[id]}</Link>);
   return (
     <footer className="footer thin">
       <div className="wrap footer-grid">
         <div className="footer-seal">
           <img src="/sello.svg" alt={BRAND} width="220" height="220" loading="lazy" />
+          <small className="footer-note">{t('footer.note')}</small>
         </div>
         <div className="footer-side">
-          <span className="lockup" aria-label={BRAND}>
-            <small>Private Chef</small>
-            <b>Robert Drążewski Abad</b>
-            <small className="est">Est. Mendoza 2026</small>
-            <small>{t('footer.note')}</small>
-          </span>
+          <nav className="footer-links" aria-label="info">{list(INFO_LINKS.slice(0, half))}</nav>
         </div>
         <div className="footer-side end">
-          <nav className="footer-links" aria-label="info">
-            {INFO_LINKS.map((id) => <Link key={id} to={{ pathname: '/informacion', hash: `#${id}` }}>{links[id]}</Link>)}
-          </nav>
+          <nav className="footer-links" aria-label="info">{list(INFO_LINKS.slice(half))}</nav>
           <Link to="/admin" className="footer-admin"><Icon name="lock" />{t('footer.admin')}</Link>
           {canInstall && <button type="button" className="btn sm" onClick={install}>{t('footer.install')}</button>}
         </div>
