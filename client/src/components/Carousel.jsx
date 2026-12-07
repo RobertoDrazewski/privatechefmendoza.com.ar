@@ -1,8 +1,8 @@
 import { Children, useCallback, useEffect, useRef, useState } from 'react';
 import { useT } from '../i18n/index.jsx';
 
-/** En el móvil muestra un elemento por vez, con botones y puntos; en pantallas grandes es una grilla. */
-export default function Carousel({ className = '', children }) {
+/** Un elemento por vez, con botones y puntos. Sin `always`, en pantallas grandes es una grilla. */
+export default function Carousel({ className = '', always = false, children }) {
   const { t } = useT();
   const track = useRef(null);
   const [index, setIndex] = useState(0);
@@ -22,7 +22,7 @@ export default function Carousel({ className = '', children }) {
   const go = (i) => track.current?.scrollTo({ left: Math.min(items.length - 1, Math.max(0, i)) * step(), behavior: 'smooth' });
 
   return (
-    <div className="car">
+    <div className={`car${always ? ' on' : ''}`}>
       <div ref={track} className={`car-track ${className}`} onScroll={onScroll}>{children}</div>
       {items.length > 1 && (
         <div className="car-ctl">

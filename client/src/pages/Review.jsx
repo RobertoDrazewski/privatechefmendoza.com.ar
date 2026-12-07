@@ -8,7 +8,7 @@ import Captcha, { useCaptcha } from '../components/Captcha.jsx';
 export default function Review() {
   const { t } = useT();
   const [params] = useSearchParams();
-  const [form, setForm] = useState({ code: params.get('code') || '', email: '', name: '', rating: 5, text: '' });
+  const [form, setForm] = useState({ code: params.get('code') || '', email: '', name: '', anon: false, rating: 5, text: '' });
   const [state, setState] = useState({ status: 'idle', error: '' });
   const cap = useCaptcha();
   const set = (field) => (e) => setForm({ ...form, [field]: e.target.value });
@@ -17,7 +17,7 @@ export default function Review() {
     e.preventDefault();
     setState({ status: 'sending', error: '' });
     try {
-      await api.sendReview({ ...form, code: form.code.trim().toUpperCase(), captcha: cap.token });
+      await api.sendReview({ ...form, code: form.code.trim().toUpperCase(), name: form.anon ? '' : form.name.trim().split(/\s+/)[0], captcha: cap.token });
       setState({ status: 'done', error: '' });
     } catch (err) {
       cap.reset();
@@ -45,7 +45,8 @@ export default function Review() {
           <label className="field"><span>{t('rv.code')}</span><input type="text" required maxLength={8} autoCapitalize="characters" value={form.code} onChange={set('code')} /></label>
           <label className="field"><span>{t('f.email')}</span><input type="email" required value={form.email} onChange={set('email')} /></label>
         </div>
-        <label className="field"><span>{t('rv.name')}</span><input type="text" required minLength={2} maxLength={60} value={form.name} onChange={set('name')} /></label>
+        <label className="field"><span>{t('rv.name')}</span><input type="text" required={!form.anon} disabled={form.anon} maxLength={24} autoComplete="given-name" value={form.anon ? '' : form.name} onChange={set('name')} /></label>
+        <label className="check"><input type="checkbox" checked={form.anon} onChange={(e) => setForm({ ...form, anon: e.target.checked })} /><span>{t('rv.anon.pick')}</span></label>
         <div className="field"><span>{t('rv.rating')}</span><Stars value={form.rating} onChange={(rating) => setForm({ ...form, rating })} /></div>
         <label className="field"><span>{t('rv.text')}</span><textarea required minLength={10} maxLength={600} value={form.text} onChange={set('text')} /></label>
         <Captcha cap={cap} />

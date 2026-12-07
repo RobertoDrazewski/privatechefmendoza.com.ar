@@ -156,7 +156,7 @@ router.delete('/dishinfo', (_req, res) => { store.delSetting('dishinfo'); res.js
 const costsSchema = z.object({
   prices: z.record(z.string(), z.number().min(0).max(1e8)),
   kcal: z.record(z.string(), z.number().min(0).max(1000)),
-  wines: z.record(z.string(), z.object({ label: z.string().trim().max(120).default(''), cost: z.number().min(0).max(1e7), price: z.number().min(0).max(1e7) })).default({}),
+  wines: z.record(z.string(), z.object({ label: z.string().trim().max(120).default(''), img: z.string().trim().max(300).default(''), cost: z.number().min(0).max(1e7), price: z.number().min(0).max(1e7) })).default({}),
   suppliers: z.array(z.object({
     id: z.string().regex(/^[a-z0-9-]{2,40}$/),
     name: z.string().trim().min(1).max(80),

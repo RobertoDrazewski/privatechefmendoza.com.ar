@@ -45,9 +45,10 @@ function WinePicker({ b }) {
   const row = (id, recommended) => {
     const w = wineById(id);
     const label = catalog.wines?.[id]?.label;
+    const img = catalog.wines?.[id]?.img;
     return (
       <div className="alloc-row" key={id}>
-        <span className="ico"><Icon name="wine" /></span>
+        <span className="ico">{img ? <img className="wine-thumb" src={img} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} /> : <Icon name="wine" />}</span>
         <span>
           <p><strong>{w.n[i]}</strong>{recommended && <small className="tag-rec">{t('choose.wines.rec')}</small>}</p>
           <p className="sub">{w.z[i]}{label ? ` · ${label}` : ''}</p>

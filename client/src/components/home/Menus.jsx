@@ -32,7 +32,7 @@ export default function Menus() {
       {groups.map(([course, title, keys, label]) => (
         <div key={course} className="menu-group">
           <h3 className="group-title">{t(title)}</h3>
-          <Carousel className="dish-grid">
+          <Carousel always className="dish-grid">
             {keys.map((key) => {
               const [tag, icon] = label(key);
               const dish = menu[course][key];
@@ -40,14 +40,24 @@ export default function Menus() {
               const desc = catalog.info?.[`${season}-${course}-${key}`]?.d[IDX[lang]];
               const { kcal } = dishKcal(dish.i, catalog, catalog.kcal);
               const wine = wineById(pairWine(season, course, key));
+              const pair = catalog.wines?.[wine.id] || {};
               return (
                 <article key={key} className="dish-card">
                   <DishPhoto file={`${season}-${course}-${key}`} alt={name} icon={icon} />
-                  <span className="tag"><Icon name={icon} />{' '}{tag}</span>
-                  <p className="dish-name">{name}</p>
-                  {desc && <p className="dish-desc">{desc}</p>}
-                  <p className="dish-wine"><Icon name="wine" />{t('wine.pair', { w: `${wine.n[IDX[lang]]} · ${wine.z[IDX[lang]]}` })}</p>
-                  <p className="dish-kcal"><Icon name="flame" />{t('dish.kcal', { n: kcal })}</p>
+                  <div className="dish-body">
+                    <span className="tag"><Icon name={icon} />{' '}{tag}</span>
+                    <p className="dish-name">{name}</p>
+                    {desc && <p className="dish-desc">{desc}</p>}
+                    <div className="dish-pair">
+                      {pair.img && <img src={pair.img} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} />}
+                      <p>
+                        <small>{t('wine.perfect')}</small>
+                        <strong>{wine.n[IDX[lang]]}{pair.label ? ` · ${pair.label}` : ''}</strong>
+                        <span>{wine.z[IDX[lang]]}</span>
+                      </p>
+                    </div>
+                    <p className="dish-kcal"><Icon name="flame" />{t('dish.kcal', { n: kcal })}</p>
+                  </div>
                 </article>
               );
             })}

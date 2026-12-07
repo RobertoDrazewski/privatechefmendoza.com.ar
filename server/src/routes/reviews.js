@@ -19,7 +19,7 @@ router.post('/', writeLimit, requireCaptcha, (req, res) => {
   if (!b || b.status !== 'paid' || b.client.email !== email) return res.status(403).json({ error: 'not_client' });
   if (b.date > toISO(new Date())) return res.status(403).json({ error: 'too_early' });
   if (store.hasReview(b.id)) return res.status(409).json({ error: 'already' });
-  store.addReview({ bookingId: b.id, name, rating, text });
+  store.addReview({ bookingId: b.id, name: name || 'Anónimo', rating, text });
   res.status(201).json({ ok: true });
 });
 

@@ -293,7 +293,7 @@ input[type='date'], input[type='number'], input[type='password'] { min-height: 4
 @media(min-width:900px){.wine-grid{grid-template-columns:1fr 1fr}}
 .tag-rec{margin-left:8px;padding:2px 8px;border:1px solid var(--gold,#c9a24a);border-radius:999px;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold,#c9a24a)}
 .wine-edit{display:grid;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
-@media(min-width:760px){.wine-edit{grid-template-columns:1.1fr 1.4fr 1fr;align-items:center}}
+@media(min-width:760px){.wine-edit{grid-template-columns:1fr 1.2fr 1.2fr 1fr;align-items:center}}
 
 /* Formulario de contacto */
 .contact-form{display:grid;gap:14px;max-width:640px}
@@ -490,13 +490,6 @@ html { scroll-padding-top: 96px; }
   }
   .car .car-track::-webkit-scrollbar { display: none; }
   .car .car-track > * { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
-  .car-ctl { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 16px; }
-  .car-btn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--gold); background: rgba(201, 162, 75, 0.08); color: var(--gold-hi); display: grid; place-items: center; cursor: pointer; padding: 0; }
-  .car-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .car-btn:disabled { opacity: 0.3; cursor: default; }
-  .car-dots { display: flex; gap: 8px; align-items: center; }
-  .car-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); transition: background 0.2s, transform 0.2s; }
-  .car-dots i.on { background: var(--gold-hi); transform: scale(1.3); }
 
   /* Plato: foto y tarjeta grandes */
   .car .dish-card { padding: 14px 14px 22px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(170deg, rgba(201, 162, 75, 0.06), rgba(17, 15, 12, 0.6)); gap: 12px; }
@@ -512,3 +505,61 @@ html { scroll-padding-top: 96px; }
   .ref-block { padding: 2px 18px; }
 }
 .btn.danger { color: var(--danger); border-color: rgba(224, 138, 122, 0.4); }
+
+/* ── Controles del carrusel (siempre disponibles; se ven cuando el carrusel está activo) ── */
+.car-btn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--gold); background: rgba(201, 162, 75, 0.08); color: var(--gold-hi); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.car-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.car-btn:disabled { opacity: 0.3; cursor: default; }
+.car-dots { display: flex; gap: 8px; align-items: center; }
+.car-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); transition: background 0.2s, transform 0.2s; }
+.car-dots i.on { background: var(--gold-hi); transform: scale(1.3); }
+@media (max-width: 759px) { .car-ctl { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 16px; } }
+.car.on .car-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding: 0; }
+.car.on .car-track::-webkit-scrollbar { display: none; }
+.car.on .car-track > * { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.car.on .car-ctl { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 16px; }
+
+/* ── Plato: tarjeta con foto, descripción y maridaje ── */
+.dish-body { display: grid; gap: 8px; justify-items: center; }
+.dish-pair { display: flex; align-items: center; gap: 12px; text-align: left; margin-top: 6px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(201, 162, 75, 0.05); }
+.dish-pair img { height: 64px; width: auto; flex: none; object-fit: contain; }
+.dish-pair p { display: grid; gap: 2px; margin: 0; font-size: 0.9rem; color: var(--mute); }
+.dish-pair small { color: var(--gold-hi); font-size: 0.78rem; }
+.dish-pair strong { color: var(--text, #f2ece0); font-weight: 600; font-size: 0.95rem; }
+.wine-thumb { height: 44px; width: auto; display: block; object-fit: contain; }
+@media (min-width: 760px) {
+  .car.on .dish-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 44px; padding: 28px; border: 1px solid var(--line); border-radius: 18px; text-align: left; justify-items: stretch; background: linear-gradient(170deg, rgba(201, 162, 75, 0.06), rgba(17, 15, 12, 0.6)); }
+  .car.on .dish-card .photo { aspect-ratio: 4 / 3; border-radius: 12px; }
+  .car.on .dish-body { justify-items: start; gap: 14px; }
+  .car.on .dish-name { font-size: 2rem; line-height: 1.15; }
+  .car.on .dish-desc { font-size: 1.05rem; line-height: 1.65; max-width: 46ch; }
+  .car.on .dish-pair img { height: 84px; }
+  .car.on .dish-kcal { text-align: left; }
+}
+.dish-grid.car-track { grid-template-columns: none; }
+
+/* ── Recomendación y opiniones, lado a lado ── */
+.duo { display: grid; gap: 56px; }
+.duo-col .sec-head { margin-bottom: 24px; }
+@media (min-width: 900px) { .duo { grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; } }
+.duo .ref-block { max-width: none; }
+.ref-share { display: grid; gap: 12px; padding: 18px 0 14px; border-top: 1px solid var(--line); }
+.ref-share .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ref-share .btn svg { width: 16px; height: 16px; margin-right: 6px; }
+.rv-track { align-items: stretch; }
+.duo .review { padding: 22px; }
+.duo .review .text { margin: 10px 0 12px; font-size: 1rem; line-height: 1.6; color: var(--text, #f2ece0); }
+
+/* ── Pie fino ── */
+.footer.thin { padding: 20px 0 16px; gap: 8px; }
+.footer.thin .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.footer-mark { border-radius: 10px; flex: none; }
+.footer.thin .lockup { text-align: right; justify-items: end; gap: 2px; }
+.footer.thin .lockup b { font-size: 1.1rem; }
+.footer.thin .lockup small { font-size: 0.72rem; }
+.footer.thin .footer-mid { display: flex; justify-content: center; align-items: center; gap: 16px; padding-top: 6px; border-top: 1px solid var(--line); }
+.footer.thin .footer-admin { justify-self: center; }
+.footer-powered { text-align: center; font-size: 0.7rem; color: var(--mute); opacity: 0.75; margin: 0; }
+.footer-powered a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.duo-col > .note { text-align: center; max-width: 100%; margin: 0 0 18px; }
+.duo-col > .btn { display: flex; width: fit-content; margin-inline: auto; }

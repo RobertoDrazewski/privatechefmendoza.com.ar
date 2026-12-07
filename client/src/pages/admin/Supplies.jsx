@@ -65,6 +65,7 @@ export default function Supplies() {
           <div className="wine-edit" key={w.id}>
             <span><strong>{w.n[0]}</strong> <small className="mute">{w.z[0]}</small></span>
             <input type="text" aria-label={`Etiqueta de ${w.n[0]}`} placeholder="Etiqueta (bodega y línea)" value={costs.wines[w.id]?.label || ''} onChange={(e) => edit((c) => { c.wines[w.id].label = e.target.value; })} />
+            <input type="url" aria-label={`Foto de ${w.n[0]}`} placeholder="Foto (dirección de la imagen, opcional)" value={costs.wines[w.id]?.img || ''} onChange={(e) => edit((c) => { c.wines[w.id].img = e.target.value; })} />
             <div className="price-row">
               <input type="number" min="0" aria-label={`Costo de ${w.n[0]}`} value={costs.wines[w.id]?.cost ?? 0} onChange={(e) => edit((c) => { c.wines[w.id].cost = num(e.target.value); })} />
               <input type="number" min="0" aria-label={`Precio de ${w.n[0]}`} value={costs.wines[w.id]?.price ?? 0} onChange={(e) => edit((c) => { c.wines[w.id].price = num(e.target.value); })} />

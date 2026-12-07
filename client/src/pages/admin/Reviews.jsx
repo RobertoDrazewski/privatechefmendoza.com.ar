@@ -8,8 +8,8 @@ export default function Reviews() {
     <section className="admin-sec stack">
       {data.map((r) => (
         <article className="card" key={r.id}>
-          <div className="row-between"><strong>{r.name} · {'★'.repeat(r.rating)}</strong>
-            <button className="btn sm" onClick={async () => { await admin.hideReview(r.id, !r.hidden); reload(); }}>{r.hidden ? 'Mostrar' : 'Ocultar'}</button></div>
+          <div className="row-between"><strong>{r.name} · {'★'.repeat(r.rating)} {r.hidden && <span className="badge">Pendiente</span>}</strong>
+            <button className="btn sm" onClick={async () => { await admin.hideReview(r.id, !r.hidden); reload(); }}>{r.hidden ? 'Publicar' : 'Quitar de la web'}</button></div>
           <p className={r.hidden ? 'mute' : ''}>{r.text}</p>
         </article>
       ))}

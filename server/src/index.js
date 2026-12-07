@@ -16,7 +16,7 @@ if (env.prod) app.set('trust proxy', 1);
 const CF = 'https://challenges.cloudflare.com';
 app.use(helmet({
   crossOriginEmbedderPolicy: false,
-  contentSecurityPolicy: { useDefaults: true, directives: { 'script-src': ["'self'", CF], 'frame-src': ["'self'", CF], 'connect-src': ["'self'", CF] } },
+  contentSecurityPolicy: { useDefaults: true, directives: { 'script-src': ["'self'", CF], 'frame-src': ["'self'", CF], 'connect-src': ["'self'", CF], 'img-src': ["'self'", 'data:', 'https://jumboargentina.vteximg.com.br'] } },
 }));
 app.use(express.json({ limit: '50kb' }));
 app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, limit: 300, standardHeaders: true, legacyHeaders: false }));

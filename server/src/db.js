@@ -75,7 +75,7 @@ const q = {
   addBlock: db.prepare('INSERT OR IGNORE INTO blocks (date, slot) VALUES (?, ?)'),
   delBlock: db.prepare('DELETE FROM blocks WHERE date = ? AND slot = ?'),
   allBookings: db.prepare('SELECT * FROM bookings ORDER BY date DESC, slot'),
-  addReview: db.prepare('INSERT INTO reviews (booking_id, name, rating, text, created_at) VALUES (?, ?, ?, ?, ?)'),
+  addReview: db.prepare('INSERT INTO reviews (booking_id, name, rating, text, hidden, created_at) VALUES (?, ?, ?, ?, 1, ?)'),
   reviewOf: db.prepare('SELECT id FROM reviews WHERE booking_id = ?'),
   reviews: db.prepare('SELECT id, name, rating, text, created_at FROM reviews WHERE hidden = 0 ORDER BY created_at DESC LIMIT 50'),
   hideReview: db.prepare('UPDATE reviews SET hidden = ? WHERE id = ?'),

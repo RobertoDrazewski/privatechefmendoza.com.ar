@@ -21,6 +21,11 @@ export default function Reserve() {
   const [failed, setFailed] = useState(false);
   const [index, setIndex] = useState(0);
 
+  useEffect(() => {
+    const ref = (params.get('ref') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+    if (ref) b.dispatch({ type: 'client', field: 'referral', value: ref });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
   useEffect(() => { api.config().then(setConfig).catch(() => setFailed(true)); }, []);
 
   const goTo = (name) => setIndex(STEPS.indexOf(name));

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { api } from '../../lib/api.js';
 import { useT } from '../../i18n/index.jsx';
 import { Stars } from '../ui.jsx';
+import Carousel from '../Carousel.jsx';
 
 export default function Reviews() {
   const { t, lang } = useT();
@@ -11,25 +12,25 @@ export default function Reviews() {
   const date = (ms) => new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric' }).format(ms);
 
   return (
-    <section id="reviews" className="sec wrap">
+    <div className="duo-col" id="reviews">
       <div className="sec-head">
         <h2>{t('reviews.title')}</h2>
-        <p className="note">{t('reviews.note')}</p>
+        <p className="lead">{t('reviews.note')}</p>
       </div>
       {list.length === 0 ? (
-        <p className="lead">{t('reviews.empty')}</p>
+        <p className="note">{t('reviews.empty')}</p>
       ) : (
-        <div className="grid two hs">
+        <Carousel always className="rv-track">
           {list.map((r, i) => (
             <article key={i} className="rc review" style={{ display: 'block' }}>
               <Stars value={r.rating} />
               <p className="text">{r.text}</p>
-              <small>{r.name} · {date(r.createdAt)}</small>
+              <small>{r.name === 'Anónimo' ? t('rv.anon') : r.name} · {date(r.createdAt)}</small>
             </article>
           ))}
-        </div>
+        </Carousel>
       )}
       <Link to="/resena" className="btn">{t('reviews.cta')}</Link>
-    </section>
+    </div>
   );
 }

@@ -54,7 +54,7 @@ export const codeSchema = z.object({ code: z.string().trim().toUpperCase().lengt
 export const reviewSchema = z.object({
   code: z.string().trim().toUpperCase().length(8),
   email: z.string().trim().toLowerCase().email(),
-  name: z.string().trim().min(2).max(60),
+  name: z.string().trim().max(24).regex(/^[^\s]*$/).default(''),
   rating: z.number().int().min(1).max(5),
   text: z.string().trim().min(10).max(600),
 });

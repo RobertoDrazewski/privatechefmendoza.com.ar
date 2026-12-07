@@ -16,7 +16,7 @@ export const getInfo = () => mergeInfo(store.getSetting('dishinfo'));
 export function getCatalog() {
   const { kcal, wines } = getCosts();
   // Del vino solo se publica la etiqueta; costo y precio quedan en el panel hasta el último paso de la reserva.
-  return { ...getBase(), info: publicInfo(getInfo()), kcal, wines: Object.fromEntries(Object.entries(wines).map(([id, w]) => [id, { label: w.label }])) };
+  return { ...getBase(), info: publicInfo(getInfo()), kcal, wines: Object.fromEntries(Object.entries(wines).map(([id, w]) => [id, { label: w.label, img: w.img || '' }])) };
 }
 
 /** Precios de compra, calorías propias y proveedores. */
