@@ -592,11 +592,11 @@ html { scroll-padding-top: 96px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.82rem; }
 .footer-links a:hover { color: var(--gold-hi); }
 
-/* Franja de credenciales del inicio: cinco bloques en una sola fila en pantallas anchas, en columna en el resto. */
-.creds-5 strong { font-size: 1.12rem; }
+/* Franja de credenciales del inicio: cinco bloques iguales en una sola fila en pantallas anchas, en columna en el resto. */
+.creds-5 strong { font-size: 1.12rem; line-height: 1.25; }
 .creds-5 small { font-size: 0.85rem; }
 @media (min-width: 900px) {
-  .creds-5 li { padding: 22px 14px; gap: 12px; }
+  .creds-5 li { padding: 22px 12px; gap: 10px; }
 }
 @media (min-width: 900px) and (max-width: 1179px) {
   .creds-5 { grid-template-columns: 1fr; }
@@ -604,4 +604,5 @@ html { scroll-padding-top: 96px; }
 }
 @media (min-width: 1180px) {
   .creds-5 { grid-template-columns: repeat(5, 1fr); }
+  .creds-5 strong { min-height: 2.5em; }
 }

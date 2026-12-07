@@ -36,8 +36,8 @@ export default {
   'about.fr.t': 'Técnica francesa', 'about.fr.d': 'Rigor, precisión y organización propios de la brasserie.', 'about.en.t': 'Método británico',
   'about.en.d': 'Servicio preciso, limpio y puntual, con platos servidos a la temperatura correcta.', 'about.it.t': 'Sensibilidad italiana',
   'about.it.d': 'Pasta, masa madre y respeto por el producto de estación.', 'about.ha.t': 'Seguridad alimentaria',
-  'about.ha.d': 'Food Safety Level 3 del Reino Unido, con HACCP, y carnet de manipulación de alimentos de Bromatología de Mendoza.',
-  'about.pv.t': 'Privacidad y exclusividad', 'about.pv.d': 'Un solo servicio por día y total confidencialidad. Con su reserva recibe mi certificado de antecedentes penales, DNI, CV y certificaciones.',
+  'about.ha.d': 'Food Safety Level 3 (HACCP) del Reino Unido y carnet de manipulación de alimentos de Bromatología.',
+  'about.pv.t': 'Privacidad y exclusividad', 'about.pv.d': 'Servicio exclusivo y confidencial. Con su reserva recibe mis antecedentes y documentos.',
 
   'ref.title': 'Programa de recomendación', 'ref.sub': 'La confianza de nuestros clientes es la mejor presentación.', 'ref.new.t': 'Para quien es recomendado',
   'ref.new.d': 'Un 20 % de descuento en el honorario de su primer servicio, al indicar el código de reserva de quien lo recomienda.', 'ref.old.t': 'Para quien recomienda',
