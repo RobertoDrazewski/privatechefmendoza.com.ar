@@ -35,6 +35,7 @@ export const clientSchema = z.object({
   barrio: z.string().trim().max(80).default(''),
   allergies: z.string().trim().max(500).default(''),
   allergens: z.array(z.enum(ALLERGEN_KEYS)).max(14).optional(),
+  lang: z.enum(['es', 'en', 'it']).optional(),
 });
 
 const referral = z.string().trim().toUpperCase().max(8).optional().default('');

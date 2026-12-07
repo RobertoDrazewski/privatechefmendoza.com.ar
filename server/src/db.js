@@ -58,14 +58,19 @@ db.exec(`
 const cols = db.prepare('PRAGMA table_info(bookings)').all().map((c) => c.name);
 if (!cols.includes('referrer')) db.exec("ALTER TABLE bookings ADD COLUMN referrer TEXT");
 if (!cols.includes('credit_used')) db.exec('ALTER TABLE bookings ADD COLUMN credit_used INTEGER NOT NULL DEFAULT 0');
+// Migración: hora en que el cliente aceptó las condiciones y control del correo de confirmación.
+if (!cols.includes('accepted_at')) db.exec('ALTER TABLE bookings ADD COLUMN accepted_at INTEGER');
+if (!cols.includes('mail_sent')) db.exec('ALTER TABLE bookings ADD COLUMN mail_sent INTEGER NOT NULL DEFAULT 0');
 
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 export const newCode = () =>
   Array.from(randomBytes(8), (b) => ALPHABET[b % ALPHABET.length]).join('');
 
 const q = {
-  insertBooking: db.prepare(`INSERT INTO bookings (code, hold_until, date, slot, zone, persons, format, selection, client, quote, referrer, credit_used, created_at)
-    VALUES (:code, :hold_until, :date, :slot, :zone, :persons, :format, :selection, :client, :quote, :referrer, :credit_used, :created_at)`),
+  insertBooking: db.prepare(`INSERT INTO bookings (code, hold_until, date, slot, zone, persons, format, selection, client, quote, referrer, credit_used, accepted_at, created_at)
+    VALUES (:code, :hold_until, :date, :slot, :zone, :persons, :format, :selection, :client, :quote, :referrer, :credit_used, :accepted_at, :created_at)`),
+  claimMail: db.prepare('UPDATE bookings SET mail_sent = 1 WHERE code = ? AND mail_sent = 0'),
+  releaseMail: db.prepare('UPDATE bookings SET mail_sent = 0 WHERE code = ?'),
   byCode: db.prepare('SELECT * FROM bookings WHERE code = ?'),
   markPaid: db.prepare("UPDATE bookings SET status = 'paid', payment_id = ? WHERE code = ?"),
   extendHold: db.prepare('UPDATE bookings SET hold_until = ? WHERE code = ?'),
@@ -105,6 +110,9 @@ const parse = (row) =>
 export const store = {
   insertBooking: (b) => q.insertBooking.run(b),
   bookingByCode: (code) => parse(q.byCode.get(code)),
+  /** Reserva el envío del correo de confirmación: true solo la primera vez (evita duplicados con el webhook). */
+  claimMail: (code) => Number(q.claimMail.run(code).changes) > 0,
+  releaseMail: (code) => q.releaseMail.run(code),
   markPaid: (code, paymentId) => q.markPaid.run(String(paymentId), code),
   extendHold: (code, until) => q.extendHold.run(until, code),
   /** { 'YYYY-MM-DD': ['13:00', ...] }: días con reserva o bloqueo en el rango (un servicio por día). */

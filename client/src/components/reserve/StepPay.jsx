@@ -28,7 +28,7 @@ export default function StepPay({ b, config, goTo }) {
     setBusy(true);
     setError('');
     try {
-      const { code } = await api.book({ selection, zone: s.zone, date: s.date, slot: s.slot, client: s.client, referral: s.client.referral.trim(), accepts: true, utensils: true, captcha: cap.token });
+      const { code } = await api.book({ selection, zone: s.zone, date: s.date, slot: s.slot, client: { ...s.client, lang }, referral: s.client.referral.trim(), accepts: true, utensils: true, captcha: cap.token });
       const { url } = await api.checkout(code);
       window.location.href = url;
     } catch (e) {

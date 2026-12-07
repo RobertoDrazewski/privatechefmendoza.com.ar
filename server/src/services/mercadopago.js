@@ -1,6 +1,7 @@
 import { BRAND } from '../../../shared/constants.js';
 import { env } from '../config.js';
 import { store } from '../db.js';
+import { notifyPaid } from './mailer.js';
 
 const API = 'https://api.mercadopago.com';
 const call = async (path, init = {}) => {
@@ -41,7 +42,10 @@ export async function confirmPayment(code, paymentId) {
   if (booking.status === 'paid') return booking;
   const p = await call(`/v1/payments/${encodeURIComponent(paymentId)}`);
   const ok = p.status === 'approved' && p.external_reference === code && Number(p.transaction_amount) >= booking.quote.total;
-  if (ok) store.markPaid(code, p.id);
+  if (ok) {
+    store.markPaid(code, p.id);
+    notifyPaid(code);
+  }
   return store.bookingByCode(code);
 }
 

@@ -44,7 +44,10 @@ export default function StepDetails({ b }) {
         {checks.map((key) => (
           <label key={key} className="check">
             <input type="checkbox" checked={s.ok[key]} onChange={(e) => dispatch({ type: 'ok', field: key, value: e.target.checked })} />
-            <span>{t(`ok.${key}`)}</span>
+            <span>
+              {t(`ok.${key}`)}
+              {key === 'terms' && <> <a href="/informacion#cancelacion" target="_blank" rel="noreferrer" className="info-link">{t('ok.terms.link')}</a></>}
+            </span>
           </label>
         ))}
       </div>

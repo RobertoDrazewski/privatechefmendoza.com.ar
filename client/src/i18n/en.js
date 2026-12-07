@@ -79,7 +79,7 @@ export default {
   'f.allergies': 'Allergies or dietary restrictions', 'f.referral': 'Referral code (optional)', 'f.referral.ph': 'Booking code of the person who recommended me',
 
   'ok.grill': 'I have a parrilla and space to cook.', 'ok.access': 'I will arrange the chef’s access at the gate or reception.',
-  'ok.terms': 'I accept the conditions: advance payment and service without table service.',
+  'ok.terms': 'I accept the conditions: advance payment, service without table service and cancellation without refund (the cost of the fresh ingredients and the reserved day are retained).', 'ok.terms.link': 'View the full conditions',
 
   'pay.title': 'Summary and payment', 'pay.service': 'Service', 'pay.guests': 'Guests', 'pay.when': 'Date and time', 'pay.where': 'Venue', 'pay.fee': 'Chef’s fee', 'pay.travel': 'Round-trip travel',
   'pay.total': 'Total', 'pay.discount.referred': 'Referral discount (20%)', 'pay.discount.credit': 'Discount for your earlier referral (20%)',
@@ -88,7 +88,7 @@ export default {
   'pay.loading': 'Calculating…', 'pay.sending': 'Processing…', 'pay.materials': 'Products and supplies', 'pay.fee.grill': 'Grill (fee and products)',
   'pay.grill.note': 'Includes the chosen cuts, side dishes and charcoal.',
 
-  'bk.title': 'Your booking', 'bk.paid': 'Booking confirmed', 'bk.paid.d': 'Please keep this code: you will need it to leave your review once the service has taken place.',
+  'bk.gate.t': 'Details for the gatehouse', 'bk.gate.d': 'To authorise my entry at the gatehouse, please give them these details.', 'bk.gate.name': 'Full name', 'bk.gate.dni': 'ID number (DNI)', 'bk.title': 'Your booking', 'bk.paid': 'Booking confirmed', 'bk.paid.d': 'Please keep this code: you will need it to leave your review once the service has taken place.',
   'bk.pending': 'Payment pending', 'bk.pending.d': 'Your date is held for 30 minutes until payment is completed.', 'bk.code': 'Booking code', 'bk.dev': 'Simulate payment (development only)',
   'bk.contact': 'I will contact you on the number provided to arrange the details.', 'bk.share.t': 'Recommend the service',
   'bk.share.d': 'If you share this code with someone who wishes to book me, they will receive 20% off and you will receive 20% off your next service.', 'bk.notfound': 'Booking not found.',

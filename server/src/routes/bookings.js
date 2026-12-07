@@ -6,6 +6,7 @@ import { quote } from '../pricing.js';
 import { bookingError, newHold } from '../services/booking.js';
 import { requireCaptcha } from '../services/turnstile.js';
 import { discountFor } from '../services/referral.js';
+import { env } from '../config.js';
 
 const router = Router();
 const writeLimit = rateLimit({ windowMs: 60 * 60 * 1000, limit: 30, standardHeaders: true, legacyHeaders: false });
@@ -41,6 +42,7 @@ router.post('/', writeLimit, requireCaptcha, (req, res) => {
     quote: JSON.stringify(q),
     referrer: d.reason === 'referred' ? d.referrer : null,
     credit_used: d.reason === 'credit' ? 1 : 0,
+    accepted_at: Date.now(), // hora en que aceptó las condiciones (`accepts` es obligatorio)
     created_at: Date.now(),
   });
   res.status(201).json({ code, quote: q });
@@ -60,6 +62,8 @@ router.get('/:code', (req, res) => {
     selection: b.selection,
     quote: b.quote,
     name: b.client.name,
+    // Datos para el ingreso al barrio: solo con la reserva pagada.
+    chef: b.status === 'paid' && env.chefName && env.chefDni ? { name: env.chefName, dni: env.chefDni } : null,
   });
 });
 

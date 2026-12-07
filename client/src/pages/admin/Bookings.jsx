@@ -75,6 +75,7 @@ export default function Bookings() {
               {b.client.allergens?.length > 0 && <p className="mute"><strong>Alergias:</strong> {b.client.allergens.map((k) => ALLERGENS.find((x) => x.key === k)?.n[0] || k).join(', ')}.</p>}
               {s.exclude?.length > 0 && <p className="mute"><strong>Sin (no le gusta):</strong> {s.exclude.map((k) => catalog.ingredients[k]?.[IDX.es] || k).join(', ')}.</p>}
               {b.client.allergies && <p className="mute">Alergias o restricciones: {b.client.allergies}</p>}
+              {b.accepted_at && <p className="mute">Aceptó las condiciones el {new Date(b.accepted_at).toLocaleString('es-AR')}.</p>}
               {b.client.utensils && <p className="mute">El cliente confirmó que su cocina cuenta con los utensilios básicos.</p>}
               {(b.referrer || b.credit_used === 1) && <p className="mute">{b.referrer ? `Recomendado por la reserva ${b.referrer}` : 'Usó su crédito por recomendación'} · 20 % de descuento en el honorario</p>}
               <p className="mute">

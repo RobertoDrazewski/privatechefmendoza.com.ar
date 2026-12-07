@@ -84,7 +84,7 @@ export default {
   'f.allergies': 'Alergias o restricciones alimentarias', 'f.referral': 'Código de recomendación (opcional)', 'f.referral.ph': 'Código de reserva de quien lo recomienda',
 
   'ok.grill': 'Dispongo de parrilla y de espacio para cocinar.', 'ok.access': 'Autorizaré el ingreso del chef en la portería o en el barrio.',
-  'ok.terms': 'Acepto las condiciones: pago anticipado y servicio sin atención de mesa.',
+  'ok.terms': 'Acepto las condiciones: pago anticipado, servicio sin atención de mesa y cancelación sin reembolso (se retiene el costo de los productos frescos y el día reservado).', 'ok.terms.link': 'Ver las condiciones completas',
 
   'pay.title': 'Resumen y pago', 'pay.service': 'Servicio', 'pay.guests': 'Comensales', 'pay.when': 'Fecha y horario', 'pay.where': 'Lugar', 'pay.fee': 'Honorario del chef',
   'pay.travel': 'Traslado de ida y vuelta', 'pay.total': 'Total', 'pay.discount.referred': 'Descuento por recomendación (20 %)', 'pay.discount.credit': 'Descuento por su recomendación previa (20 %)',
@@ -93,7 +93,7 @@ export default {
   'pay.loading': 'Calculando…', 'pay.sending': 'Procesando…', 'pay.materials': 'Productos e insumos', 'pay.fee.grill': 'Parrilla (honorario y productos)',
   'pay.grill.note': 'Incluye los cortes elegidos, las guarniciones y el carbón.',
 
-  'bk.title': 'Su reserva', 'bk.paid': 'Reserva confirmada', 'bk.paid.d': 'Conserve este código: lo necesitará para publicar su opinión una vez realizado el servicio.', 'bk.pending': 'Pago pendiente',
+  'bk.gate.t': 'Datos para el ingreso al barrio', 'bk.gate.d': 'Para autorizar mi ingreso en la guardia, informe estos datos.', 'bk.gate.name': 'Nombre completo', 'bk.gate.dni': 'DNI', 'bk.title': 'Su reserva', 'bk.paid': 'Reserva confirmada', 'bk.paid.d': 'Conserve este código: lo necesitará para publicar su opinión una vez realizado el servicio.', 'bk.pending': 'Pago pendiente',
   'bk.pending.d': 'Su horario permanece reservado durante 30 minutos, hasta completar el pago.', 'bk.code': 'Código de reserva', 'bk.dev': 'Simular pago (solo desarrollo)',
   'bk.contact': 'Me comunicaré con usted al teléfono indicado para coordinar los detalles.', 'bk.share.t': 'Recomiende el servicio',
   'bk.share.d': 'Si comparte este código con alguien que desee contratarme, esa persona recibirá un 20 % de descuento y usted obtendrá otro 20 % en su próximo servicio.',

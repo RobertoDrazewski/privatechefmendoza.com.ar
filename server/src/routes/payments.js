@@ -5,6 +5,7 @@ import { store } from '../db.js';
 import { codeSchema } from '../validation.js';
 import { bookingError, newHold } from '../services/booking.js';
 import { confirmPayment, createCheckout, paymentCode } from '../services/mercadopago.js';
+import { notifyPaid } from '../services/mailer.js';
 
 const router = Router();
 
@@ -53,6 +54,7 @@ router.post('/dev-confirm', (req, res) => {
   const { code } = codeSchema.parse(req.body);
   if (!pendingBooking(code)) return res.status(404).json({ error: 'not_found' });
   store.markPaid(code, 'dev');
+  notifyPaid(code);
   res.json({ status: 'paid' });
 });
 

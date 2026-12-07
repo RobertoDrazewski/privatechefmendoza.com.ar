@@ -6,6 +6,7 @@ import Home from './pages/Home.jsx';
 import Reserve from './pages/Reserve.jsx';
 import Booking from './pages/Booking.jsx';
 import Review from './pages/Review.jsx';
+import Info from './pages/Info.jsx';
 import Admin from './pages/Admin.jsx';
 
 // Navega a #seccion al cambiar de ruta o de hash; sin hash vuelve arriba.
@@ -30,6 +31,7 @@ export default function App() {
         <Route path="/reservar" element={<Reserve />} />
         <Route path="/reserva/:code" element={<Booking />} />
         <Route path="/resena" element={<Review />} />
+        <Route path="/informacion" element={<Info />} />
         <Route path="*" element={<Home />} />
       </Routes>
       <Footer />

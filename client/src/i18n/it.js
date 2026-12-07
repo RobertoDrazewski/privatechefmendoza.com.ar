@@ -80,7 +80,7 @@ export default {
   'f.allergies': 'Allergie o restrizioni alimentari', 'f.referral': 'Codice di segnalazione (facoltativo)', 'f.referral.ph': 'Codice di prenotazione di chi mi ha raccomandato',
 
   'ok.grill': 'Dispongo di una parrilla e di spazio per cucinare.', 'ok.access': 'Autorizzerò l’ingresso dello chef alla portineria o al quartiere.',
-  'ok.terms': 'Accetto le condizioni: pagamento anticipato e servizio senza assistenza al tavolo.',
+  'ok.terms': 'Accetto le condizioni: pagamento anticipato, servizio senza assistenza al tavolo e cancellazione senza rimborso (si trattengono il costo degli ingredienti freschi e il giorno riservato).', 'ok.terms.link': 'Vedi le condizioni complete',
 
   'pay.title': 'Riepilogo e pagamento', 'pay.service': 'Servizio', 'pay.guests': 'Ospiti', 'pay.when': 'Data e orario', 'pay.where': 'Luogo', 'pay.fee': 'Compenso dello chef',
   'pay.travel': 'Trasferimento andata e ritorno', 'pay.total': 'Totale', 'pay.discount.referred': 'Sconto per segnalazione (20 %)',
@@ -90,7 +90,7 @@ export default {
   'pay.loading': 'Calcolo in corso…', 'pay.sending': 'Elaborazione…', 'pay.materials': 'Prodotti e materiali', 'pay.fee.grill': 'Griglia (onorario e prodotti)',
   'pay.grill.note': 'Include i tagli scelti, i contorni e il carbone.',
 
-  'bk.title': 'La Sua prenotazione', 'bk.paid': 'Prenotazione confermata', 'bk.paid.d': 'Conservi questo codice: Le servirà per lasciare la Sua opinione dopo il servizio.',
+  'bk.gate.t': 'Dati per l\'ingresso nel quartiere', 'bk.gate.d': 'Per autorizzare il mio ingresso alla portineria, comunichi questi dati.', 'bk.gate.name': 'Nome completo', 'bk.gate.dni': 'Documento (DNI)', 'bk.title': 'La Sua prenotazione', 'bk.paid': 'Prenotazione confermata', 'bk.paid.d': 'Conservi questo codice: Le servirà per lasciare la Sua opinione dopo il servizio.',
   'bk.pending': 'Pagamento in sospeso', 'bk.pending.d': 'Il Suo orario resta riservato per 30 minuti, fino al completamento del pagamento.', 'bk.code': 'Codice di prenotazione',
   'bk.dev': 'Simula pagamento (solo sviluppo)', 'bk.contact': 'La contatterò al numero indicato per concordare i dettagli.', 'bk.share.t': 'Raccomandi il servizio',
   'bk.share.d': 'Se condivide questo codice con chi desidera prenotarmi, quella persona riceverà il 20 % di sconto e Lei ne otterrà un altro 20 % sul servizio successivo.',

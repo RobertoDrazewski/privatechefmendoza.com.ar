@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom';
 import { BRAND } from '@shared/constants.js';
 import { useT } from '../i18n/index.jsx';
+import { INFO, INFO_LINKS } from '../i18n/info.js';
 import { useInstall } from '../hooks/useInstall.js';
 import Icon from './Icon.jsx';
 
 export default function Footer() {
-  const { t } = useT();
+  const { t, lang } = useT();
   const { canInstall, install } = useInstall();
+  const links = (INFO[lang] || INFO.es).links;
   return (
     <footer className="footer thin">
       <div className="wrap footer-row">
@@ -18,6 +20,9 @@ export default function Footer() {
           <small>{t('footer.note')}</small>
         </span>
       </div>
+      <nav className="wrap footer-links" aria-label="info">
+        {INFO_LINKS.map((id) => <Link key={id} to={{ pathname: '/informacion', hash: `#${id}` }}>{links[id]}</Link>)}
+      </nav>
       <div className="wrap footer-mid">
         <Link to="/admin" className="footer-admin"><Icon name="lock" />{t('footer.admin')}</Link>
         {canInstall && <button type="button" className="btn sm" onClick={install}>{t('footer.install')}</button>}

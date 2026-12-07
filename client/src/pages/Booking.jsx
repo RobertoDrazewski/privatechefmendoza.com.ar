@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { slotTime } from '@shared/constants.js';
 import { useT } from '../i18n/index.jsx';
 import { api } from '../lib/api.js';
+import Icon from '../components/Icon.jsx';
 
 export default function Booking() {
   const { t, lang } = useT();
@@ -45,6 +46,19 @@ export default function Booking() {
           <div><dt>{t('pay.guests')}</dt><dd>{booking.persons}</dd></div>
           <div><dt>{t('pay.when')}</dt><dd>{when}</dd></div>
         </dl>
+        {paid && booking.chef && (
+          <div className="rc">
+            <span className="ico"><Icon name="lock" /></span>
+            <span>
+              <h3>{t('bk.gate.t')}</h3>
+              <p>{t('bk.gate.d')}</p>
+              <dl className="sum">
+                <div><dt>{t('bk.gate.name')}</dt><dd>{booking.chef.name}</dd></div>
+                <div><dt>{t('bk.gate.dni')}</dt><dd>{booking.chef.dni}</dd></div>
+              </dl>
+            </span>
+          </div>
+        )}
         {paid && <p className="note">{t('bk.contact')}</p>}
         {paid && <div className="share"><h3>{t('bk.share.t')}</h3><p className="note">{t('bk.share.d')}</p></div>}
         {paid && <p className="note">{t(prep)}</p>}
