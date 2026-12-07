@@ -132,4 +132,9 @@ export default {
   'kids.title': 'Children’s menu', 'kids.tag': 'Children’s menu', 'kids.ask': 'Ask about the children’s menu',
   'kids.sub': 'Dishes designed for the youngest guests: simple, well cooked and with the flavours they love, made with fresh produce.',
   'kids.note': 'Added to the service for the children at the table.',
+  'kids.ask': 'Add to my booking',
+  'kids.sub': 'A gourmet take on the fast food children always ask for, made at home with organic ingredients from local producers.',
+  'kids.promise': 'No preservatives or additives. Organic, healthy ingredients. Every dish is cooked with its internal temperature checked by thermometer, to ensure quality and safety.',
+  'kids.note': 'Added to the service for the children at the table. No drinks: the family provides them.',
+  'kids.q': 'Do you have children?', 'kids.q.hint': 'Gourmet children’s menu, free of preservatives and additives, with controlled cooking. Choose up to {n} dishes in total. The price is shown in the final step.', 'kids.q.count': 'Dishes chosen: {a} of {b}', 'pay.kids': 'Children’s menu',
 };

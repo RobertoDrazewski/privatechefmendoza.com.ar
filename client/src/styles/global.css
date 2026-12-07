@@ -567,3 +567,5 @@ html { scroll-padding-top: 96px; }
 .field.inline{display:flex;align-items:center;gap:8px}.field.inline input{width:80px}
 .wine-head{display:none;font-size:.78rem;border-top:0}
 @media(min-width:760px){.wine-head{display:grid}}
+
+.kids-promise { margin: 18px auto 0; max-width: 62ch; font-size: 1rem; text-align: center; }

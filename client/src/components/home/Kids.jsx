@@ -1,5 +1,6 @@
 import { IDX } from '@shared/ingredients.js';
 import { KIDS_DISHES } from '@shared/kids.js';
+import { Link } from 'react-router-dom';
 import { useT } from '../../i18n/index.jsx';
 import Icon from '../Icon.jsx';
 import Carousel from '../Carousel.jsx';
@@ -22,11 +23,12 @@ export default function Kids() {
               <span className="tag"><Icon name={d.icon} />{' '}{t('kids.tag')}</span>
               <p className="dish-name">{d.n[i]}</p>
               <p className="dish-desc">{d.d[i]}</p>
-              <a href="#contact" className="btn sm">{t('kids.ask')}</a>
+              <Link to="/reservar" className="btn sm">{t('kids.ask')}</Link>
             </div>
           </article>
         ))}
       </Carousel>
+      <p className="lead kids-promise">{t('kids.promise')}</p>
       <p className="note kcal-note">{t('kids.note')}</p>
     </section>
   );

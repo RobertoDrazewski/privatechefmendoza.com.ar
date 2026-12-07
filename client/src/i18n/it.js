@@ -137,4 +137,9 @@ export default {
   'kids.title': 'Menù per bambini', 'kids.tag': 'Menù per bambini', 'kids.ask': 'Chiedi del menù per bambini',
   'kids.sub': 'Piatti pensati per i più piccoli: semplici, ben cotti e con i sapori che amano, preparati con prodotti freschi.',
   'kids.note': 'Si aggiunge al servizio per i bambini a tavola.',
+  'kids.ask': 'Aggiungi alla prenotazione',
+  'kids.sub': 'La versione gourmet del fast food che i bambini chiedono sempre, fatta in casa con ingredienti biologici di produttori locali.',
+  'kids.promise': 'Senza conservanti né additivi. Ingredienti biologici e sani. Ogni piatto viene cotto con la temperatura interna controllata con il termometro, per garantirne qualità e sicurezza.',
+  'kids.note': 'Si aggiunge al servizio per i bambini a tavola. Senza bevande: le mette la famiglia.',
+  'kids.q': 'Avete bambini?', 'kids.q.hint': 'Menù gourmet per bambini, senza conservanti né additivi e con cottura controllata. Scelga fino a {n} piatti in totale. Il prezzo viene mostrato nell\'ultimo passaggio.', 'kids.q.count': 'Piatti scelti: {a} di {b}', 'pay.kids': 'Menù per bambini',
 };

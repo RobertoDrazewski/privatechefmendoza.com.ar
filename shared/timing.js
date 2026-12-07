@@ -45,6 +45,9 @@ export function servicePlan(sel, catalog) {
     lead = T.setup + 30 + 5 * sel.persons;
     service = T.courseMin * 2;
   }
+  // Menú infantil: preparación y control de temperatura de cocción de cada plato.
+  const kids = Object.values(sel.kids || {}).reduce((a, b) => a + (b || 0), 0);
+  if (kids) { lead += 15 + 4 * kids; service += 10; }
   return {
     leadMin: r5(lead),
     serviceMin: r5(service),

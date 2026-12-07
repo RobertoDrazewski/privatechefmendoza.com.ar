@@ -140,4 +140,9 @@ export default {
   'kids.title': 'Menú infantil', 'kids.tag': 'Menú infantil', 'kids.ask': 'Consultar el menú infantil',
   'kids.sub': 'Platos pensados para los más chicos de la mesa: sencillos, bien cocidos y con los sabores que les gustan, preparados con producto fresco.',
   'kids.note': 'Se suma al servicio para los niños que participan de la mesa.',
+  'kids.ask': 'Agregar a mi reserva',
+  'kids.sub': 'La versión gourmet de la comida rápida que los chicos piden siempre, hecha en casa con ingredientes orgánicos y de productores locales.',
+  'kids.promise': 'Sin conservantes ni aditivos. Ingredientes orgánicos y saludables. Cada plato se cocina con la temperatura interna controlada con termómetro, para asegurar su calidad y su seguridad.',
+  'kids.note': 'Se suma al servicio para los niños que participan de la mesa. Sin bebidas: las pone la familia.',
+  'kids.q': '¿Tienen niños?', 'kids.q.hint': 'Menú infantil gourmet, sin conservantes ni aditivos y con cocción controlada. Elija hasta {n} platos en total. El valor se informa en el último paso.', 'kids.q.count': 'Platos elegidos: {a} de {b}', 'pay.kids': 'Menú infantil',
 };

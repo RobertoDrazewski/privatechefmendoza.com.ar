@@ -96,6 +96,10 @@ export default function Prices() {
           <label className="field"><span>Margen sobre el costo de compra (%)</span><input type="number" min="0" max="200" value={p.materials.markupPct} onChange={(e) => set(['materials', 'markupPct'], num(e.target.value))} /></label>
           <label className="field"><span>Dieta médica: productos por persona</span><input type="number" min="0" value={p.materials.dietPerPerson} onChange={(e) => set(['materials', 'dietPerPerson'], num(e.target.value))} /></label>
         </div>
+        <div className="fee-row">
+          <label className="field"><span>Menú infantil: honorario por plato</span><input type="number" min="0" value={p.kids?.perDish ?? 0} onChange={(e) => set(['kids', 'perDish'], num(e.target.value))} /></label>
+        </div>
+        <p className="mute">El menú infantil se cobra por plato (honorario) más los productos con el margen de arriba; sus ingredientes se cargan en Insumos.</p>
         <p className="mute">El margen cubre mermas, hielo y el traslado de la mercadería. Los costos de compra se cargan en Insumos.</p>
       </div>
 

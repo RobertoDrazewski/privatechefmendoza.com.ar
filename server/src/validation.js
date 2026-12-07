@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { DESSERTS, FORMATS, LINES, SEASONS, TIME_RE, validateSelection } from '../../shared/constants.js';
 import { CUTS } from '../../shared/grill.js';
+import { KIDS_KEYS } from '../../shared/kids.js';
 import { WINE_IDS, WINE_MAX } from '../../shared/wines.js';
 
 const counts = (keys) =>
@@ -15,6 +16,7 @@ const selectionSchema = z
     lines: counts(LINES),
     desserts: counts(DESSERTS),
     wines: z.object(Object.fromEntries(WINE_IDS.map((k) => [k, z.number().int().min(0).max(WINE_MAX).optional()]))).strict().default({}),
+    kids: counts(KIDS_KEYS),
     cuts: z.array(z.enum(CUTS.map((c) => c.key))).max(20).default([]),
     notes: z.string().trim().max(1500).default(''),
   })

@@ -1,12 +1,13 @@
 import { store } from './db.js';
 import { DEFAULT_CATALOG } from '../../shared/catalog.js';
 import { mergeCosts } from '../../shared/costs.js';
+import { INGREDIENTS } from '../../shared/ingredients.js';
 import { mergeInfo, publicInfo } from '../../shared/dishinfo.js';
 
 /** Menús e ingredientes vigentes (panel de administración o de fábrica). */
 export function getBase() {
   const saved = store.getSetting('catalog');
-  return { menus: saved?.menus || DEFAULT_CATALOG.menus, ingredients: saved?.ingredients || DEFAULT_CATALOG.ingredients };
+  return { menus: saved?.menus || DEFAULT_CATALOG.menus, ingredients: { ...INGREDIENTS, ...(saved?.ingredients || {}) } };
 }
 
 /** Fichas de los platos: descripción, tiempos y receta. */

@@ -1,4 +1,14 @@
 // Menú infantil: platos simples y bien cocidos. Cada uno: nombre y descripción [es, en, it].
+export const KIDS_KEYS = ['burger', 'strips', 'veg', 'milanesa'];
+
+// Ingredientes por plato infantil [clave, cantidad por plato]. Los precios se cargan en Insumos.
+export const KIDS_ING = {
+  burger: [['carne_picada', 130], ['pan_brioche', 2], ['mozzarella', 20], ['tomate', 30], ['lechuga', 10], ['tomate_triturado', 40], ['azucar', 3], ['vinagre_vino', 3]],
+  strips: [['pechuga', 140], ['huevo', 0.5], ['pan_rallado', 30], ['harina', 10], ['aceite_oliva', 15], ['tomate_triturado', 40], ['azucar', 3], ['vinagre_vino', 3]],
+  veg: [['zanahoria', 60], ['pepino', 60], ['tomate_cherry', 50], ['manzana', 50], ['pera', 40], ['frutillas', 40], ['miel', 5]],
+  milanesa: [['peceto', 130], ['huevo', 0.5], ['pan_rallado', 30], ['aceite_oliva', 15], ['tomate_triturado', 60], ['jamon_cocido', 20], ['mozzarella', 40], ['papa', 160], ['manteca', 10], ['leche', 30]],
+};
+
 export const KIDS_DISHES = [
   { key: 'burger', icon: 'grill', file: 'kids-mini-hamburguesas',
     n: ['Mini hamburguesas', 'Mini burgers', 'Mini hamburger'],

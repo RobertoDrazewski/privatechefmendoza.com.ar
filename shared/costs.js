@@ -21,6 +21,8 @@ export const DEFAULT_PRICES = {
   aceite_coco: 16000, canela: 20000, hojaldre: 8500, garbanzos: 3500, curry: 25000, arroz_basmati: 5500, lentejas: 3500,
   mostaza: 6000, pan_rallado: 3500, galletitas: 7500, gelatina: 30000, pasta_larga: 4000, oregano: 18000, aji: 24000,
   carbon: 1400, vainilla: 60000,
+  // menú infantil (producto orgánico o de productor, sin aditivos): valores de mercado a revisar en Insumos
+  carne_picada: 18500, peceto: 21000, pechuga: 10500, jamon_cocido: 22000, pan_brioche: 1200,
 };
 
 // Vinos: costo de compra y precio de venta por botella, y la etiqueta concreta que se pide al proveedor.

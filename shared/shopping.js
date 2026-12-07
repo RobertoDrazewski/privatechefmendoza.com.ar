@@ -3,6 +3,7 @@ import { DEFAULT_CATALOG } from './catalog.js';
 import { CUTS, GRILL_SIDES, GRILL_TARGET_G } from './grill.js';
 import { lineCost } from './costs.js';
 import { startersOf } from './constants.js';
+import { KIDS_ING } from './kids.js';
 
 const UNIT_U = { es: 'u', en: 'pcs', it: 'pz' };
 
@@ -28,6 +29,10 @@ function shoppingTotals(sel, catalog = DEFAULT_CATALOG) {
     const factor = refG ? Math.min(2, GRILL_TARGET_G / refG) : 1;
     for (const c of picked) add(c.key, c.g ? Math.round(c.g * factor * sel.persons) : c.u * sel.persons);
     for (const [k, q] of GRILL_SIDES) add(k, q * sel.persons);
+  }
+
+  for (const [dish, n] of Object.entries(sel.kids || {})) {
+    if (n) for (const [k, q] of KIDS_ING[dish] || []) add(k, q * n);
   }
 
   if (sel.format === 'menu' || sel.format === 'grill') {

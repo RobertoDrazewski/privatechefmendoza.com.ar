@@ -130,6 +130,12 @@ export const INGREDIENTS = {
   vainilla: ['esencia de vainilla', 'vanilla extract', 'estratto di vaniglia', 'ml', 'a'],
   oregano: ['orégano', 'oregano', 'origano', 'g', 'a'],
   aji: ['ají molido', 'chilli flakes', 'peperoncino', 'g', 'a'],
+  // menú infantil
+  carne_picada: ['carne picada premium (peceto y cuadril)', 'premium minced beef (topside and rump)', 'macinato premium (magatello e codone)', 'g', 'c'],
+  peceto: ['peceto', 'topside', 'magatello', 'g', 'c'],
+  pechuga: ['pechuga de pollo de campo', 'free-range chicken breast', 'petto di pollo ruspante', 'g', 'c'],
+  jamon_cocido: ['jamón cocido natural', 'natural cooked ham', 'prosciutto cotto naturale', 'g', 'c'],
+  pan_brioche: ['pan brioche artesanal', 'artisan brioche bun', 'panino brioche artigianale', 'u', 'a'],
   carbon: ['carbón / leña', 'charcoal / wood', 'carbone / legna', 'g', 'a'],
 };
 

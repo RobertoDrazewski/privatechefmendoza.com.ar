@@ -20,6 +20,8 @@ export const DEFAULT_PRICING = {
     diet: { base: 0, perPerson: 70000, included: 0, dessert: 0 },
     fridge: { base: 90000, perPerson: 0, included: 0, dessert: 0 },
   },
+  // Menú infantil: honorario por plato (cocción controlada, producto orgánico); los productos se suman con el mismo margen.
+  kids: { perDish: 28000 },
   // markupPct: sobre el costo de compra, cubre mermas, hielo y traslado de la mercadería.
   // dietPerPerson: estimación fija de productos para dieta médica.
   materials: { markupPct: 15, dietPerPerson: 30000 },
@@ -45,7 +47,7 @@ export const DEFAULT_PRICING = {
 export function getPricing() {
   const s = store.getSetting('pricing') || {};
   const fee = Object.fromEntries(FORMATS.map((k) => [k, { ...DEFAULT_PRICING.fee[k], ...(s.fee?.[k] || {}) }]));
-  return { ...DEFAULT_PRICING, ...s, fee, materials: { ...DEFAULT_PRICING.materials, ...(s.materials || {}) } };
+  return { ...DEFAULT_PRICING, ...s, fee, materials: { ...DEFAULT_PRICING.materials, ...(s.materials || {}) }, kids: { ...DEFAULT_PRICING.kids, ...(s.kids || {}) } };
 }
 const zoneById = (id) => getPricing().zones.find((z) => z.id === id);
 
@@ -62,10 +64,19 @@ function feeOf(P, sel) {
 
 /** Costo de compra de los productos de una selección, a los precios cargados. */
 const cogsOf = (sel) => materialsCost(sel, getBase(), getCosts().prices);
+const withoutKids = (sel) => ({ ...sel, kids: {} });
+const onlyKids = (sel) => ({ format: 'kids', persons: 0, season: sel.season, starters: {}, lines: {}, desserts: {}, cuts: [], kids: sel.kids || {} });
+
+/** Menú infantil: honorario por plato más el costo de los productos con el margen. */
+function kidsOf(P, sel) {
+  const n = sum(sel.kids);
+  if (!n) return 0;
+  return P.kids.perDish * n + round100(cogsOf(onlyKids(sel)) * (1 + P.materials.markupPct / 100));
+}
 
 /** Productos que se cobran aparte: menú (costo + margen) y dieta (estimación). La parrilla los incluye. */
 function materialsOf(P, sel) {
-  if (sel.format === 'menu') return round100(cogsOf(sel) * (1 + P.materials.markupPct / 100));
+  if (sel.format === 'menu') return round100(cogsOf(withoutKids(sel)) * (1 + P.materials.markupPct / 100));
   if (sel.format === 'diet') return round100(P.materials.dietPerPerson * sel.persons);
   return 0;
 }
@@ -85,8 +96,9 @@ export function quote(selection, zoneId, discountPct = 0) {
   const materials = materialsOf(P, selection);
   const travel = travelOf(P, zone);
   const wines = winesOf(selection);
+  const kids = kidsOf(P, selection);
   const discount = round100((fee * discountPct) / 100);
-  return { currency: P.currency, fee, materials, materialsIncluded: selection.format === 'grill', wines, discount, travel, total: fee + materials + wines - discount + travel };
+  return { currency: P.currency, fee, materials, materialsIncluded: selection.format === 'grill', wines, kids, discount, travel, total: fee + materials + wines + kids - discount + travel };
 }
 
 // ── Simulador de rentabilidad (panel de administración) ───────────────────────

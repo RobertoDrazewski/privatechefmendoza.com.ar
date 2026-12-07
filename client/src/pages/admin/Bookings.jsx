@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { IDX } from '@shared/ingredients.js';
-import { slotTime, startersOf } from '@shared/constants.js';
+import { slotTime, startersOf, sum } from '@shared/constants.js';
+import { KIDS_DISHES } from '@shared/kids.js';
 import { admin, hours, money } from '../../lib/adminApi.js';
 import { downloadPurchaseList } from '../../lib/purchasePdf.js';
 import { useLoad } from './hooks.jsx';
@@ -56,7 +57,7 @@ export default function Bookings() {
           const s = b.selection;
           const q = b.quote;
           const cuts = (s.cuts || []).map((k) => catalog.ingredients[k]?.[IDX.es] || k).join(', ');
-          const shop = b.format === 'menu' || b.format === 'grill';
+          const shop = b.format === 'menu' || b.format === 'grill' || sum(s.kids) > 0;
           return (
             <article className="card booking-card" key={b.code}>
               <div className="row-between">
@@ -67,6 +68,7 @@ export default function Bookings() {
               <p className="mute">{b.client.phone} · {b.client.email} · {b.client.address}</p>
               {b.format === 'menu' && <p className="mute">Entradas: {counts(startersOf(s))}. Principales: {counts(s.lines)}. Postres: {counts(s.desserts)}.</p>}
               {b.format === 'grill' && <p className="mute">Cortes: {cuts}.{counts(s.desserts) ? ` Postres: ${counts(s.desserts)}.` : ''}</p>}
+              {sum(s.kids) > 0 && <p className="mute">Menú infantil: {Object.entries(s.kids).filter(([, n]) => n).map(([k, n]) => `${n} × ${KIDS_DISHES.find((d) => d.key === k)?.n[0] || k}`).join(', ')}.</p>}
               {b.wineOrder?.length > 0 && <p className="mute">Vinos a pedir: {b.wineOrder.map((w) => `${w.qty} × ${w.label || w.name}`).join(' · ')}</p>}
               {s.notes && <p className="mute">“{s.notes}”</p>}
               {b.client.allergies && <p className="mute">Alergias o restricciones: {b.client.allergies}</p>}

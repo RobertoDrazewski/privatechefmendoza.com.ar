@@ -1,5 +1,6 @@
 import { useMemo, useReducer } from 'react';
 import { WINE_MAX, WINE_TOTAL_MAX } from '@shared/wines.js';
+import { KIDS_KEYS } from '@shared/kids.js';
 import { FORMATS, LIMITS, TIME_RE, seasonOf, sum, toISO, validateSelection } from '@shared/constants.js';
 
 export const STEPS = ['who', 'format', 'choose', 'date', 'details', 'pay'];
@@ -16,6 +17,8 @@ const initial = (format) => ({
   desserts: {},
   cuts: [],
   wines: {},
+  kidsOn: false,
+  kids: {},
   notes: '',
   date: '',
   slot: '',
@@ -51,6 +54,12 @@ function reducer(s, a) {
       const room = WINE_TOTAL_MAX - (sum(s.wines) - (s.wines[a.key] || 0));
       return { ...s, wines: { ...s.wines, [a.key]: Math.max(0, Math.min(a.value, WINE_MAX, room)) } };
     }
+    case 'kidsToggle':
+      return { ...s, kidsOn: a.value, kids: a.value ? s.kids : {} };
+    case 'kid': {
+      const room = LIMITS.kidsMax - (sum(s.kids) - (s.kids[a.key] || 0));
+      return { ...s, kids: { ...s.kids, [a.key]: Math.max(0, Math.min(a.value, room)) } };
+    }
     case 'cut':
       return { ...s, cuts: s.cuts.includes(a.key) ? s.cuts.filter((k) => k !== a.key) : [...s.cuts, a.key] };
     case 'client':
@@ -68,8 +77,8 @@ export function useBooking(format) {
   const [s, dispatch] = useReducer(reducer, format, initial);
 
   const selection = useMemo(
-    () => ({ format: s.format, persons: s.persons, season: s.season, starters: s.starters, lines: s.lines, desserts: s.desserts, cuts: s.cuts, wines: s.wines, notes: s.notes }),
-    [s.format, s.persons, s.season, s.starters, s.lines, s.desserts, s.cuts, s.wines, s.notes],
+    () => ({ format: s.format, persons: s.persons, season: s.season, starters: s.starters, lines: s.lines, desserts: s.desserts, cuts: s.cuts, wines: s.wines, kids: s.kidsOn ? s.kids : {}, notes: s.notes }),
+    [s.format, s.persons, s.season, s.starters, s.lines, s.desserts, s.cuts, s.wines, s.kidsOn, s.kids, s.notes],
   );
 
   const valid = useMemo(() => {

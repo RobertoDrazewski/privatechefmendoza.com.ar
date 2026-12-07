@@ -1,6 +1,6 @@
 export const BRAND = 'Private Chef Robert Drążewski Abad';
 
-export const LIMITS = { menuMax: 5, grillMax: 20, minNoticeDays: 3, monthsAhead: 6 };
+export const LIMITS = { menuMax: 5, grillMax: 20, kidsMax: 10, minNoticeDays: 3, monthsAhead: 6 };
 export const FORMATS = ['menu', 'grill', 'diet', 'fridge'];
 export const LINES = ['vegano', 'vegetariano', 'carne', 'pescado'];
 export const DESSERTS = ['vegano', 'lactosa', 'gluten', 'full'];
@@ -44,6 +44,7 @@ export function validateSelection(s) {
     if (d !== 0 && d !== s.persons) return 'desserts';
   }
   if (sum(s.wines) > 24) return 'wines';
+  if (sum(s.kids) > LIMITS.kidsMax) return 'kids';
   if (s.format === 'diet' && (s.notes || '').trim().length < 10) return 'notes';
   if (s.format === 'fridge' && (s.notes || '').trim().length < 20) return 'notes';
   return null;

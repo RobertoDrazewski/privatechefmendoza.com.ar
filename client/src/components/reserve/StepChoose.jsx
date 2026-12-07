@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { DESSERTS, LINES, sum } from '@shared/constants.js';
+import { DESSERTS, LIMITS, LINES, sum } from '@shared/constants.js';
 import { IDX } from '@shared/ingredients.js';
 import { CUTS, GRILL_TARGET_G } from '@shared/grill.js';
 import { useCatalog } from '../../catalog.jsx';
 import { useT } from '../../i18n/index.jsx';
 import Icon from '../Icon.jsx';
 import { WINES, WINE_MAX, recommendWines, wineById } from '@shared/wines.js';
+import { KIDS_DISHES } from '@shared/kids.js';
 import { Counter, DESSERT_ICON, LINE_ICON, SeasonTabs } from '../ui.jsx';
 
 /** Reparte los comensales entre opciones (platos o postres). */
@@ -73,6 +74,38 @@ function WinePicker({ b }) {
   );
 }
 
+/** Menú infantil opcional: solo aparece si la familia tiene niños. */
+function KidsPicker({ b }) {
+  const { t, lang } = useT();
+  const { s, dispatch } = b;
+  const i = IDX[lang];
+  return (
+    <div className="alloc">
+      <button type="button" className="chip" aria-pressed={s.kidsOn} onClick={() => dispatch({ type: 'kidsToggle', value: !s.kidsOn })}>
+        <Icon name={s.kidsOn ? 'check' : 'heart'} />{t('kids.q')}
+      </button>
+      {s.kidsOn && (
+        <>
+          <p className="note">{t('kids.q.hint', { n: LIMITS.kidsMax })}</p>
+          <p className="note" aria-live="polite">{t('kids.q.count', { a: sum(s.kids), b: LIMITS.kidsMax })}</p>
+          <div className="alloc-rows hs">
+            {KIDS_DISHES.map((d) => (
+              <div key={d.key} className="alloc-row">
+                <span className="ico"><Icon name={d.icon} /></span>
+                <span>
+                  <p><strong>{d.n[i]}</strong></p>
+                  <p className="sub">{d.d[i]}</p>
+                </span>
+                <Counter value={s.kids[d.key] || 0} max={LIMITS.kidsMax} label={d.n[i]} onChange={(v) => dispatch({ type: 'kid', key: d.key, value: v })} />
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 export default function StepChoose({ b }) {
   const { t, lang } = useT();
   const { s, dispatch } = b;
@@ -90,6 +123,7 @@ export default function StepChoose({ b }) {
           <textarea value={s.notes} placeholder={t(`choose.${s.format}.ph`)} onChange={(e) => dispatch({ type: 'patch', patch: { notes: e.target.value } })} />
           <p className="note">{t(`choose.${s.format}.hint`)}</p>
         </label>
+        <KidsPicker b={b} />
         {s.format === 'fridge' && <WinePicker b={b} />}
       </>
     );
@@ -136,6 +170,7 @@ export default function StepChoose({ b }) {
       )}
 
       <Allocation title={s.format === 'grill' ? t('choose.desserts.opt') : t('choose.desserts')} group="desserts" b={b} items={dessertItems} />
+      <KidsPicker b={b} />
       <WinePicker b={b} />
     </>
   );

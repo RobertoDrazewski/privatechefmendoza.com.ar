@@ -12,7 +12,7 @@ import { materialsCost } from '../../../shared/shopping.js';
 import { arrivalTime, servicePlan } from '../../../shared/timing.js';
 import { parseSupplierPdf } from '../services/supplier.js';
 import { wineOrder } from '../../../shared/wines.js';
-import { SEASONS, LINES, DESSERTS, FORMATS, slotTime } from '../../../shared/constants.js';
+import { SEASONS, LINES, DESSERTS, FORMATS, slotTime, sum } from '../../../shared/constants.js';
 import { getBase, getCosts, getInfo } from '../catalog.js';
 
 const router = Router();
@@ -41,7 +41,7 @@ router.get('/bookings', (_req, res) => {
   res.json(store.allBookings().map((b) => {
     const plan = servicePlan(b.selection, catalog);
     const time = slotTime(b.slot);
-    const cogs = b.format === 'menu' || b.format === 'grill' ? Math.round(materialsCost(b.selection, catalog, prices)) : null;
+    const cogs = b.format === 'menu' || b.format === 'grill' || sum(b.selection.kids) > 0 ? Math.round(materialsCost(b.selection, catalog, prices)) : null;
     return { ...b, plan: { ...plan, arrival: arrivalTime(time, plan.leadMin) }, cogs, wineOrder: wineOrder(b.selection, wines) };
   }));
 });
@@ -104,7 +104,7 @@ router.get('/accounting', (_req, res) => {
   // Productos estimados de los servicios cobrados, a los precios de compra vigentes.
   const catalog = getBase();
   const { prices } = getCosts();
-  const cogs = Math.round(all.filter((b) => received(b) && (b.format === 'menu' || b.format === 'grill')).reduce((a, b) => a + materialsCost(b.selection, catalog, prices), 0));
+  const cogs = Math.round(all.filter((b) => received(b) && (b.format === 'menu' || b.format === 'grill' || sum(b.selection.kids) > 0)).reduce((a, b) => a + materialsCost(b.selection, catalog, prices), 0));
   res.json({ months: rows, income, expenses, balance: income - expenses, pending, cogs });
 });
 
@@ -118,6 +118,7 @@ const fee = z.object({
 const pricingSchema = z.object({
   currency: z.string().min(3).max(3),
   fee: z.object({ menu: fee, grill: fee, diet: fee, fridge: fee }),
+  kids: z.object({ perDish: z.number().min(0) }).default({ perDish: 28000 }),
   materials: z.object({ markupPct: z.number().min(0).max(200), dietPerPerson: z.number().min(0) }),
   travel: z.object({ perKm: z.number().min(0), minimum: z.number().min(0) }),
   zones: z.array(z.object({ id: z.string().regex(/^[a-z0-9-]{2,40}$/), name: z.string().trim().min(1).max(60), km: z.number().min(0).max(500) })).min(1).max(60),
