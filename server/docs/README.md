@@ -10,5 +10,6 @@ Si un archivo no existe, simplemente no se adjunta. El nombre debe ser exacto; l
 | dni | DNI |
 | carnet-manipulador | Carnet de manipulación de alimentos (Bromatología) |
 | diploma-food-safety | Diploma Food Safety Level 3 |
+| constancia-arca | Constancia de inscripción en ARCA |
 
 Son documentos personales: el repositorio tiene que ser privado.

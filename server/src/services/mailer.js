@@ -55,7 +55,7 @@ const MAIL = {
     terms: 'Condiciones completas',
     docsH: 'Documentación adjunta',
     docsIntro: 'Para su tranquilidad, adjunto mi documentación personal y profesional:',
-    docs: { cv: 'CV', antecedentes: 'Certificado de antecedentes penales', dni: 'DNI', bromatologia: 'Carnet de manipulación de alimentos', diploma: 'Diploma Food Safety Level 3' },
+    docs: { cv: 'CV', antecedentes: 'Certificado de antecedentes penales', dni: 'DNI', bromatologia: 'Carnet de manipulación de alimentos', diploma: 'Diploma Food Safety Level 3', constancia: 'Constancia de inscripción en ARCA' },
     bye: 'Quedo a su disposición.',
   },
   en: {
@@ -80,7 +80,7 @@ const MAIL = {
     terms: 'Full conditions',
     docsH: 'Attached documents',
     docsIntro: 'For your peace of mind, I attach my personal and professional documents:',
-    docs: { cv: 'CV', antecedentes: 'Criminal record certificate', dni: 'National ID (DNI)', bromatologia: 'Food handler card', diploma: 'Food Safety Level 3 diploma' },
+    docs: { cv: 'CV', antecedentes: 'Criminal record certificate', dni: 'National ID (DNI)', bromatologia: 'Food handler card', diploma: 'Food Safety Level 3 diploma', constancia: 'ARCA tax registration certificate' },
     bye: 'I remain at your disposal.',
   },
   it: {
@@ -105,7 +105,7 @@ const MAIL = {
     terms: 'Condizioni complete',
     docsH: 'Documentazione allegata',
     docsIntro: 'Per sua tranquillità, allego la mia documentazione personale e professionale:',
-    docs: { cv: 'CV', antecedentes: 'Certificato del casellario giudiziale', dni: 'Documento d\'identità (DNI)', bromatologia: 'Libretto sanitario alimentare', diploma: 'Diploma Food Safety Level 3' },
+    docs: { cv: 'CV', antecedentes: 'Certificato del casellario giudiziale', dni: 'Documento d\'identità (DNI)', bromatologia: 'Libretto sanitario alimentare', diploma: 'Diploma Food Safety Level 3', constancia: 'Certificato di iscrizione fiscale ARCA' },
     bye: 'Resto a sua disposizione.',
   },
 };
@@ -116,6 +116,7 @@ const DOCS = [
   { key: 'antecedentes', files: () => ['antecedentes'] },
   { key: 'dni', files: () => ['dni'] },
   { key: 'bromatologia', files: () => ['carnet-manipulador'] },
+  { key: 'constancia', files: () => ['constancia-arca'] },
   { key: 'diploma', files: () => ['diploma-food-safety'] },
 ];
 const DOC_EXT = ['pdf', 'jpg', 'jpeg', 'png'];
