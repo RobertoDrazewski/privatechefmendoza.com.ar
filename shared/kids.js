@@ -1,0 +1,23 @@
+// Menú infantil: platos simples y bien cocidos. Cada uno: nombre y descripción [es, en, it].
+export const KIDS_DISHES = [
+  { key: 'burger', icon: 'grill', file: 'kids-mini-hamburguesas',
+    n: ['Mini hamburguesas', 'Mini burgers', 'Mini hamburger'],
+    d: ['Carne vacuna premium, bien cocida, en pan brioche tostado.',
+      'Premium beef, well done, in a toasted brioche bun.',
+      'Manzo di prima qualità, ben cotto, in un panino brioche tostato.'] },
+  { key: 'strips', icon: 'flame', file: 'kids-chicken-strips',
+    n: ['Tiras de pollo apanadas', 'Chicken strips', 'Strisce di pollo impanate'],
+    d: ['Pechuga de pollo apanada en bastones, tierna por dentro y crocante por fuera, con ketchup.',
+      'Breaded chicken breast strips, tender inside and crisp outside, with ketchup.',
+      'Petto di pollo impanato a bastoncini, tenero dentro e croccante fuori, con ketchup.'] },
+  { key: 'veg', icon: 'leaf', file: 'kids-ensalada-y-frutas',
+    n: ['Bastones de verdura y frutas', 'Veggie sticks and fruit salad', 'Bastoncini di verdure e frutta'],
+    d: ['Bastones de zanahoria y pepino con tomates cherry, y una pequeña ensalada de frutas casera.',
+      'Carrot and cucumber sticks with cherry tomatoes, and a small homemade fruit salad.',
+      'Bastoncini di carota e cetriolo con pomodorini, e una piccola macedonia fatta in casa.'] },
+  { key: 'milanesa', icon: 'hat', file: 'kids-milanesa-napolitana',
+    n: ['Milanesa napolitana con puré', 'Milanesa napolitana with mash', 'Milanesa napoletana con purè'],
+    d: ['Milanesa de peceto con salsa de tomate, jamón y queso gratinado, acompañada de puré de papa.',
+      'Topside milanesa with tomato sauce, ham and melted cheese, served with mashed potato.',
+      'Milanesa di magatello con salsa di pomodoro, prosciutto e formaggio gratinato, con purè di patate.'] },
+];

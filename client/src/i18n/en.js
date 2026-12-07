@@ -129,4 +129,7 @@ export default {
   'grill.sub': 'Besides my signature cooking, I prepare the classic Argentine recipes: ideal for a national holiday, a family celebration, or for visitors who want to discover the local cuisine.',
   'grill.cta': 'Book the asado',
   'grill.p3': 'Some dishes are eaten all year and others have their season: locro, for example, is more of a winter dish. Available for groups of up to twenty guests.',
+  'kids.title': 'Children’s menu', 'kids.tag': 'Children’s menu', 'kids.ask': 'Ask about the children’s menu',
+  'kids.sub': 'Dishes designed for the youngest guests: simple, well cooked and with the flavours they love, made with fresh produce.',
+  'kids.note': 'Added to the service for the children at the table.',
 };

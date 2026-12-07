@@ -1,6 +1,7 @@
 import Hero from '../components/home/Hero.jsx';
 import Menus from '../components/home/Menus.jsx';
 import Grill from '../components/home/Grill.jsx';
+import Kids from '../components/home/Kids.jsx';
 import Special from '../components/home/Special.jsx';
 import How from '../components/home/How.jsx';
 import Community from '../components/home/Community.jsx';
@@ -12,6 +13,7 @@ export default function Home() {
       <Hero />
       <Menus />
       <Grill />
+      <Kids />
       <Special />
       <How />
       <Community />

@@ -137,4 +137,7 @@ export default {
   'grill.sub': 'Además de la cocina de autor, preparo las recetas argentinas de toda la vida: ideales para una fecha patria, una celebración familiar o para quien visita el país y desea conocer su gastronomía.',
   'grill.cta': 'Reservar el asado',
   'grill.p3': 'Algunos platos se comen todo el año y otros tienen su estación: el locro, por ejemplo, es más propio del invierno. Disponible para grupos de hasta veinte comensales.',
+  'kids.title': 'Menú infantil', 'kids.tag': 'Menú infantil', 'kids.ask': 'Consultar el menú infantil',
+  'kids.sub': 'Platos pensados para los más chicos de la mesa: sencillos, bien cocidos y con los sabores que les gustan, preparados con producto fresco.',
+  'kids.note': 'Se suma al servicio para los niños que participan de la mesa.',
 };

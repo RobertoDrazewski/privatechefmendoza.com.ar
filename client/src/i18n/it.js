@@ -134,4 +134,7 @@ export default {
   'grill.sub': 'Oltre alla cucina d’autore, preparo le ricette argentine di sempre: ideali per una festa patria, una celebrazione di famiglia o per chi visita il paese e vuole conoscerne la gastronomia.',
   'grill.cta': 'Prenota l’asado',
   'grill.p3': 'Alcuni piatti si mangiano tutto l’anno e altri hanno la loro stagione: il locro, ad esempio, è più invernale. Disponibile per gruppi fino a venti persone.',
+  'kids.title': 'Menù per bambini', 'kids.tag': 'Menù per bambini', 'kids.ask': 'Chiedi del menù per bambini',
+  'kids.sub': 'Piatti pensati per i più piccoli: semplici, ben cotti e con i sapori che amano, preparati con prodotti freschi.',
+  'kids.note': 'Si aggiunge al servizio per i bambini a tavola.',
 };
