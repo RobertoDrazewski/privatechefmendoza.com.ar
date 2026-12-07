@@ -133,4 +133,8 @@ export default {
   'reviews.title': 'Opiniones', 'reviews.note': 'Solo pueden opinar quienes ya fueron atendidos. Cada opinión se revisa antes de publicarse.',
   'rv.name': 'Su nombre (solo el nombre de pila)', 'rv.anon': 'Anónimo', 'rv.anon.pick': 'Prefiero publicar mi opinión de forma anónima',
   'rv.thanks': 'Muchas gracias. Su opinión fue recibida y se publicará una vez revisada.',
+  'nav.grill': 'Cocina argentina', 'grill.title': 'Cocina argentina', 'grill.tag': 'Cocina argentina', 'grill.ask': 'Consultar este plato',
+  'grill.sub': 'Además de la cocina de autor, preparo las recetas argentinas de toda la vida: ideales para una fecha patria, una celebración familiar o para quien visita el país y desea conocer su gastronomía.',
+  'grill.cta': 'Reservar el asado',
+  'grill.p3': 'Algunos platos se comen todo el año y otros tienen su estación: el locro, por ejemplo, es más propio del invierno. Disponible para grupos de hasta veinte comensales.',
 };

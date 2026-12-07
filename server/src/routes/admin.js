@@ -10,6 +10,7 @@ import { DEFAULT_CATALOG } from '../../../shared/catalog.js';
 import { DEFAULT_DISHINFO, publicInfo } from '../../../shared/dishinfo.js';
 import { materialsCost } from '../../../shared/shopping.js';
 import { arrivalTime, servicePlan } from '../../../shared/timing.js';
+import { parseSupplierPdf } from '../services/supplier.js';
 import { wineOrder } from '../../../shared/wines.js';
 import { SEASONS, LINES, DESSERTS, FORMATS, slotTime } from '../../../shared/constants.js';
 import { getBase, getCosts, getInfo } from '../catalog.js';
@@ -156,7 +157,8 @@ router.delete('/dishinfo', (_req, res) => { store.delSetting('dishinfo'); res.js
 const costsSchema = z.object({
   prices: z.record(z.string(), z.number().min(0).max(1e8)),
   kcal: z.record(z.string(), z.number().min(0).max(1000)),
-  wines: z.record(z.string(), z.object({ label: z.string().trim().max(120).default(''), img: z.string().trim().max(300).default(''), cost: z.number().min(0).max(1e7), price: z.number().min(0).max(1e7) })).default({}),
+  wineMarkup: z.number().min(0).max(200).default(10),
+  wines: z.record(z.string(), z.object({ label: z.string().trim().max(120).default(''), img: z.string().trim().max(300).default(''), code: z.number().int().min(0).default(0), cost: z.number().min(0).max(1e7), price: z.number().min(0).max(1e7) })).default({}),
   suppliers: z.array(z.object({
     id: z.string().regex(/^[a-z0-9-]{2,40}$/),
     name: z.string().trim().min(1).max(80),
@@ -165,6 +167,18 @@ const costsSchema = z.object({
     address: z.string().trim().max(160).default(''),
     notes: z.string().trim().max(400).default(''),
   })).max(60),
+});
+// Lista de precios del proveedor (PDF): se lee en el servidor y reemplaza los artículos del mismo rubro.
+router.get('/supplier', (_req, res) => res.json(store.getSetting('supplier') || { updated: 0, items: [] }));
+router.post('/supplier', async (req, res) => {
+  const { data } = z.object({ data: z.string().min(100).max(8_000_000) }).parse(req.body);
+  let parsed;
+  try { parsed = await parseSupplierPdf(Buffer.from(data, 'base64')); } catch { return res.status(400).json({ error: 'pdf' }); }
+  if (!parsed.items.length) return res.status(400).json({ error: 'empty' });
+  const cur = store.getSetting('supplier') || { items: [] };
+  const items = [...cur.items.filter((i) => i.kind !== parsed.kind), ...parsed.items];
+  store.putSetting('supplier', { updated: Date.now(), items });
+  res.json({ kind: parsed.kind, count: parsed.items.length, total: items.length });
 });
 router.get('/costs', (_req, res) => res.json(getCosts()));
 router.put('/costs', (req, res) => { store.putSetting('costs', costsSchema.parse(req.body)); ok(res); });

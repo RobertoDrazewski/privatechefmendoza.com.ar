@@ -293,7 +293,7 @@ input[type='date'], input[type='number'], input[type='password'] { min-height: 4
 @media(min-width:900px){.wine-grid{grid-template-columns:1fr 1fr}}
 .tag-rec{margin-left:8px;padding:2px 8px;border:1px solid var(--gold,#c9a24a);border-radius:999px;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold,#c9a24a)}
 .wine-edit{display:grid;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
-@media(min-width:760px){.wine-edit{grid-template-columns:1fr 1.2fr 1.2fr 1fr;align-items:center}}
+@media(min-width:760px){.wine-edit{grid-template-columns:1fr 1.5fr 1fr 1fr;align-items:center}}
 
 /* Formulario de contacto */
 .contact-form{display:grid;gap:14px;max-width:640px}
@@ -563,3 +563,7 @@ html { scroll-padding-top: 96px; }
 .footer-powered a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .duo-col > .note { text-align: center; max-width: 100%; margin: 0 0 18px; }
 .duo-col > .btn { display: flex; width: fit-content; margin-inline: auto; }
+.wine-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:10px 0}
+.field.inline{display:flex;align-items:center;gap:8px}.field.inline input{width:80px}
+.wine-head{display:none;font-size:.78rem;border-top:0}
+@media(min-width:760px){.wine-head{display:grid}}

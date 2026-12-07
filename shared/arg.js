@@ -1,0 +1,23 @@
+// Cocina argentina: platos de la mesa de siempre. Cada uno: nombre y descripción [es, en, it] y vino de maridaje.
+export const ARG_DISHES = [
+  { key: 'asado', icon: 'grill', file: 'parrillada', wine: 'malbec', reserve: true,
+    n: ['Asado argentino', 'Argentine asado', 'Asado argentino'],
+    d: ['Tira de asado, vacío, entraña, chorizo y achuras sobre brasas, con la sal justa como único aderezo. Usted elige los cortes de un listado completo.',
+      'Short rib, flank, skirt, chorizo and offal over embers, with just the right salt. You choose the cuts from a full list.',
+      'Costata, vacío, entraña, chorizo e frattaglie sulla brace, con il giusto sale. Lei sceglie i tagli da un elenco completo.'] },
+  { key: 'locro', icon: 'flame', file: 'locro', wine: 'cabfranc',
+    n: ['Locro criollo', 'Locro criollo', 'Locro criollo'],
+    d: ['El guiso patrio de maíz, porotos, zapallo y carnes, de cocción lenta. Ideal para las fiestas patrias; se come todo el año, aunque por tradición es más propio del invierno.',
+      'The national stew of corn, beans, squash and meats, slow-cooked. Ideal for national holidays; eaten all year, though traditionally a winter dish.',
+      'Lo stufato nazionale di mais, fagioli, zucca e carni, a cottura lenta. Ideale per le feste patrie; si mangia tutto l’anno, anche se per tradizione è più invernale.'] },
+  { key: 'empanadas', icon: 'hat', file: 'empanadas', wine: 'malbec',
+    n: ['Empanadas de carne', 'Beef empanadas', 'Empanadas di carne'],
+    d: ['Solo de carne, con receta propia: muy jugosas y de mucho sabor, hechas a mano.',
+      'Beef only, from my own recipe: very juicy and full of flavour, made by hand.',
+      'Solo di carne, con ricetta propria: molto succose e piene di sapore, fatte a mano.'] },
+  { key: 'pastel', icon: 'wheat', file: 'pastel-de-papa', wine: 'bonarda',
+    n: ['Pastel de papa', 'Argentine shepherd’s pie', 'Pastel de papa'],
+    d: ['Carne especiada bajo un puré de papa gratinado al horno. Un clásico de la mesa familiar.',
+      'Spiced beef under oven-browned mashed potato. A classic of the family table.',
+      'Carne speziata sotto un purè di patate gratinato al forno. Un classico della tavola di famiglia.'] },
+];

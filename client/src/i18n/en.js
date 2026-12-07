@@ -125,4 +125,8 @@ export default {
   'reviews.title': 'Reviews', 'reviews.note': 'Only clients who have been served can leave a review. Each one is checked before it is published.',
   'rv.name': 'Your name (first name only)', 'rv.anon': 'Anonymous', 'rv.anon.pick': 'I prefer to post my review anonymously',
   'rv.thanks': 'Thank you very much. Your review was received and will be published once checked.',
+  'nav.grill': 'Argentine cooking', 'grill.title': 'Argentine cooking', 'grill.tag': 'Argentine cooking', 'grill.ask': 'Ask about this dish',
+  'grill.sub': 'Besides my signature cooking, I prepare the classic Argentine recipes: ideal for a national holiday, a family celebration, or for visitors who want to discover the local cuisine.',
+  'grill.cta': 'Book the asado',
+  'grill.p3': 'Some dishes are eaten all year and others have their season: locro, for example, is more of a winter dish. Available for groups of up to twenty guests.',
 };

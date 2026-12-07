@@ -15,12 +15,40 @@ export default function Supplies() {
   const [data, setData] = useState(null);
   const [draft, setDraft] = useState({ name: '', cats: [], phone: '', address: '', notes: '' });
   const [state, run] = useSave();
+  const [supplier, setSupplier] = useState({ updated: 0, items: [] });
+  const [upMsg, setUpMsg] = useState('');
+  useEffect(() => { admin.supplier().then(setSupplier).catch(() => {}); }, []);
   useEffect(() => { Promise.all([admin.costs(), admin.catalog()]).then(([costs, catalog]) => setData({ costs, catalog })); }, []);
   if (!data) return null;
   const { costs, catalog } = data;
   const edit = (fn) => setData((cur) => { const n = structuredClone(cur); fn(n.costs); return n; });
   const save = () => run(() => admin.saveCosts(costs)).catch(() => {});
   const reset = async () => { if (confirm('¿Volver a los precios de ejemplo? Se pierden tus precios y proveedores.')) setData({ ...data, costs: await admin.resetCosts() }); };
+  const wineItems = supplier.items.filter((i) => i.kind === 'vino' || i.kind === 'espumante');
+  const sellPrice = (cost) => Math.round((cost * (1 + (costs.wineMarkup ?? 10) / 100)) / 50) * 50;
+  const pick = (id, label) => edit((c) => {
+    c.wines[id].label = label;
+    const it = wineItems.find((i) => i.name === label);
+    if (it) { c.wines[id].code = it.code; c.wines[id].cost = it.price; c.wines[id].price = sellPrice(it.price); }
+  });
+  const repriceAll = () => edit((c) => { for (const id of Object.keys(c.wines)) c.wines[id].price = sellPrice(c.wines[id].cost); });
+  const refreshCosts = () => edit((c) => {
+    for (const id of Object.keys(c.wines)) {
+      const it = wineItems.find((i) => i.code === c.wines[id].code);
+      if (it) { c.wines[id].cost = it.price; c.wines[id].price = sellPrice(it.price); }
+    }
+  });
+  const upload = async (files) => {
+    setUpMsg('Leyendo…');
+    try {
+      for (const f of files) {
+        const b64 = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(f); });
+        await admin.uploadSupplier(b64);
+      }
+      setSupplier(await admin.supplier());
+      setUpMsg('Lista actualizada. Usá «Actualizar costos desde la lista» y guardá.');
+    } catch { setUpMsg('No pude leer ese PDF: tiene que ser la lista de precios del proveedor.'); }
+  };
   const toggle = (cats, c) => (cats.includes(c) ? cats.filter((x) => x !== c) : [...cats, c]);
   const addSupplier = () => {
     const id = `${slug(draft.name) || 'proveedor'}-${Date.now().toString(36)}`;
@@ -59,13 +87,26 @@ export default function Supplies() {
 
       <div className="card">
         <h3>Vinos de Mendoza</h3>
-        <p className="mute">Escribí la etiqueta concreta que le pedís a tu proveedor, lo que te cuesta cada botella y el precio al que la ofrecés. El cliente solo ve el precio en el último paso de la reserva.</p>
-        <div className="price-head mute"><span>Vino y etiqueta</span><span>Costo por botella</span><span>Precio de venta</span></div>
+        <p className="mute">Subí los PDF de lista de precios de tu proveedor (vinos, espumantes) y elegí para cada estilo el vino real. El costo sale de la lista y el precio de venta suma el recargo por retiro en depósito. El cliente ve el vino y su foto; el precio solo aparece en el último paso de la reserva.</p>
+        <div className="wine-tools">
+          <label className="btn sm">
+            Subir lista del proveedor (PDF)
+            <input type="file" accept="application/pdf" multiple hidden onChange={(e) => { upload([...e.target.files]); e.target.value = ''; }} />
+          </label>
+          <label className="field inline"><span>Recargo sobre el costo (%)</span>
+            <input type="number" min="0" max="200" value={costs.wineMarkup ?? 10} onChange={(e) => edit((c) => { c.wineMarkup = num(e.target.value); })} />
+          </label>
+          <button type="button" className="btn sm" onClick={repriceAll}>Recalcular precios de venta</button>
+          <button type="button" className="btn sm" onClick={refreshCosts} disabled={!supplier.items.length}>Actualizar costos desde la lista</button>
+        </div>
+        <p className="mute">{supplier.items.length ? `Lista cargada: ${supplier.items.filter((i) => i.kind === 'vino').length} vinos, ${supplier.items.filter((i) => i.kind === 'espumante').length} espumantes, ${supplier.items.filter((i) => i.kind === 'bebida').length} bebidas${supplier.updated ? ` · ${new Date(supplier.updated).toLocaleDateString('es-AR')}` : ''}.` : 'Todavía no cargaste ninguna lista.'}{upMsg && ` ${upMsg}`}</p>
+        <datalist id="supplier-wines">{wineItems.map((i) => <option key={i.code} value={i.name} />)}</datalist>
+        <div className="wine-edit wine-head mute"><span>Estilo</span><span>Etiqueta (elegir de la lista)</span><span>Foto</span><span>Costo · Venta</span></div>
         {WINES.map((w) => (
           <div className="wine-edit" key={w.id}>
             <span><strong>{w.n[0]}</strong> <small className="mute">{w.z[0]}</small></span>
-            <input type="text" aria-label={`Etiqueta de ${w.n[0]}`} placeholder="Etiqueta (bodega y línea)" value={costs.wines[w.id]?.label || ''} onChange={(e) => edit((c) => { c.wines[w.id].label = e.target.value; })} />
-            <input type="url" aria-label={`Foto de ${w.n[0]}`} placeholder="Foto (dirección de la imagen, opcional)" value={costs.wines[w.id]?.img || ''} onChange={(e) => edit((c) => { c.wines[w.id].img = e.target.value; })} />
+            <input type="text" list="supplier-wines" aria-label={`Etiqueta de ${w.n[0]}`} placeholder="Escribí para buscar en la lista" value={costs.wines[w.id]?.label || ''} onChange={(e) => pick(w.id, e.target.value)} />
+            <input type="url" aria-label={`Foto de ${w.n[0]}`} placeholder="Dirección de la imagen (opcional)" value={costs.wines[w.id]?.img || ''} onChange={(e) => edit((c) => { c.wines[w.id].img = e.target.value; })} />
             <div className="price-row">
               <input type="number" min="0" aria-label={`Costo de ${w.n[0]}`} value={costs.wines[w.id]?.cost ?? 0} onChange={(e) => edit((c) => { c.wines[w.id].cost = num(e.target.value); })} />
               <input type="number" min="0" aria-label={`Precio de ${w.n[0]}`} value={costs.wines[w.id]?.price ?? 0} onChange={(e) => edit((c) => { c.wines[w.id].price = num(e.target.value); })} />

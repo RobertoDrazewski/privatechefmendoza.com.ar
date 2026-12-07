@@ -24,19 +24,20 @@ export const DEFAULT_PRICES = {
 };
 
 // Vinos: costo de compra y precio de venta por botella, y la etiqueta concreta que se pide al proveedor.
-// Etiquetas reales y precio de góndola de referencia por botella (Jumbo Argentina, dic. 2026). El costo es una
-// estimación (75 %) hasta tener la lista de Mauro: se reemplazan en el panel (Insumos → Vinos).
+// Vinos reales y costo por botella según la lista del proveedor (16/11/2026). El precio de venta suma el
+// recargo por retiro en depósito (DEFAULT_WINE_MARKUP). Todo se edita en el panel (Insumos → Vinos).
+export const DEFAULT_WINE_MARKUP = 10;
 export const DEFAULT_WINE_PRICES = {
-  espumante: { label: 'Salentein Brut Nature', cost: 14400, price: 19200, img: 'https://jumboargentina.vteximg.com.br/arquivos/ids/927963/12411128004.jpg' },
-  sauvignon: { label: 'Salentein Reserve Sauvignon Blanc', cost: 12500, price: 16650, img: 'https://jumboargentina.vteximg.com.br/arquivos/ids/789338/Vino-Salentein-Reserve-Sauvignon-Blanc-1-985766.jpg' },
-  chardonnay: { label: 'Salentein Reserve Chardonnay', cost: 12700, price: 16900, img: 'https://jumboargentina.vteximg.com.br/arquivos/ids/789337/Vino-Salentein-Reserve-Chardonnay-1-985765.jpg' },
-  rosado: { label: 'Alamos Malbec Rosé', cost: 8900, price: 11850, img: '' },
-  pinot: { label: 'Salentein Reserve Pinot Noir', cost: 13050, price: 17400, img: 'https://jumboargentina.vteximg.com.br/arquivos/ids/789332/Vino-Salentein-Reserve-Pinot-Noir-1-985760.jpg' },
-  bonarda: { label: 'Alamos Bonarda', cost: 8900, price: 11850, img: 'https://jumboargentina.vteximg.com.br/arquivos/ids/928628/Vino-Alamos-Bonarda-750ml-1-1064912.jpg' },
-  cabfranc: { label: 'Salentein Reserve Cabernet Franc', cost: 13050, price: 17400, img: 'https://jumboargentina.vteximg.com.br/arquivos/ids/789334/Vino-Salentein-Reserve-Cabernet-Franc-1-985762.jpg' },
-  malbec: { label: 'Luigi Bosca Reserva Malbec', cost: 14300, price: 19050, img: 'https://jumboargentina.vteximg.com.br/arquivos/ids/685495/Vino-Tinto-Luigi-Bosca-Reserva-Malbec-750-Cc-1-248025.jpg' },
-  malbec_altura: { label: 'D.V. Catena Malbec-Malbec', cost: 22800, price: 30350, img: 'https://jumboargentina.vteximg.com.br/arquivos/ids/836614/Vino-Tinto-D-v-Catena-Malbec-Malbec-750-Cc-1-248949.jpg' },
-  tardio: { label: 'Santa Julia Tardío (500 ml)', cost: 6750, price: 9000, img: 'https://jumboargentina.vteximg.com.br/arquivos/ids/691269/Vino-Blanco-Santa-Julia-Tard-o-500-Cc-1-13591.jpg' },
+  espumante: { code: 271, label: 'Salentein Espumante Brut Nature', cost: 11350, price: 12500, img: 'https://jumboargentina.vteximg.com.br/arquivos/ids/927963/12411128004.jpg' },
+  sauvignon: { code: 1912, label: 'Salentein Killka Sauvignon Blanc', cost: 6000, price: 6600, img: 'https://jumboargentina.vteximg.com.br/arquivos/ids/789325/Vino-Killka-Sauvignon-Blanc-1-985753.jpg' },
+  chardonnay: { code: 2088, label: 'Salentein Reserva Chardonnay', cost: 9200, price: 10100, img: 'https://jumboargentina.vteximg.com.br/arquivos/ids/789337/Vino-Salentein-Reserve-Chardonnay-1-985765.jpg' },
+  rosado: { code: 188, label: 'Alamos Maceración Atenuada Malbec (rosado)', cost: 7500, price: 8250, img: 'https://jumboargentina.vteximg.com.br/arquivos/ids/709734/Vino-Tinto-Alamos-Maceraci-n-Atenuada-Malbec-750-Cc-1-11596.jpg' },
+  pinot: { code: 263, label: 'Salentein Reserva Pinot Noir', cost: 9700, price: 10650, img: 'https://jumboargentina.vteximg.com.br/arquivos/ids/789332/Vino-Salentein-Reserve-Pinot-Noir-1-985760.jpg' },
+  bonarda: { code: 633, label: 'Familia Zuccardi Serie A Bonarda', cost: 9850, price: 10850, img: 'https://carrefourar.vteximg.com.br/arquivos/ids/821962/7791728021349_02.jpg' },
+  cabfranc: { code: 3558, label: 'Salentein Reserva Cabernet Franc', cost: 9650, price: 10600, img: 'https://jumboargentina.vteximg.com.br/arquivos/ids/789334/Vino-Salentein-Reserve-Cabernet-Franc-1-985762.jpg' },
+  malbec: { code: 794, label: 'Luigi Bosca Reserva Malbec', cost: 14500, price: 15950, img: 'https://jumboargentina.vteximg.com.br/arquivos/ids/685495/Vino-Tinto-Luigi-Bosca-Reserva-Malbec-750-Cc-1-248025.jpg' },
+  malbec_altura: { code: 197, label: 'D.V. Catena Malbec-Malbec', cost: 21150, price: 23250, img: 'https://jumboargentina.vteximg.com.br/arquivos/ids/836614/Vino-Tinto-D-v-Catena-Malbec-Malbec-750-Cc-1-248949.jpg' },
+  tardio: { code: 1265, label: 'Las Perdices Late Harvest Blanco', cost: 9200, price: 10100, img: 'https://carrefourar.vteximg.com.br/arquivos/ids/246229/7798123973846_02.jpg' },
 };
 
 const DEFAULT_SUPPLIERS = [
@@ -48,7 +49,8 @@ export const mergeCosts = (saved) => ({
   prices: { ...DEFAULT_PRICES, ...(saved?.prices || {}) },
   kcal: { ...(saved?.kcal || {}) },
   suppliers: saved?.suppliers || DEFAULT_SUPPLIERS,
-  wines: Object.fromEntries(Object.entries(DEFAULT_WINE_PRICES).map(([id, d]) => [id, { label: '', img: '', ...d, ...(saved?.wines?.[id] || {}) }])),
+  wineMarkup: saved?.wineMarkup ?? DEFAULT_WINE_MARKUP,
+  wines: Object.fromEntries(Object.entries(DEFAULT_WINE_PRICES).map(([id, d]) => [id, { label: '', img: '', code: 0, ...d, ...(saved?.wines?.[id] || {}) }])),
 });
 
 /** Costo de una cantidad: g y ml se pagan por kg y por litro; las unidades, por unidad. */

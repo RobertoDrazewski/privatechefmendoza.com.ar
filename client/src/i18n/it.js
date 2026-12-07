@@ -130,4 +130,8 @@ export default {
   'reviews.title': 'Opinioni', 'reviews.note': 'Possono esprimersi solo i clienti già serviti. Ogni opinione viene controllata prima della pubblicazione.',
   'rv.name': 'Il Suo nome (solo il nome di battesimo)', 'rv.anon': 'Anonimo', 'rv.anon.pick': 'Preferisco pubblicare la mia opinione in forma anonima',
   'rv.thanks': 'Grazie di cuore. La Sua opinione è stata ricevuta e sarà pubblicata dopo la verifica.',
+  'nav.grill': 'Cucina argentina', 'grill.title': 'Cucina argentina', 'grill.tag': 'Cucina argentina', 'grill.ask': 'Chiedi di questo piatto',
+  'grill.sub': 'Oltre alla cucina d’autore, preparo le ricette argentine di sempre: ideali per una festa patria, una celebrazione di famiglia o per chi visita il paese e vuole conoscerne la gastronomia.',
+  'grill.cta': 'Prenota l’asado',
+  'grill.p3': 'Alcuni piatti si mangiano tutto l’anno e altri hanno la loro stagione: il locro, ad esempio, è più invernale. Disponibile per gruppi fino a venti persone.',
 };
