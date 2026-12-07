@@ -619,3 +619,19 @@ html { scroll-padding-top: 96px; }
 .close-btn { width: 100%; min-height: 48px; justify-content: center; text-align: center; cursor: pointer; }
 .close-btn.off { opacity: 0.6; pointer-events: none; }
 .close-photo { width: 100%; max-height: 360px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
+
+/* Footer: sello al centro, datos a los costados */
+.footer.thin { padding: 28px 0 20px; gap: 16px; }
+.footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; align-items: start; }
+.footer-seal { grid-column: 1 / -1; order: -1; justify-self: center; }
+.footer-seal img { display: block; width: min(60vw, 220px); height: auto; border-radius: 50%; }
+.footer-side { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.footer-side.end { justify-items: end; text-align: right; }
+.footer.thin .footer-side .lockup { text-align: left; justify-items: start; }
+.footer-side .footer-links { flex-direction: column; flex-wrap: nowrap; gap: 6px; align-items: flex-end; }
+.footer.thin .footer-side .footer-admin { justify-self: end; }
+@media (min-width: 820px) {
+  .footer-grid { grid-template-columns: 1fr auto 1fr; align-items: center; gap: 32px; }
+  .footer-seal { grid-column: auto; order: 0; }
+  .footer-seal img { width: 220px; }
+}
