@@ -17,9 +17,7 @@ export default function Reviews() {
         <h2>{t('reviews.title')}</h2>
         <p className="lead">{t('reviews.note')}</p>
       </div>
-      {list.length === 0 ? (
-        <p className="note">{t('reviews.empty')}</p>
-      ) : (
+      {list.length > 0 && (
         <Carousel always className="rv-track">
           {list.map((r, i) => (
             <article key={i} className="rc review" style={{ display: 'block' }}>
