@@ -142,4 +142,9 @@ export default {
   'kids.promise': 'Senza conservanti né additivi. Ingredienti biologici e sani. Ogni piatto viene cotto con la temperatura interna controllata con il termometro, per garantirne qualità e sicurezza.',
   'kids.note': 'Si aggiunge al servizio per i bambini a tavola. Senza bevande: le mette la famiglia.',
   'kids.q': 'Avete bambini?', 'kids.q.hint': 'Menù gourmet per bambini, senza conservanti né additivi e con cottura controllata. Scelga fino a {n} piatti in totale. Il prezzo viene mostrato nell\'ultimo passaggio.', 'kids.q.count': 'Piatti scelti: {a} di {b}', 'pay.kids': 'Menù per bambini',
+  'allergens.t': 'Allergie alimentari', 'allergens.hint': 'Selezioni quelle che la riguardano. Sono i 14 allergeni da dichiarare per legge nel Regno Unito. Se non ne ha, non selezioni nulla.', 'allergens.promise': 'Garantisco sempre che non ci sia contaminazione crociata nel trasporto dei prodotti.',
+  'dislikes.t': 'C’è qualcosa che non Le piace?', 'dislikes.hint': 'Tocchi ciò che desidera togliere dai piatti scelti. Mi adatto sempre alle Sue preferenze.', 'dislikes.without': 'Senza {x}',
+  'about.p1': 'Sono Robert Drążewski Abad, chef formato in cucine inglesi, francesi e italiane di alto livello.',
+  'about.p2': 'Creo ogni menù personalmente, con ricette imparate nel corso della mia carriera in diversi ristoranti e adattate al prodotto locale: fresco, biologico, fatto a mano e di piccoli produttori di Mendoza.',
+  'about.p3': 'Più di un pasto, un’esperienza nell’intimità della Sua casa. Lavoro solo su segnalazione e con totale riservatezza.',
 };

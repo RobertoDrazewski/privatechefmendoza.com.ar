@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { DESSERTS, FORMATS, LINES, SEASONS, TIME_RE, validateSelection } from '../../shared/constants.js';
 import { CUTS } from '../../shared/grill.js';
+import { ALLERGEN_KEYS } from '../../shared/allergens.js';
 import { KIDS_KEYS } from '../../shared/kids.js';
 import { WINE_IDS, WINE_MAX } from '../../shared/wines.js';
 
@@ -17,6 +18,7 @@ const selectionSchema = z
     desserts: counts(DESSERTS),
     wines: z.object(Object.fromEntries(WINE_IDS.map((k) => [k, z.number().int().min(0).max(WINE_MAX).optional()]))).strict().default({}),
     kids: counts(KIDS_KEYS),
+    exclude: z.array(z.string().regex(/^[a-z0-9_]{1,40}$/)).max(60).default([]),
     cuts: z.array(z.enum(CUTS.map((c) => c.key))).max(20).default([]),
     notes: z.string().trim().max(1500).default(''),
   })
@@ -32,6 +34,7 @@ export const clientSchema = z.object({
   address: z.string().trim().min(5).max(200),
   barrio: z.string().trim().max(80).default(''),
   allergies: z.string().trim().max(500).default(''),
+  allergens: z.array(z.enum(ALLERGEN_KEYS)).max(14).optional(),
 });
 
 const referral = z.string().trim().toUpperCase().max(8).optional().default('');

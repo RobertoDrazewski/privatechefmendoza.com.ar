@@ -17,12 +17,13 @@ const initial = (format) => ({
   desserts: {},
   cuts: [],
   wines: {},
+  exclude: [],
   kidsOn: false,
   kids: {},
   notes: '',
   date: '',
   slot: '',
-  client: { name: '', email: '', phone: '', address: '', barrio: '', allergies: '', referral: '' },
+  client: { name: '', email: '', phone: '', address: '', barrio: '', allergies: '', allergens: [], referral: '' },
   ok: { grill: false, access: false, terms: false },
 });
 
@@ -54,6 +55,12 @@ function reducer(s, a) {
       const room = WINE_TOTAL_MAX - (sum(s.wines) - (s.wines[a.key] || 0));
       return { ...s, wines: { ...s.wines, [a.key]: Math.max(0, Math.min(a.value, WINE_MAX, room)) } };
     }
+    case 'allergen': {
+      const cur = s.client.allergens || [];
+      return { ...s, client: { ...s.client, allergens: cur.includes(a.key) ? cur.filter((k) => k !== a.key) : [...cur, a.key] } };
+    }
+    case 'exclude':
+      return { ...s, exclude: a.keys ? a.keys : s.exclude.includes(a.key) ? s.exclude.filter((k) => k !== a.key) : [...s.exclude, a.key] };
     case 'kidsToggle':
       return { ...s, kidsOn: a.value, kids: a.value ? s.kids : {} };
     case 'kid': {
@@ -77,8 +84,8 @@ export function useBooking(format) {
   const [s, dispatch] = useReducer(reducer, format, initial);
 
   const selection = useMemo(
-    () => ({ format: s.format, persons: s.persons, season: s.season, starters: s.starters, lines: s.lines, desserts: s.desserts, cuts: s.cuts, wines: s.wines, kids: s.kidsOn ? s.kids : {}, notes: s.notes }),
-    [s.format, s.persons, s.season, s.starters, s.lines, s.desserts, s.cuts, s.wines, s.kidsOn, s.kids, s.notes],
+    () => ({ format: s.format, persons: s.persons, season: s.season, starters: s.starters, lines: s.lines, desserts: s.desserts, cuts: s.cuts, wines: s.wines, kids: s.kidsOn ? s.kids : {}, exclude: s.exclude, notes: s.notes }),
+    [s.format, s.persons, s.season, s.starters, s.lines, s.desserts, s.cuts, s.wines, s.kidsOn, s.kids, s.exclude, s.notes],
   );
 
   const valid = useMemo(() => {

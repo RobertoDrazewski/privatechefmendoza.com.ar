@@ -137,4 +137,9 @@ export default {
   'kids.promise': 'No preservatives or additives. Organic, healthy ingredients. Every dish is cooked with its internal temperature checked by thermometer, to ensure quality and safety.',
   'kids.note': 'Added to the service for the children at the table. No drinks: the family provides them.',
   'kids.q': 'Do you have children?', 'kids.q.hint': 'Gourmet children’s menu, free of preservatives and additives, with controlled cooking. Choose up to {n} dishes in total. The price is shown in the final step.', 'kids.q.count': 'Dishes chosen: {a} of {b}', 'pay.kids': 'Children’s menu',
+  'allergens.t': 'Food allergies', 'allergens.hint': 'Tick those that apply. These are the 14 allergens that must be declared in the United Kingdom. If none applies, leave them all unticked.', 'allergens.promise': 'I always guarantee there is no cross-contamination in the transport of the products.',
+  'dislikes.t': 'Is there anything you dislike?', 'dislikes.hint': 'Tap anything you would like removed from the chosen dishes. I always adapt to your preference.', 'dislikes.without': 'No {x}',
+  'about.p1': 'I am Robert Drążewski Abad, a chef trained in high-level English, French and Italian kitchens.',
+  'about.p2': 'I create every menu myself, with recipes learned over my career in different restaurants and adapted to local produce: fresh, organic, handmade and from small producers in Mendoza.',
+  'about.p3': 'More than a meal, an experience in the privacy of your home. I work by recommendation only, in complete confidence.',
 };

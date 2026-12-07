@@ -15,7 +15,6 @@ export default function Hero() {
           <h1>{t('about.p1')}</h1>
           <p className="hero-bio">{t('about.p2')}</p>
           <p className="hero-bio">{t('about.p3')}</p>
-          <p className="hero-bio">{t('about.p4')}</p>
           <div className="actions">
             <Link to="/reservar" className="btn gold">{t('hero.cta')}</Link>
             <a href="#menus" className="btn">{t('hero.cta2')}</a>

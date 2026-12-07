@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { IDX } from '@shared/ingredients.js';
 import { slotTime, startersOf, sum } from '@shared/constants.js';
+import { ALLERGENS } from '@shared/allergens.js';
 import { KIDS_DISHES } from '@shared/kids.js';
 import { admin, hours, money } from '../../lib/adminApi.js';
 import { downloadPurchaseList } from '../../lib/purchasePdf.js';
@@ -71,6 +72,8 @@ export default function Bookings() {
               {sum(s.kids) > 0 && <p className="mute">Menú infantil: {Object.entries(s.kids).filter(([, n]) => n).map(([k, n]) => `${n} × ${KIDS_DISHES.find((d) => d.key === k)?.n[0] || k}`).join(', ')}.</p>}
               {b.wineOrder?.length > 0 && <p className="mute">Vinos a pedir: {b.wineOrder.map((w) => `${w.qty} × ${w.label || w.name}`).join(' · ')}</p>}
               {s.notes && <p className="mute">“{s.notes}”</p>}
+              {b.client.allergens?.length > 0 && <p className="mute"><strong>Alergias:</strong> {b.client.allergens.map((k) => ALLERGENS.find((x) => x.key === k)?.n[0] || k).join(', ')}.</p>}
+              {s.exclude?.length > 0 && <p className="mute"><strong>Sin (no le gusta):</strong> {s.exclude.map((k) => catalog.ingredients[k]?.[IDX.es] || k).join(', ')}.</p>}
               {b.client.allergies && <p className="mute">Alergias o restricciones: {b.client.allergies}</p>}
               {b.client.utensils && <p className="mute">El cliente confirmó que su cocina cuenta con los utensilios básicos.</p>}
               {(b.referrer || b.credit_used === 1) && <p className="mute">{b.referrer ? `Recomendado por la reserva ${b.referrer}` : 'Usó su crédito por recomendación'} · 20 % de descuento en el honorario</p>}

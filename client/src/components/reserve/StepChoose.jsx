@@ -1,12 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { DESSERTS, LIMITS, LINES, sum } from '@shared/constants.js';
 import { IDX } from '@shared/ingredients.js';
-import { CUTS, GRILL_TARGET_G } from '@shared/grill.js';
+import { CUTS, GRILL_SIDES, GRILL_TARGET_G } from '@shared/grill.js';
 import { useCatalog } from '../../catalog.jsx';
 import { useT } from '../../i18n/index.jsx';
 import Icon from '../Icon.jsx';
 import { WINES, WINE_MAX, recommendWines, wineById } from '@shared/wines.js';
-import { KIDS_DISHES } from '@shared/kids.js';
+import { KIDS_DISHES, KIDS_ING } from '@shared/kids.js';
 import { Counter, DESSERT_ICON, LINE_ICON, SeasonTabs } from '../ui.jsx';
 
 /** Reparte los comensales entre opciones (platos o postres). */
@@ -71,6 +71,52 @@ function WinePicker({ b }) {
         <button type="button" className="link" onClick={() => setAll(!all)}>{all ? t('choose.wines.hide') : t('choose.wines.all')}</button>
       )}
     </div>
+  );
+}
+
+const SKIP = new Set(['carbon', 'aceite_oliva', 'azucar', 'vinagre_vino', 'vinagre_balsamico']);
+
+/** Ingredientes de lo elegido, para que el cliente quite lo que no le gusta. */
+function dislikeKeys(s, menu) {
+  const keys = new Set();
+  const add = (list = []) => list.forEach(([k]) => keys.add(k));
+  if (s.format === 'menu') {
+    for (const l of LINES) {
+      if (s.starters[l]) add(menu.ent[l].i);
+      if (s.lines[l]) add(menu.main[l].i);
+    }
+  }
+  if (s.format === 'grill') {
+    s.cuts.forEach((k) => keys.add(k));
+    GRILL_SIDES.forEach(([k]) => keys.add(k));
+  }
+  for (const d of DESSERTS) if (s.desserts[d]) add(menu.pos[d].i);
+  if (s.kidsOn) for (const [dish, n] of Object.entries(s.kids)) if (n) add(KIDS_ING[dish]);
+  return [...keys].filter((k) => !SKIP.has(k));
+}
+
+/** Desplegable: el cliente quita lo que no le gusta; el chef siempre se adapta. */
+function Dislikes({ b, menu }) {
+  const { t, lang } = useT();
+  const { s, dispatch } = b;
+  const catalog = useCatalog();
+  const i = IDX[lang];
+  const keys = dislikeKeys(s, menu).filter((k) => catalog.ingredients[k]).sort((a, c) => catalog.ingredients[a][i].localeCompare(catalog.ingredients[c][i], lang));
+  const stale = s.exclude.filter((k) => !keys.includes(k));
+  useEffect(() => { if (stale.length) dispatch({ type: 'exclude', keys: s.exclude.filter((k) => keys.includes(k)) }); }); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!keys.length) return null;
+  return (
+    <details className="alloc dislikes">
+      <summary className="label">{t('dislikes.t')}{s.exclude.length ? ` (${s.exclude.length})` : ''}</summary>
+      <p className="note">{t('dislikes.hint')}</p>
+      <div className="chips">
+        {keys.map((k) => (
+          <button key={k} type="button" className="chip" aria-pressed={s.exclude.includes(k)} onClick={() => dispatch({ type: 'exclude', key: k })}>
+            <Icon name={s.exclude.includes(k) ? 'check' : 'leaf'} />{s.exclude.includes(k) ? t('dislikes.without', { x: catalog.ingredients[k][i] }) : catalog.ingredients[k][i]}
+          </button>
+        ))}
+      </div>
+    </details>
   );
 }
 
@@ -170,6 +216,7 @@ export default function StepChoose({ b }) {
       )}
 
       <Allocation title={s.format === 'grill' ? t('choose.desserts.opt') : t('choose.desserts')} group="desserts" b={b} items={dessertItems} />
+      <Dislikes b={b} menu={menu} />
       <KidsPicker b={b} />
       <WinePicker b={b} />
     </>

@@ -20,7 +20,7 @@ function content() {
   const how = ['choose', 'pay', 'shop', 'cook', 'dessert', 'clean'].map((k) => `<li><b>${t(`how.${k}.t`)}</b>: ${t(`how.${k}.d`)}</li>`).join('');
   return `<div class="seo" style="${STYLE}">
 <header><p>Private Chef · Est. Mendoza 2026</p><h1>Private Chef Robert Drążewski Abad · Chef privado a domicilio en Mendoza</h1>
-<p>${t('about.p1')}</p><p>${t('about.p2')}</p><p>${t('about.p3')}</p><p>${t('about.p4')}</p>
+<p>${t('about.p1')}</p><p>${t('about.p2')}</p><p>${t('about.p3')}</p>
 <p>Chef privado a domicilio en Mendoza, Maipú, Godoy Cruz, Luján de Cuyo y Valle de Uco. Private chef in Mendoza, Argentina. Chef privato a Mendoza. Servicio en español, inglés e italiano.</p></header>
 <main><section><h2>${t('menus.title')}</h2><p>${t('menus.sub')}</p>${menus}</section>
 <section><h2>${t('grill.title')}</h2><p>${t('grill.sub')}</p><p>${t('grill.p1')}</p><p>${t('grill.p2')}</p><p>${t('grill.p3')}</p><h3>${t('grill.cuts')}</h3><ul>${cuts}</ul></section>

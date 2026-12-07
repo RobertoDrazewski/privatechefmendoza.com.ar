@@ -569,3 +569,8 @@ html { scroll-padding-top: 96px; }
 @media(min-width:760px){.wine-head{display:grid}}
 
 .kids-promise { margin: 18px auto 0; max-width: 62ch; font-size: 1rem; text-align: center; }
+
+.dislikes > summary { cursor: pointer; list-style: none; }
+.dislikes > summary::after { content: ' ▾'; color: var(--gold, #d9b45a); }
+.dislikes[open] > summary::after { content: ' ▴'; }
+.dislikes .chips { margin-top: 10px; }
