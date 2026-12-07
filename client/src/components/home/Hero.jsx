@@ -3,7 +3,7 @@ import { BRAND } from '@shared/constants.js';
 import { useT } from '../../i18n/index.jsx';
 import Icon from '../Icon.jsx';
 
-const CREDENTIALS = [['fr', 'hat'], ['en', 'clock'], ['it', 'leaf'], ['ha', 'check']];
+const CREDENTIALS = [['fr', 'hat'], ['en', 'clock'], ['it', 'leaf'], ['ha', 'check'], ['pv', 'lock']];
 
 export default function Hero() {
   const { t } = useT();
@@ -24,7 +24,7 @@ export default function Hero() {
           <img src="/chef.jpg" alt={BRAND} width="1100" height="1100" fetchpriority="high" />
         </figure>
       </section>
-      <ul className="wrap creds">
+      <ul className="wrap creds creds-5">
         {CREDENTIALS.map(([key, icon]) => (
           <li key={key}>
             <span className="ico"><Icon name={icon} /></span>

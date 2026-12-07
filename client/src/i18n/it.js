@@ -33,7 +33,8 @@ export default {
   'about.fr.t': 'Tecnica francese', 'about.fr.d': 'Rigore, precisione e organizzazione tipici della brasserie.', 'about.en.t': 'Metodo britannico',
   'about.en.d': 'Servizio preciso, pulito e puntuale, con piatti serviti alla giusta temperatura.', 'about.it.t': 'Sensibilità italiana',
   'about.it.d': 'Pasta, lievito madre e rispetto per il prodotto di stagione.', 'about.ha.t': 'Sicurezza alimentare',
-  'about.ha.d': 'Certificato Food Safety Level 3 del Regno Unito, che include il modulo HACCP.',
+  'about.ha.d': 'Food Safety Level 3 del Regno Unito, con HACCP, e tesserino di manipolatore di alimenti di Bromatología de Mendoza.',
+  'about.pv.t': 'Privacy ed esclusività', 'about.pv.d': 'Un solo servizio al giorno e totale riservatezza. Con la prenotazione riceve il mio certificato del casellario giudiziale, il documento d’identità, il CV e le certificazioni.',
 
   'ref.title': 'Programma di segnalazione', 'ref.sub': 'La fiducia dei nostri clienti è la migliore presentazione.', 'ref.new.t': 'Per chi viene segnalato',
   'ref.new.d': 'Il 20 % di sconto sul compenso dello chef per il primo servizio, indicando il codice di prenotazione di chi lo ha raccomandato.', 'ref.old.t': 'Per chi segnala',

@@ -591,3 +591,17 @@ html { scroll-padding-top: 96px; }
 .faq p { margin: 0; padding: 0 18px 18px 76px; color: var(--mute); font-size: 0.94rem; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.82rem; }
 .footer-links a:hover { color: var(--gold-hi); }
+
+/* Franja de credenciales del inicio: cinco bloques en una sola fila en pantallas anchas, en columna en el resto. */
+.creds-5 strong { font-size: 1.12rem; }
+.creds-5 small { font-size: 0.85rem; }
+@media (min-width: 900px) {
+  .creds-5 li { padding: 22px 14px; gap: 12px; }
+}
+@media (min-width: 900px) and (max-width: 1179px) {
+  .creds-5 { grid-template-columns: 1fr; }
+  .creds-5 li + li { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (min-width: 1180px) {
+  .creds-5 { grid-template-columns: repeat(5, 1fr); }
+}

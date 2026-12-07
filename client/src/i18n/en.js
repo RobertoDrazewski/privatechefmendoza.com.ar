@@ -32,7 +32,8 @@ export default {
   'about.p4': 'Every service is an experience, not just a meal. I work by recommendation and always guarantee the privacy and confidentiality of every home.',
   'about.fr.t': 'French technique', 'about.fr.d': 'The rigour, precision and organisation of the brasserie.', 'about.en.t': 'British method',
   'about.en.d': 'Precise, clean and punctual service, with dishes served at the right temperature.', 'about.it.t': 'Italian sensibility',
-  'about.it.d': 'Pasta, sourdough and respect for seasonal produce.', 'about.ha.t': 'Food safety', 'about.ha.d': 'Food Safety Level 3 certificate from the United Kingdom, including the HACCP module.',
+  'about.it.d': 'Pasta, sourdough and respect for seasonal produce.', 'about.ha.t': 'Food safety', 'about.ha.d': 'Food Safety Level 3 (UK), with HACCP, and the food handler card from Bromatología de Mendoza.',
+  'about.pv.t': 'Privacy and exclusivity', 'about.pv.d': 'One service per day and complete confidentiality. With your booking you receive my criminal record certificate, ID, CV and certifications.',
 
   'ref.title': 'Referral programme', 'ref.sub': 'The trust of our clients is the finest introduction.', 'ref.new.t': 'For the person referred',
   'ref.new.d': '20% off the chef’s fee for their first service, by quoting the booking code of the person who recommended me.', 'ref.old.t': 'For the person who refers',
