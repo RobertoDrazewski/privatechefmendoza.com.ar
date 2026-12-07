@@ -147,7 +147,7 @@ export default {
   'kids.q': '¿Tienen niños?', 'kids.q.hint': 'Menú infantil gourmet, sin conservantes ni aditivos y con cocción controlada. Elija hasta {n} platos en total. El valor se informa en el último paso.', 'kids.q.count': 'Platos elegidos: {a} de {b}', 'pay.kids': 'Menú infantil',
   'allergens.t': 'Alergias alimentarias', 'allergens.hint': 'Marque las que correspondan. Son las 14 alergias de declaración obligatoria que se utilizan en el Reino Unido. Si ninguna corresponde, no marque nada.', 'allergens.promise': 'Garantizo siempre que no haya contaminación cruzada en el traslado de los productos.',
   'dislikes.t': '¿Hay algo que no le guste?', 'dislikes.hint': 'Toque lo que desee quitar de los platos elegidos. Siempre me adapto a su preferencia.', 'dislikes.without': 'Sin {x}',
-  'about.p1': 'Soy Robert Drążewski Abad, chef formado en cocinas inglesas, francesas e italianas de alto nivel.',
-  'about.p2': 'Creo cada menú yo mismo, con recetas aprendidas a lo largo de mi carrera en distintos restaurantes y adaptadas al producto local: fresco, orgánico, hecho a mano y de pequeños productores de Mendoza.',
-  'about.p3': 'Más que una comida, una experiencia en la intimidad de su hogar. Trabajo solo por recomendación y con total confidencialidad.',
+  'about.p1': 'Soy Robert Drążewski Abad, chef internacional formado en cocinas inglesas, francesas e italianas de primer nivel.',
+  'about.p2': 'Un servicio exclusivo y personalizado, en la comodidad de su hogar. Creo cada menú yo mismo, con recetas aprendidas a lo largo de mi carrera en restaurantes de alto nivel, y cocino con productos regionales e importados: frescos, de estación, hechos a mano y de pequeños productores de Mendoza.',
+  'about.p3': 'Cada plato se marida con vinos mendocinos. Fomento los platos típicos argentinos y también ofrezco un menú infantil gourmet. Más que una comida, una experiencia de cocina de primer nivel, solo por recomendación y con total confidencialidad.',
 };
