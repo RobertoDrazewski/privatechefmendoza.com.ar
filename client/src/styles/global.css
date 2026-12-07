@@ -638,3 +638,16 @@ html { scroll-padding-top: 96px; }
 .footer-seal { display: grid; justify-items: center; gap: 10px; }
 .footer-note { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); text-align: center; }
 .footer-side:not(.end) .footer-links { align-items: flex-start; }
+
+/* Footer fino: sello a la izquierda, todo lo demás a la derecha, alto = alto del sello */
+.footer.thin { padding: 8px 0; gap: 0; }
+.footer-grid { grid-template-columns: auto 1fr; align-items: center; gap: 16px; }
+.footer-seal { grid-column: auto; order: 0; justify-self: start; gap: 4px; }
+.footer-seal img { width: min(42vw, 220px); }
+.footer-side { gap: 6px; align-content: center; }
+.footer-side .footer-links { align-items: flex-end; gap: 4px; }
+.footer-side .footer-powered { text-align: right; margin: 0; }
+@media (min-width: 820px) {
+  .footer-grid { grid-template-columns: auto 1fr; gap: 32px; }
+  .footer-seal img { width: 220px; }
+}
