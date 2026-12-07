@@ -23,6 +23,8 @@ export const env = {
   // Datos del chef para que el cliente lo anuncie en la guardia del barrio (se leen del entorno, no del repo).
   chefName: process.env.CHEF_FULL_NAME || '',
   chefDni: process.env.CHEF_DNI || '',
+  // Carpeta con los documentos del chef que se adjuntan al correo de confirmación (ver server/docs/README.md).
+  docsDir: process.env.DOCS_DIR || fileURLToPath(new URL('../docs', import.meta.url)),
   // Captcha de Cloudflare (Turnstile). Sin las dos claves no se exige (desarrollo).
   turnstileSite: process.env.TURNSTILE_SITE_KEY || '',
   turnstileSecret: process.env.TURNSTILE_SECRET_KEY || '',

@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import nodemailer from 'nodemailer';
 import { ALLERGENS } from '../../../shared/allergens.js';
 import { BRAND, slotTime } from '../../../shared/constants.js';
@@ -51,6 +53,9 @@ const MAIL = {
     cancel: 'Cancelación',
     cancelText: 'Puede cancelar hasta una hora antes del servicio. La cancelación no genera reembolso: los productos se compran frescos para cada servicio y se retiene su costo, junto con el valor del día reservado.',
     terms: 'Condiciones completas',
+    docsH: 'Documentación adjunta',
+    docsIntro: 'Para su tranquilidad, adjunto mi documentación personal y profesional:',
+    docs: { cv: 'CV', antecedentes: 'Certificado de antecedentes penales', dni: 'DNI', bromatologia: 'Carnet de manipulación de alimentos', diploma: 'Diploma Food Safety Level 3' },
     bye: 'Quedo a su disposición.',
   },
   en: {
@@ -73,6 +78,9 @@ const MAIL = {
     cancel: 'Cancellation',
     cancelText: 'You can cancel up to one hour before the service. Cancellation is not refunded: the ingredients are bought fresh for each service and their cost is retained, together with the value of the reserved day.',
     terms: 'Full conditions',
+    docsH: 'Attached documents',
+    docsIntro: 'For your peace of mind, I attach my personal and professional documents:',
+    docs: { cv: 'CV', antecedentes: 'Criminal record certificate', dni: 'National ID (DNI)', bromatologia: 'Food handler card', diploma: 'Food Safety Level 3 diploma' },
     bye: 'I remain at your disposal.',
   },
   it: {
@@ -95,9 +103,37 @@ const MAIL = {
     cancel: 'Cancellazione',
     cancelText: 'Può cancellare fino a un\'ora prima del servizio. La cancellazione non prevede rimborso: gli ingredienti sono acquistati freschi per ogni servizio e se ne trattiene il costo, insieme al valore del giorno riservato.',
     terms: 'Condizioni complete',
+    docsH: 'Documentazione allegata',
+    docsIntro: 'Per sua tranquillità, allego la mia documentazione personale e professionale:',
+    docs: { cv: 'CV', antecedentes: 'Certificato del casellario giudiziale', dni: 'Documento d\'identità (DNI)', bromatologia: 'Libretto sanitario alimentare', diploma: 'Diploma Food Safety Level 3' },
     bye: 'Resto a sua disposizione.',
   },
 };
+
+/** Documentos del chef que se adjuntan si el archivo existe en la carpeta de documentos. El CV puede tener una versión por idioma. */
+const DOCS = [
+  { key: 'cv', files: (lang) => [`cv-${lang}`, 'cv-en', 'cv'] },
+  { key: 'antecedentes', files: () => ['antecedentes'] },
+  { key: 'dni', files: () => ['dni'] },
+  { key: 'bromatologia', files: () => ['carnet-manipulador'] },
+  { key: 'diploma', files: () => ['diploma-food-safety'] },
+];
+const DOC_EXT = ['pdf', 'jpg', 'jpeg', 'png'];
+
+function bookingDocs(lang) {
+  const names = MAIL[lang].docs;
+  const out = [];
+  for (const d of DOCS) {
+    for (const base of d.files(lang)) {
+      const ext = DOC_EXT.find((e) => existsSync(join(env.docsDir, `${base}.${e}`)));
+      if (ext) {
+        out.push({ label: names[d.key], filename: `${names[d.key]}.${ext}`, path: join(env.docsDir, `${base}.${ext}`) });
+        break;
+      }
+    }
+  }
+  return out;
+}
 
 /** Arma asunto, texto y HTML del correo de confirmación para una reserva pagada. */
 function buildConfirmation(b) {
@@ -123,6 +159,8 @@ function buildConfirmation(b) {
     blocks.push({ h: m.gate, lead: [m.gateIntro], rows: [[m.fullName, env.chefName], [m.dni, env.chefDni], [m.reason, m.reasonV(date)]] });
   }
   blocks.push({ h: m.who, p: m.privacy });
+  const attachments = bookingDocs(lang);
+  if (attachments.length) blocks.push({ h: m.docsH, p: [m.docsIntro, ...attachments.map((d) => `· ${d.label}`)] });
   blocks.push({ h: m.cancel, p: [m.cancelText, `${m.terms}: ${link('/informacion#cancelacion')}`] });
   blocks.push({ p: [m.bye, BRAND] });
 
@@ -133,7 +171,7 @@ function buildConfirmation(b) {
     x.rows && `<table style="border-collapse:collapse">${x.rows.map(([k, v]) => `<tr><td style="padding:3px 14px 3px 0;color:#666">${esc(k)}</td><td style="padding:3px 0"><strong>${esc(v)}</strong></td></tr>`).join('')}</table>`,
     ...(x.p || []).map((t) => `<p style="margin:6px 0">${esc(t)}</p>`),
   ].filter(Boolean).join('')).join('');
-  return { subject: m.subject(date), text, html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#222;max-width:560px">${html}</div>` };
+  return { subject: m.subject(date), attachments: attachments.map(({ filename, path }) => ({ filename, path })), text, html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#222;max-width:560px">${html}</div>` };
 }
 
 /**
@@ -141,10 +179,10 @@ function buildConfirmation(b) {
  * Responder el correo llega al chef, así toda la comunicación queda registrada.
  */
 export async function sendBookingConfirmation(b) {
-  const { subject, text, html } = buildConfirmation(b);
+  const { subject, text, html, attachments } = buildConfirmation(b);
   if (!env.smtpPass) {
     if (env.prod) throw new Error('mail_not_configured');
-    console.log(`[correo simulado] a ${b.client.email}: ${subject}\n${text}`);
+    console.log(`[correo simulado] a ${b.client.email}: ${subject}\n${text}\nAdjuntos: ${attachments.map((x) => x.filename).join(', ') || 'ninguno'}`);
     return { simulated: true };
   }
   await getTransport().sendMail({
@@ -152,7 +190,7 @@ export async function sendBookingConfirmation(b) {
     to: b.client.email,
     bcc: env.contactTo,
     replyTo: env.contactTo,
-    subject, text, html,
+    subject, text, html, attachments,
   });
   return { simulated: false };
 }
