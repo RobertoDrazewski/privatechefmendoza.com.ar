@@ -7,6 +7,7 @@ import { KIDS_DISHES } from '@shared/kids.js';
 import { admin, hours, money, shrinkImage } from '../../lib/adminApi.js';
 import { downloadPurchaseList } from '../../lib/purchasePdf.js';
 import { useLoad } from './hooks.jsx';
+import ServiceSheet from './ServiceSheet.jsx';
 
 const STATUS = { paid: 'Pagada', pending: 'Sin pagar', done: 'Realizada', rejected: 'Rechazada', cancelled: 'Cancelada' };
 const FORMAT = { menu: 'Menú', grill: 'Parrilla', diet: 'Dieta médica', fridge: 'Con los productos del cliente' };
@@ -112,6 +113,7 @@ export default function Bookings() {
   const [filter, setFilter] = useState('paid');
   const [editing, setEditing] = useState(null); // { code, date, slot, name, phone, email, address, allergies }
   const [err, setErr] = useState('');
+  const [sheet, setSheet] = useState(''); // código de la reserva con la hoja del servicio abierta
   const [block, setBlock] = useState({ date: '', slot: 'all' }); // se bloquea el día completo
   if (!data) return null;
   const [bookings, blocks, catalog, costs] = data;
@@ -187,7 +189,15 @@ export default function Bookings() {
                   </select>
                 </span>
               </div>
-              {['paid', 'done'].includes(b.status) && <Closing b={b} reload={reload} />}
+              {['paid', 'done'].includes(b.status) && (
+                <>
+                  <button className="btn gold close-btn" onClick={() => setSheet(sheet === b.code ? '' : b.code)} aria-expanded={sheet === b.code}>
+                    {sheet === b.code ? 'Cerrar la hoja del servicio' : 'Hoja del servicio: recetas, compras y lista de salida'}
+                  </button>
+                  {sheet === b.code && <ServiceSheet b={b} catalog={catalog} costs={costs} onPdf={shop ? () => downloadPurchaseList(b, catalog, costs) : undefined} />}
+                  <Closing b={b} reload={reload} />
+                </>
+              )}
               <div className="inline-form">
                 {b.status === 'pending' && <button className="btn sm" onClick={() => setStatus(b.code, 'rejected')}>Rechazar</button>}
                 <button className="btn sm" onClick={() => startEdit(b)}>Editar</button>

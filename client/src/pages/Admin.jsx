@@ -11,8 +11,8 @@ import Supplies from './admin/Supplies.jsx';
 import Reviews from './admin/Reviews.jsx';
 
 const TABS = [
-  ['accounting', 'Contabilidad', Accounting],
   ['bookings', 'Reservas', Bookings],
+  ['accounting', 'Contabilidad', Accounting],
   ['clients', 'Clientes', Clients],
   ['menus', 'Menús', Menus],
   ['recipes', 'Recetas', Recipes],
@@ -48,7 +48,7 @@ function Login({ onOk }) {
 export default function Admin() {
   const [authed, setAuthed] = useState(false);
   const [checking, setChecking] = useState(!!token.get());
-  const [tab, setTab] = useState('accounting');
+  const [tab, setTab] = useState('bookings');
 
   useEffect(() => {
     document.title = `Admin · ${BRAND}`;
