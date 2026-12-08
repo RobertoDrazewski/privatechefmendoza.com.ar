@@ -21,10 +21,11 @@ const es = {
     {
       id: 'contratacion', icon: 'list', title: 'Política de contratación',
       items: [
-        { i: 'card', t: 'Reserva y pago', d: 'La reserva se confirma con el pago anticipado a través de Mercado Pago. Puede reservar con al menos 3 días de anticipación y hasta con 6 meses.' },
+        { i: 'card', t: 'Reserva y pago', d: 'La reserva se confirma con el pago anticipado, a través de Mercado Pago o por transferencia en dólares. Puede reservar con al menos 3 días de anticipación y hasta con 6 meses.' },
         { i: 'calendar', t: 'Un solo servicio por día', d: 'Atiendo a un único cliente por día, de modo que la fecha queda reservada en exclusiva para usted. El horario lo elige usted libremente.' },
         { i: 'drop', t: 'Alergias e intolerancias', d: 'Usted debe declarar al reservar todas las alergias e intolerancias de los comensales, mediante la lista de alergias del formulario. Sin esa información no puedo garantizar un menú seguro. Cada reserva queda registrada con el menú elegido y las alergias declaradas.' },
         { i: 'fridge', t: 'Cocina y utensilios', d: 'Utilizo la cocina y los utensilios de su hogar. Si no contara con ellos, le ruego que me lo informe antes de reservar.' },
+        { i: 'car', t: 'Acceso al domicilio', d: 'Viajo en auto de aplicación (Uber o similar). Usted debe autorizar el ingreso del vehículo hasta la puerta de su casa. Si la política del barrio no lo permite, le ruego que me lo informe antes del servicio para coordinar el ingreso.' },
       ],
     },
     {
@@ -85,10 +86,11 @@ const en = {
     {
       id: 'contratacion', icon: 'list', title: 'Booking terms',
       items: [
-        { i: 'card', t: 'Booking and payment', d: 'Your booking is confirmed by advance payment through Mercado Pago. You can book at least 3 days ahead and up to 6 months ahead.' },
+        { i: 'card', t: 'Booking and payment', d: 'Your booking is confirmed by advance payment, through Mercado Pago or by bank transfer in US dollars. You can book at least 3 days ahead and up to 6 months ahead.' },
         { i: 'calendar', t: 'One service per day', d: 'I serve a single client per day, so the date is reserved exclusively for you. You choose the time freely.' },
         { i: 'drop', t: 'Allergies and intolerances', d: 'When booking, you must declare every guest\'s allergies and intolerances using the allergen list in the form. Without this information I cannot guarantee a safe menu. Each booking is recorded with the chosen menu and the declared allergies.' },
         { i: 'fridge', t: 'Kitchen and utensils', d: 'I use the kitchen and utensils in your home. If you do not have them, please let me know before booking.' },
+        { i: 'car', t: 'Access to your home', d: 'I travel by ride-hailing car (Uber or similar). You must authorise the vehicle to drive up to your front door. If the neighbourhood policy does not allow it, please let me know before the service so we can arrange the entry.' },
       ],
     },
     {
@@ -149,10 +151,11 @@ const it = {
     {
       id: 'contratacion', icon: 'list', title: 'Condizioni di prenotazione',
       items: [
-        { i: 'card', t: 'Prenotazione e pagamento', d: 'La prenotazione è confermata con il pagamento anticipato tramite Mercado Pago. Può prenotare con almeno 3 giorni di anticipo e fino a 6 mesi.' },
+        { i: 'card', t: 'Prenotazione e pagamento', d: 'La prenotazione è confermata con il pagamento anticipato, tramite Mercado Pago o con bonifico in dollari. Può prenotare con almeno 3 giorni di anticipo e fino a 6 mesi.' },
         { i: 'calendar', t: 'Un solo servizio al giorno', d: 'Servo un solo cliente al giorno, quindi la data resta riservata in esclusiva per lei. L\'orario lo sceglie liberamente.' },
         { i: 'drop', t: 'Allergie e intolleranze', d: 'Al momento della prenotazione deve dichiarare tutte le allergie e intolleranze degli ospiti, tramite l\'elenco degli allergeni del modulo. Senza queste informazioni non posso garantire un menù sicuro. Ogni prenotazione viene registrata con il menù scelto e le allergie dichiarate.' },
         { i: 'fridge', t: 'Cucina e utensili', d: 'Utilizzo la cucina e gli utensili di casa sua. Se non ne dispone, la prego di informarmi prima di prenotare.' },
+        { i: 'car', t: 'Accesso all\'abitazione', d: 'Viaggio con un\'auto a chiamata (Uber o simili). Deve autorizzare l\'ingresso del veicolo fino alla porta di casa. Se la politica del quartiere non lo consente, la prego di informarmi prima del servizio per concordare l\'ingresso.' },
       ],
     },
     {

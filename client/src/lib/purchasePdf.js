@@ -19,6 +19,11 @@ export async function downloadPurchaseList(booking, catalog, costs) {
   let y = 22;
   const newPage = () => { doc.addPage(); y = 22; };
 
+  try {
+    const blob = await (await fetch('/icons/logo-512.png')).blob();
+    const data = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(blob); });
+    doc.addImage(data, 'PNG', W - 18 - 22, 12, 22, 22);
+  } catch { /* sin logo si no carga */ }
   doc.setFont('times', 'bold').setFontSize(20).setTextColor(...GOLD).text(ascii(BRAND), 18, y);
   y += 8;
   doc.setFont('helvetica', 'normal').setFontSize(11).setTextColor(60).text('Lista de compras', 18, y);

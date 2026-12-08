@@ -1,11 +1,16 @@
 import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import nodemailer from 'nodemailer';
 import { ALLERGENS } from '../../../shared/allergens.js';
 import { BRAND, slotTime } from '../../../shared/constants.js';
 import { env } from '../config.js';
 import { store } from '../db.js';
+import { buildReceipt } from './receipt.js';
 import { REFERRAL_PCT } from './referral.js';
+
+/** Sello de la marca, incrustado por cid en el encabezado de los correos al cliente. */
+const LOGO_MAIL = { filename: 'private-chef.png', path: fileURLToPath(new URL('../../assets/logo-mail.png', import.meta.url)), cid: 'seal', contentDisposition: 'inline' };
 
 let transport;
 const getTransport = () => (transport ||= nodemailer.createTransport({ service: 'gmail', auth: { user: env.smtpUser, pass: env.smtpPass } }));
@@ -38,6 +43,9 @@ const MAIL = {
     subject: (date) => `Reserva confirmada · ${date}`,
     hello: (n) => `Estimado/a ${n}:`,
     intro: 'Su reserva está confirmada. Muchas gracias por su confianza.',
+    receipt: { name: 'Comprobante de reserva', text: 'Adjunto el comprobante de su reserva en PDF, junto con mi documentación.' },
+    accessH: 'Acceso al domicilio',
+    access: 'Viajo en auto de aplicación (Uber o similar). Le ruego autorizar el ingreso del vehículo hasta la puerta de su casa. Si la política del barrio no lo permite, por favor infórmelo antes del servicio para coordinar el ingreso.',
     summary: 'Resumen de su reserva',
     code: 'Código de reserva', service: 'Servicio', when: 'Fecha y horario', guests: 'Comensales', where: 'Domicilio',
     allergies: 'Alergias e intolerancias declaradas', none: 'No declaró alergias ni intolerancias',
@@ -78,6 +86,9 @@ const MAIL = {
     subject: (date) => `Booking confirmed · ${date}`,
     hello: (n) => `Dear ${n},`,
     intro: 'Your booking is confirmed. Thank you for your trust.',
+    receipt: { name: 'Booking receipt', text: 'Please find attached the receipt for your booking in PDF, together with my documentation.' },
+    accessH: 'Access to your home',
+    access: 'I travel by ride-hailing car (Uber or similar). Please authorise the vehicle to drive up to your front door. If the neighbourhood policy does not allow it, please let me know before the service so we can arrange the entry.',
     summary: 'Your booking summary',
     code: 'Booking code', service: 'Service', when: 'Date and time', guests: 'Guests', where: 'Address',
     allergies: 'Declared allergies and intolerances', none: 'No allergies or intolerances declared',
@@ -118,6 +129,9 @@ const MAIL = {
     subject: (date) => `Prenotazione confermata · ${date}`,
     hello: (n) => `Gentile ${n},`,
     intro: 'La sua prenotazione è confermata. La ringrazio per la fiducia.',
+    receipt: { name: 'Ricevuta di prenotazione', text: 'In allegato la ricevuta della sua prenotazione in PDF, insieme alla mia documentazione.' },
+    accessH: 'Accesso all\'abitazione',
+    access: 'Viaggio con un\'auto a chiamata (Uber o simili). La prego di autorizzare l\'ingresso del veicolo fino alla porta di casa. Se la politica del quartiere non lo consente, mi informi prima del servizio per concordare l\'ingresso.',
     summary: 'Riepilogo della prenotazione',
     code: 'Codice di prenotazione', service: 'Servizio', when: 'Data e ora', guests: 'Ospiti', where: 'Indirizzo',
     allergies: 'Allergie e intolleranze dichiarate', none: 'Nessuna allergia o intolleranza dichiarata',
@@ -192,7 +206,9 @@ function render(blocks) {
     ...(x.p || []).map((t) => `<p style="margin:6px 0">${esc(t)}</p>`),
     x.img && `<p style="margin:12px 0"><img src="cid:${x.img}" alt="" style="max-width:100%;border-radius:8px"></p>`,
   ].filter(Boolean).join('')).join('');
-  return { text, html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#222;max-width:560px">${inner}</div>` };
+  const head = `<div style="text-align:center;padding:6px 0 18px;margin-bottom:6px;border-bottom:2px solid #c9a24b"><img src="cid:seal" width="110" height="110" alt="${esc(BRAND)}" style="display:block;margin:0 auto;border:0"></div>`;
+  const foot = `<div style="margin-top:28px;padding-top:14px;border-top:1px solid #d9cfb8;font-size:12px;line-height:1.5;color:#6b665c;text-align:center">${esc(BRAND)}<br>Mendoza, Argentina · ${esc(env.siteUrl.replace(/^https?:\/\//, ''))}</div>`;
+  return { text, html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#222;max-width:560px;margin:0 auto">${head}${inner}${foot}</div>` };
 }
 
 /** Arma asunto, texto y HTML del correo de confirmación para una reserva pagada. */
@@ -208,7 +224,7 @@ function buildConfirmation(b) {
 
   // Cada bloque: título opcional y filas [etiqueta, valor] o párrafos de texto.
   const blocks = [
-    { p: [m.hello(b.client.name), m.intro] },
+    { p: [m.hello(b.client.name), m.intro, m.receipt.text] },
     {
       h: m.summary,
       rows: [[m.code, b.code], [m.service, m.formats[b.format] || b.format], [m.when, when], [m.guests, String(b.persons)], [m.where, b.client.address], [m.allergies, allergies]],
@@ -221,11 +237,12 @@ function buildConfirmation(b) {
   blocks.push({ h: m.who, p: m.privacy });
   const attachments = bookingDocs(lang);
   if (attachments.length) blocks.push({ h: m.docsH, p: [m.docsIntro, ...attachments.map((d) => `· ${d.label}`)] });
+  blocks.push({ h: m.accessH, p: [m.access] });
   blocks.push({ h: m.cancel, p: [m.cancelText, `${m.terms}: ${link('/informacion#cancelacion')}`] });
   blocks.push({ p: [m.bye, BRAND] });
 
   const { text, html } = render(blocks);
-  return { subject: m.subject(date), attachments: attachments.map(({ filename, path }) => ({ filename, path })), text, html };
+  return { subject: m.subject(date), receiptName: `${m.receipt.name} ${b.code}.pdf`, attachments: attachments.map(({ filename, path }) => ({ filename, path })), text, html };
 }
 
 /**
@@ -233,18 +250,20 @@ function buildConfirmation(b) {
  * Responder el correo llega al chef, así toda la comunicación queda registrada.
  */
 export async function sendBookingConfirmation(b) {
-  const { subject, text, html, attachments } = buildConfirmation(b);
+  const { subject, text, html, attachments, receiptName } = buildConfirmation(b);
+  const receipt = await buildReceipt(b);
+  const all = [{ filename: receiptName, content: receipt, contentType: 'application/pdf' }, ...attachments, LOGO_MAIL];
   if (!env.smtpPass) {
     if (env.prod) throw new Error('mail_not_configured');
-    console.log(`[correo simulado] a ${b.client.email}: ${subject}\n${text}\nAdjuntos: ${attachments.map((x) => x.filename).join(', ') || 'ninguno'}`);
-    return { simulated: true };
+    console.log(`[correo simulado] a ${b.client.email}: ${subject}\n${text}\nAdjuntos: ${all.map((x) => x.filename).join(', ')}`);
+    return { simulated: true, receipt };
   }
   await getTransport().sendMail({
     from: `"Private Chef" <${env.smtpUser}>`,
     to: b.client.email,
     bcc: env.contactTo,
     replyTo: env.contactTo,
-    subject, text, html, attachments,
+    subject, text, html, attachments: all,
   });
   return { simulated: false };
 }
@@ -269,7 +288,7 @@ export async function sendServiceClosing(b, photo) {
   ];
   const { text, html } = render(blocks);
   const subject = c.subject(date);
-  const attachments = [{ filename: `${c.photoName}.jpg`, content: photo, contentType: 'image/jpeg', cid: 'kitchen' }];
+  const attachments = [{ filename: `${c.photoName}.jpg`, content: photo, contentType: 'image/jpeg', cid: 'kitchen' }, LOGO_MAIL];
   if (!env.smtpPass) {
     if (env.prod) throw new Error('mail_not_configured');
     console.log(`[correo simulado] a ${b.client.email}: ${subject}\n${text}\nAdjuntos: ${attachments[0].filename} (${photo.length} bytes)`);
