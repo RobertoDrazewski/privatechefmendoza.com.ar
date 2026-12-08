@@ -157,4 +157,12 @@ export default {
   'origin.fish.t': 'Pesca responsabile', 'origin.fish.d': 'Tutti i pesci e i frutti di mare provengono da pesca responsabile.',
   'origin.veg.t': 'Produttori locali', 'origin.veg.d': 'Ortaggi e verdure di produttori locali, sempre di stagione.',
   'origin.eco.t': 'Prossimità ed eco friendly', 'origin.eco.d': 'Scelgo i prodotti più vicini possibile per ridurre l’impronta di carbonio. Siamo eco friendly: acquisti calibrati su ogni servizio, per non sprecare cibo.',
+  'pay.method.t': 'Modalità di pagamento', 'pay.method.mp.t': 'Pesos con Mercado Pago', 'pay.method.mp.d': 'Con carta (anche estera) o saldo del conto, in pesos argentini.',
+  'pay.method.usd.t': 'Dollari con bonifico', 'pay.method.usd.d': 'Trasferisca il totale in dollari sul mio conto in dollari. La prenotazione è confermata quando il pagamento risulta accreditato.',
+  'pay.usd.total': 'Totale in dollari', 'pay.usd.note': 'L\'importo in dollari è calcolato al cambio del giorno (dollaro ufficiale, ARS {r}) e resta fisso al momento della prenotazione.', 'pay.btn.usd': 'Prenota e vedi i dati del bonifico',
+  'bk.usd.t': 'Bonifico in dollari', 'bk.usd.d': 'La Sua prenotazione è in attesa del bonifico. Lo effettui con i dati indicati di seguito.',
+  'bk.usd.amount': 'Importo da trasferire', 'bk.usd.alias': 'Alias', 'bk.usd.copy': 'Copia alias', 'bk.usd.copied': 'Alias copiato',
+  'bk.usd.until': 'La Sua data resta riservata fino al {d}.', 'bk.usd.proof': 'Una volta effettuato il bonifico, mi invii la ricevuta indicando il codice di prenotazione. Confermerò la prenotazione non appena vedrò il pagamento.',
+  'bk.usd.proofMsg': 'Buongiorno, allego la ricevuta del bonifico in dollari per la prenotazione {c}.', 'bk.usd.wa': 'Invia la ricevuta su WhatsApp', 'bk.usd.mail': 'Invia la ricevuta via e-mail',
+  'err.rate': 'Non è stato possibile ottenere il cambio del dollaro. Riprovi oppure scelga di pagare in pesos.',
 };

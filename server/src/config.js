@@ -27,6 +27,9 @@ export const env = {
   docsDir: process.env.DOCS_DIR || fileURLToPath(new URL('../docs', import.meta.url)),
   // Alias de Mercado Pago donde el cliente puede enviar una propina (se menciona al final del correo de cierre).
   tipAlias: process.env.TIP_ALIAS || 'drazewski.roberto',
+  // Alias de la cuenta en dólares (Mercado Pago). Si está definido, la reserva ofrece pagar en USD por transferencia
+  // y el correo de cierre lo menciona junto al alias en pesos para la propina.
+  usdAlias: process.env.USD_ALIAS || '',
   // Captcha de Cloudflare (Turnstile). Sin las dos claves no se exige (desarrollo).
   turnstileSite: process.env.TURNSTILE_SITE_KEY || '',
   turnstileSecret: process.env.TURNSTILE_SECRET_KEY || '',

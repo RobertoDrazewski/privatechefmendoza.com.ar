@@ -69,6 +69,10 @@ if (!cols.includes('accepted_at')) db.exec('ALTER TABLE bookings ADD COLUMN acce
 // Migración: etapa del servicio (booked | service | photo | closed) y hora del correo final.
 if (!cols.includes('stage')) db.exec("ALTER TABLE bookings ADD COLUMN stage TEXT NOT NULL DEFAULT 'booked'");
 if (!cols.includes('closed_at')) db.exec('ALTER TABLE bookings ADD COLUMN closed_at INTEGER');
+// Migración: pago en dólares por transferencia (método elegido, monto y cotización fijados al reservar).
+if (!cols.includes('pay_method')) db.exec("ALTER TABLE bookings ADD COLUMN pay_method TEXT NOT NULL DEFAULT 'mp'");
+if (!cols.includes('usd_amount')) db.exec('ALTER TABLE bookings ADD COLUMN usd_amount INTEGER');
+if (!cols.includes('usd_rate')) db.exec('ALTER TABLE bookings ADD COLUMN usd_rate REAL');
 if (!cols.includes('mail_sent')) db.exec('ALTER TABLE bookings ADD COLUMN mail_sent INTEGER NOT NULL DEFAULT 0');
 
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -83,6 +87,7 @@ const q = {
   byCode: db.prepare('SELECT * FROM bookings WHERE code = ?'),
   markPaid: db.prepare("UPDATE bookings SET status = 'paid', payment_id = ? WHERE code = ?"),
   extendHold: db.prepare('UPDATE bookings SET hold_until = ? WHERE code = ?'),
+  setUsd: db.prepare("UPDATE bookings SET pay_method = 'usd', usd_amount = ?, usd_rate = ?, hold_until = ? WHERE code = ?"),
   taken: db.prepare(`SELECT date, slot FROM bookings
     WHERE date BETWEEN ? AND ? AND (status IN ('paid', 'done') OR (status = 'pending' AND hold_until > ?))`),
   blocks: db.prepare('SELECT date, slot FROM blocks WHERE date BETWEEN ? AND ?'),
@@ -131,6 +136,8 @@ export const store = {
   releaseMail: (code) => q.releaseMail.run(code),
   markPaid: (code, paymentId) => q.markPaid.run(String(paymentId), code),
   extendHold: (code, until) => q.extendHold.run(until, code),
+  /** Deja la reserva a la espera de una transferencia en dólares, con el monto y la cotización fijados. */
+  setUsd: (code, amount, rate, until) => q.setUsd.run(amount, rate, until, code),
   /** { 'YYYY-MM-DD': ['13:00', ...] }: días con reserva o bloqueo en el rango (un servicio por día). */
   takenSlots(from, to) {
     const out = {};

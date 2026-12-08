@@ -152,4 +152,12 @@ export default {
   'origin.fish.t': 'Responsible fishing', 'origin.fish.d': 'All fish and seafood come from responsible fishing.',
   'origin.veg.t': 'Local producers', 'origin.veg.d': 'Vegetables and produce from local growers, always in season.',
   'origin.eco.t': 'Local and eco-friendly', 'origin.eco.d': 'I choose the closest products possible to reduce the carbon footprint. We are eco-friendly: shopping adjusted to each service, so no food is wasted.',
+  'pay.method.t': 'Payment method', 'pay.method.mp.t': 'Pesos with Mercado Pago', 'pay.method.mp.d': 'By card (foreign cards accepted) or account balance, in Argentine pesos.',
+  'pay.method.usd.t': 'US dollars by bank transfer', 'pay.method.usd.d': 'Transfer the total in US dollars to my dollar account. The booking is confirmed once the payment arrives.',
+  'pay.usd.total': 'Total in US dollars', 'pay.usd.note': 'The dollar amount is calculated at today\'s rate (official dollar, ARS {r}) and is fixed when you book.', 'pay.btn.usd': 'Book and see the transfer details',
+  'bk.usd.t': 'Transfer in US dollars', 'bk.usd.d': 'Your booking is waiting for the transfer. Please make it using the details below.',
+  'bk.usd.amount': 'Amount to transfer', 'bk.usd.alias': 'Alias', 'bk.usd.copy': 'Copy alias', 'bk.usd.copied': 'Alias copied',
+  'bk.usd.until': 'Your date is held until {d}.', 'bk.usd.proof': 'Once the transfer is made, please send me the receipt with your booking code. I will confirm the booking as soon as I see the payment.',
+  'bk.usd.proofMsg': 'Hello, here is the receipt for the US dollar transfer for booking {c}.', 'bk.usd.wa': 'Send receipt by WhatsApp', 'bk.usd.mail': 'Send receipt by email',
+  'err.rate': 'We could not get the dollar rate. Please try again or choose to pay in pesos.',
 };

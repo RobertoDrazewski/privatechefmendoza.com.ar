@@ -71,7 +71,7 @@ const MAIL = {
       ref: (code) => `Si desea recomendar mi servicio, quien reserve con su código (${code}) recibe un ${REFERRAL_PCT} % de descuento en el honorario de su primer servicio, y usted recibe un ${REFERRAL_PCT} % de descuento en el honorario de su próximo servicio por cada cliente nuevo que contrate gracias a su recomendación. Enlace para compartir:`,
       thanks: 'Muchas gracias por su confianza.',
       tipH: 'Propina',
-      tip: (alias) => `Si el servicio fue de su agrado y considera que merece una propina, puede enviarla a mi cuenta de Mercado Pago, alias: ${alias}. El monto queda enteramente a su criterio: no hay mínimo ni máximo.`,
+      tip: (alias, usd) => `Si el servicio fue de su agrado y considera que merece una propina, puede enviarla a mi cuenta de Mercado Pago, ${usd ? `en pesos al alias ${alias} o en dólares al alias ${usd}` : `alias: ${alias}`}. El monto queda enteramente a su criterio: no hay mínimo ni máximo.`,
     },
   },
   en: {
@@ -111,7 +111,7 @@ const MAIL = {
       ref: (code) => `If you would like to recommend my service, whoever books with your code (${code}) receives ${REFERRAL_PCT}% off the fee for their first service, and you receive ${REFERRAL_PCT}% off the fee for your next service for each new client who books thanks to your recommendation. Link to share:`,
       thanks: 'Thank you very much for your trust.',
       tipH: 'Gratuity',
-      tip: (alias) => `If you enjoyed the service and feel it deserves a tip, you can send it to my Mercado Pago account, alias: ${alias}. The amount is entirely up to you: there is no minimum or maximum.`,
+      tip: (alias, usd) => `If you enjoyed the service and feel it deserves a tip, you can send it to my Mercado Pago account, ${usd ? `in pesos to the alias ${alias} or in US dollars to the alias ${usd}` : `alias: ${alias}`}. The amount is entirely up to you: there is no minimum or maximum.`,
     },
   },
   it: {
@@ -151,7 +151,7 @@ const MAIL = {
       ref: (code) => `Se desidera raccomandare il mio servizio, chi prenota con il suo codice (${code}) riceve il ${REFERRAL_PCT} % di sconto sul compenso del primo servizio, e lei riceve il ${REFERRAL_PCT} % di sconto sul compenso del servizio successivo per ogni nuovo cliente che prenota grazie alla sua raccomandazione. Link da condividere:`,
       thanks: 'La ringrazio molto per la fiducia.',
       tipH: 'Mancia',
-      tip: (alias) => `Se il servizio è stato di suo gradimento e ritiene che meriti una mancia, può inviarla al mio conto Mercado Pago, alias: ${alias}. L\'importo è interamente a sua discrezione: non c\'è minimo né massimo.`,
+      tip: (alias, usd) => `Se il servizio è stato di suo gradimento e ritiene che meriti una mancia, può inviarla al mio conto Mercado Pago, ${usd ? `in pesos all\'alias ${alias} o in dollari all\'alias ${usd}` : `alias: ${alias}`}. L\'importo è interamente a sua discrezione: non c\'è minimo né massimo.`,
     },
   },
 };
@@ -265,7 +265,7 @@ export async function sendServiceClosing(b, photo) {
     { h: c.againH, p: [c.again, `${env.siteUrl}/reservar`] },
     { h: c.refH, p: [c.ref(b.code), `${env.siteUrl}/reservar?ref=${b.code}`] },
     { p: [c.thanks, m.bye, BRAND] },
-    { h: c.tipH, p: [c.tip(env.tipAlias)] },
+    { h: c.tipH, p: [c.tip(env.tipAlias, env.usdAlias)] },
   ];
   const { text, html } = render(blocks);
   const subject = c.subject(date);

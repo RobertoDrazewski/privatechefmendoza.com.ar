@@ -7,17 +7,19 @@ import { bookingError, newHold } from '../services/booking.js';
 import { requireCaptcha } from '../services/turnstile.js';
 import { discountFor } from '../services/referral.js';
 import { env } from '../config.js';
+import { toUsd, usdRate } from '../services/fx.js';
 
 const router = Router();
 const writeLimit = rateLimit({ windowMs: 60 * 60 * 1000, limit: 30, standardHeaders: true, legacyHeaders: false });
 
 // Presupuesto: el precio aparece recién en el último paso.
-router.post('/quote', (req, res) => {
+router.post('/quote', async (req, res) => {
   const { selection, zone, email, referral } = quoteSchema.parse(req.body);
   const d = discountFor(email, referral);
   const q = quote(selection, zone, d.pct);
   if (!q) return res.status(400).json({ error: 'zone' });
-  res.json({ ...q, discountReason: d.reason, referralInvalid: d.referralInvalid });
+  const fx = env.usdAlias ? await usdRate() : null;
+  res.json({ ...q, discountReason: d.reason, referralInvalid: d.referralInvalid, usd: fx ? { rate: fx.rate, total: toUsd(q.total, fx.rate) } : null });
 });
 
 router.post('/', writeLimit, requireCaptcha, (req, res) => {
@@ -62,6 +64,9 @@ router.get('/:code', (req, res) => {
     selection: b.selection,
     quote: b.quote,
     name: b.client.name,
+    // Pago en dólares: datos de la transferencia mientras la reserva espera el pago.
+    usd: b.pay_method === 'usd' && b.status === 'pending' && env.usdAlias ? { alias: env.usdAlias, amount: b.usd_amount, rate: b.usd_rate, until: b.hold_until } : null,
+    contact: { whatsapp: env.contactWhatsapp, email: env.contactEmail },
     // Datos para el ingreso al barrio: solo con la reserva pagada.
     chef: b.status === 'paid' && env.chefName && env.chefDni ? { name: env.chefName, dni: env.chefDni } : null,
   });

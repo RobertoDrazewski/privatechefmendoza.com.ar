@@ -19,6 +19,7 @@ api.get('/config', (_req, res) => {
     limits: LIMITS,
     zones: getPricing().zones.map(({ id, name }) => ({ id, name })),
     devPayments,
+    usdPayments: Boolean(env.usdAlias),
     turnstileSiteKey: env.turnstileSite,
     contact: { whatsapp: env.contactWhatsapp, email: env.contactEmail },
   });

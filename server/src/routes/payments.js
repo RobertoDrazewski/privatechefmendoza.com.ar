@@ -6,6 +6,10 @@ import { codeSchema } from '../validation.js';
 import { bookingError, newHold } from '../services/booking.js';
 import { confirmPayment, createCheckout, paymentCode } from '../services/mercadopago.js';
 import { notifyPaid } from '../services/mailer.js';
+import { toUsd, usdRate } from '../services/fx.js';
+
+// Transferencia en dólares: el turno queda reservado 48 horas mientras llega el pago.
+const USD_HOLD_MS = 48 * 60 * 60 * 1000;
 
 const router = Router();
 
@@ -26,6 +30,20 @@ router.post('/checkout', async (req, res) => {
   }
   const url = devPayments ? `${env.siteUrl}/reserva/${code}` : await createCheckout(b);
   res.json({ url });
+});
+
+// Pago en dólares por transferencia: fija el monto en USD con la cotización del momento.
+router.post('/usd', async (req, res) => {
+  if (!env.usdAlias) return res.status(404).json({ error: 'not_found' });
+  const { code } = codeSchema.parse(req.body);
+  const b = pendingBooking(code);
+  if (!b) return res.status(404).json({ error: 'not_found' });
+  if (b.hold_until < Date.now() && bookingError(b.date, b.selection)) return res.status(409).json({ error: 'slot_taken' });
+  const fx = await usdRate();
+  if (!fx) return res.status(503).json({ error: 'rate' });
+  const amount = toUsd(b.quote.total, fx.rate);
+  store.setUsd(code, amount, fx.rate, Date.now() + USD_HOLD_MS);
+  res.json({ alias: env.usdAlias, amount, rate: fx.rate });
 });
 
 // Vuelta desde Mercado Pago: se verifica el pago contra su API.

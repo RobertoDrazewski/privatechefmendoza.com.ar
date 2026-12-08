@@ -11,6 +11,7 @@ export default function StepPay({ b, config, goTo }) {
   const [q, setQ] = useState(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [method, setMethod] = useState('mp'); // mp: pesos con Mercado Pago · usd: dólares por transferencia
   const cap = useCaptcha();
 
   useEffect(() => {
@@ -23,12 +24,20 @@ export default function StepPay({ b, config, goTo }) {
   const zone = config.zones.find((z) => z.id === s.zone)?.name;
   const when = `${new Intl.DateTimeFormat(lang, { dateStyle: 'full' }).format(new Date(`${s.date}T00:00`))} · ${slotTime(s.slot)}`;
   const grill = s.format === 'grill';
+  const usd = config.usdPayments && q?.usd ? q.usd : null;
+  const usdMoney = (n) => `US$ ${new Intl.NumberFormat(lang === 'es' ? 'es-AR' : lang).format(n)}`;
+  const inUsd = method === 'usd' && usd;
 
   const pay = async () => {
     setBusy(true);
     setError('');
     try {
       const { code } = await api.book({ selection, zone: s.zone, date: s.date, slot: s.slot, client: { ...s.client, lang }, referral: s.client.referral.trim(), accepts: true, utensils: true, captcha: cap.token });
+      if (inUsd) {
+        await api.payUsd(code);
+        window.location.href = `/reserva/${code}`;
+        return;
+      }
       const { url } = await api.checkout(code);
       window.location.href = url;
     } catch (e) {
@@ -56,6 +65,7 @@ export default function StepPay({ b, config, goTo }) {
             {q.discount > 0 && <div><dt>{t(`pay.discount.${q.discountReason}`)}</dt><dd>− {money(q.discount)}</dd></div>}
             <div><dt>{t('pay.travel')}</dt><dd>{money(q.travel)}</dd></div>
             <div className="total"><dt>{t('pay.total')}</dt><dd>{money(q.total)}</dd></div>
+            {inUsd && <div className="total"><dt>{t('pay.usd.total')}</dt><dd>{usdMoney(usd.total)}</dd></div>}
           </>
         ) : (
           <div><dt>{t('pay.loading')}</dt><dd /></div>
@@ -64,10 +74,23 @@ export default function StepPay({ b, config, goTo }) {
       {q?.referralInvalid && <p className="note">{t('pay.referral.invalid')}</p>}
       {grill && <p className="note">{t('pay.grill.note')}</p>}
       <p className="note">{t('pay.note')}</p>
+      {usd && (
+        <div className="opts" role="group" aria-label={t('pay.method.t')}>
+          <button type="button" className="rc" aria-pressed={method === 'mp'} onClick={() => setMethod('mp')}>
+            <span className="ico"><Icon name="card" /></span>
+            <span><h3>{t('pay.method.mp.t')}</h3><p>{t('pay.method.mp.d')}</p></span>
+          </button>
+          <button type="button" className="rc" aria-pressed={method === 'usd'} onClick={() => setMethod('usd')}>
+            <span className="ico"><Icon name="dollar" /></span>
+            <span><h3>{t('pay.method.usd.t')}</h3><p>{t('pay.method.usd.d')}</p></span>
+          </button>
+        </div>
+      )}
+      {inUsd && <p className="note">{t('pay.usd.note', { r: new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 }).format(usd.rate) })}</p>}
       <Captcha cap={cap} />
       {error && <p className="error" role="alert">{t(`err.${error}`)}</p>}
       <button type="button" className="btn gold" disabled={!q || busy || !cap.ok} onClick={pay}>
-        <Icon name="card" />{busy ? t('pay.sending') : t('pay.btn')}
+        <Icon name={inUsd ? 'dollar' : 'card'} />{busy ? t('pay.sending') : t(inUsd ? 'pay.btn.usd' : 'pay.btn')}
       </button>
     </>
   );

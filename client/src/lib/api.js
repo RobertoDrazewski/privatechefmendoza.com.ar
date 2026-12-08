@@ -17,6 +17,7 @@ export const api = {
   book: (payload) => request('/api/bookings', payload),
   booking: (code) => request(`/api/bookings/${code}`),
   checkout: (code) => request('/api/payments/checkout', { code }),
+  payUsd: (code) => request('/api/payments/usd', { code }),
   confirmPayment: (code, paymentId) => request('/api/payments/confirm', { code, paymentId }),
   devConfirm: (code) => request('/api/payments/dev-confirm', { code }),
   contact: (payload) => request('/api/contact', payload),

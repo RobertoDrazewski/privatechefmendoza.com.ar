@@ -22,6 +22,7 @@ export default function Booking() {
     (paymentId ? api.confirmPayment(code, paymentId).catch(() => {}) : Promise.resolve()).then(load);
   }, [code, params, load]);
 
+  const [copied, setCopied] = useState(false);
   const simulate = async () => { await api.devConfirm(code); load(); };
 
   if (missing) return <main className="narrow reserve"><p className="error">{t('bk.notfound')}</p><Link to="/" className="btn">{t('bk.home')}</Link></main>;
@@ -29,6 +30,13 @@ export default function Booking() {
 
   const paid = booking.status === 'paid';
   const when = `${new Intl.DateTimeFormat(lang, { dateStyle: 'full' }).format(new Date(`${booking.date}T00:00`))} · ${slotTime(booking.slot)}`;
+  const usd = !paid ? booking.usd : null;
+  const until = usd ? new Intl.DateTimeFormat(lang, { dateStyle: 'full', timeStyle: 'short' }).format(new Date(usd.until)) : '';
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(usd.alias); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* sin portapapeles */ }
+  };
+  const proof = t('bk.usd.proofMsg', { c: booking.code });
+  const wa = booking.contact?.whatsapp;
   const prep = booking.format === 'menu' || booking.format === 'grill' ? 'bk.prep' : 'bk.menu';
 
   return (
@@ -36,7 +44,7 @@ export default function Booking() {
       <section className="panel">
         <p className="kicker">{t('bk.title')}</p>
         <h2 className={paid ? 'ok' : ''}>{paid ? t('bk.paid') : t('bk.pending')}</h2>
-        <p className="lead">{paid ? t('bk.paid.d') : t('bk.pending.d')}</p>
+        <p className="lead">{paid ? t('bk.paid.d') : usd ? t('bk.usd.d') : t('bk.pending.d')}</p>
         <div className="field">
           <span>{t('bk.code')}</span>
           <p className="code">{booking.code}</p>
@@ -46,6 +54,23 @@ export default function Booking() {
           <div><dt>{t('pay.guests')}</dt><dd>{booking.persons}</dd></div>
           <div><dt>{t('pay.when')}</dt><dd>{when}</dd></div>
         </dl>
+        {usd && (
+          <div className="rc">
+            <span className="ico"><Icon name="dollar" /></span>
+            <span>
+              <h3>{t('bk.usd.t')}</h3>
+              <dl className="sum">
+                <div><dt>{t('bk.usd.amount')}</dt><dd>US$ {new Intl.NumberFormat(lang === 'es' ? 'es-AR' : lang).format(usd.amount)}</dd></div>
+                <div><dt>{t('bk.usd.alias')}</dt><dd>{usd.alias}</dd></div>
+              </dl>
+              <button type="button" className="btn sm" onClick={copy}>{copied ? t('bk.usd.copied') : t('bk.usd.copy')}</button>
+              <p>{t('bk.usd.until', { d: until })}</p>
+              <p>{t('bk.usd.proof')}</p>
+              {wa && <a className="btn sm" href={`https://wa.me/${wa}?text=${encodeURIComponent(proof)}`} target="_blank" rel="noreferrer">{t('bk.usd.wa')}</a>}
+              {booking.contact?.email && <a className="btn sm" href={`mailto:${booking.contact.email}?subject=${encodeURIComponent(booking.code)}&body=${encodeURIComponent(proof)}`}>{t('bk.usd.mail')}</a>}
+            </span>
+          </div>
+        )}
         {paid && booking.chef && (
           <div className="rc">
             <span className="ico"><Icon name="lock" /></span>

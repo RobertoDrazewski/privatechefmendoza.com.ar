@@ -14,7 +14,8 @@ import { parseSupplierPdf } from '../services/supplier.js';
 import { wineOrder } from '../../../shared/wines.js';
 import { SEASONS, LINES, DESSERTS, FORMATS, slotTime, sum } from '../../../shared/constants.js';
 import { getBase, getCosts, getInfo } from '../catalog.js';
-import { sendServiceClosing } from '../services/mailer.js';
+import { notifyPaid, sendServiceClosing } from '../services/mailer.js';
+import { usdRate } from '../services/fx.js';
 
 const router = Router();
 
@@ -49,7 +50,16 @@ router.get('/bookings', (_req, res) => {
 });
 router.patch('/bookings/:code', (req, res) => {
   const { status } = z.object({ status: z.enum(['pending', 'paid', 'done', 'cancelled', 'rejected']) }).parse(req.body);
-  store.setStatus(req.params.code.toUpperCase(), status);
+  const code = req.params.code.toUpperCase();
+  const before = store.bookingByCode(code);
+  if (!before) return res.status(404).json({ error: 'not_found' });
+  // Una transferencia confirmada a mano se trata como cualquier pago: queda registrada y sale el correo de confirmación.
+  if (status === 'paid' && before.status === 'pending') {
+    store.markPaid(code, before.pay_method === 'usd' ? 'usd-transfer' : 'manual');
+    notifyPaid(code);
+  } else {
+    store.setStatus(code, status);
+  }
   ok(res);
 });
 // ── Cierre del servicio: etapas, foto de la cocina y correo final al cliente ──
@@ -178,6 +188,18 @@ const pricingSchema = z.object({
   travel: z.object({ perKm: z.number().min(0), minimum: z.number().min(0) }),
   zones: z.array(z.object({ id: z.string().regex(/^[a-z0-9-]{2,40}$/), name: z.string().trim().min(1).max(60), km: z.number().min(0).max(500) })).min(1).max(60),
 });
+// Cotización del dólar para los pagos en USD: automática (oficial) o fijada a mano.
+router.get('/usd-rate', async (_req, res) => {
+  const manual = Number(store.getSetting('usdRate')?.manual) || null;
+  const auto = manual ? null : await usdRate();
+  res.json({ manual, rate: manual || auto?.rate || null, source: manual ? 'manual' : auto ? 'oficial' : null, alias: env.usdAlias });
+});
+router.put('/usd-rate', (req, res) => {
+  const { manual } = z.object({ manual: z.number().positive().max(100000).nullable() }).parse(req.body);
+  if (manual) store.putSetting('usdRate', { manual }); else store.delSetting('usdRate');
+  ok(res);
+});
+
 router.get('/pricing', (_req, res) => res.json(getPricing()));
 router.put('/pricing', (req, res) => { store.putSetting('pricing', pricingSchema.parse(req.body)); ok(res); });
 router.delete('/pricing', (_req, res) => { store.delSetting('pricing'); res.json(DEFAULT_PRICING); });

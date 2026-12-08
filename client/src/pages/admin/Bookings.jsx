@@ -82,6 +82,25 @@ function Closing({ b, reload, preview = false }) {
 const DEMO = { code: 'DEMO', stage: 'booked', client: { email: 'cliente@correo.com' } };
 
 /** Herramienta de cierre siempre visible: se elige la reserva de un selector. Sin reservas pagadas se muestra de ejemplo, sin acciones. */
+/** Cotización con la que se fija el monto en dólares: la del dólar oficial o una fijada a mano. */
+function UsdRate() {
+  const { data, reload } = useLoad(loadRate);
+  const [value, setValue] = useState('');
+  if (!data?.alias) return null;
+  const save = async (manual) => { await admin.setUsdRate(manual); setValue(''); reload(); };
+  return (
+    <div className="card">
+      <h3>Dólar para los pagos en USD</h3>
+      <p className="mute">{data.rate ? `$ ${Math.round(data.rate).toLocaleString('es-AR')} (${data.source === 'manual' ? 'fijado por vos' : 'dólar oficial, automático'})` : 'Sin cotización disponible por ahora.'} Alias en dólares: {data.alias}</p>
+      <form className="inline-form" onSubmit={(e) => { e.preventDefault(); if (Number(value) > 0) save(Number(value)); }}>
+        <input type="number" inputMode="decimal" min="1" step="any" placeholder="Fijar cotización (ARS por USD)" value={value} onChange={(e) => setValue(e.target.value)} />
+        <button className="btn sm" type="submit" disabled={!(Number(value) > 0)}>Fijar</button>
+        {data.manual && <button className="btn sm" type="button" onClick={() => save(null)}>Volver al automático</button>}
+      </form>
+    </div>
+  );
+}
+
 function ClosingPanel({ bookings, reload }) {
   const open = bookings.filter((b) => ['paid', 'done'].includes(b.status));
   const [code, setCode] = useState('');
@@ -107,6 +126,7 @@ function ClosingPanel({ bookings, reload }) {
 }
 
 const load = () => Promise.all([admin.bookings(), admin.blocks(), admin.catalog(), admin.costs()]);
+const loadRate = () => admin.usdRate();
 
 export default function Bookings() {
   const { data, reload } = useLoad(load);
@@ -143,6 +163,7 @@ export default function Bookings() {
 
   return (
     <section className="admin-sec">
+      <UsdRate />
       <ClosingPanel bookings={bookings} reload={reload} />
       <div className="tabs">
         {[...Object.keys(STATUS), 'all'].map((k) => (
@@ -175,6 +196,9 @@ export default function Bookings() {
               {b.accepted_at && <p className="mute">Aceptó las condiciones el {new Date(b.accepted_at).toLocaleString('es-AR')}.</p>}
               {b.client.utensils && <p className="mute">El cliente confirmó que su cocina cuenta con los utensilios básicos.</p>}
               {(b.referrer || b.credit_used === 1) && <p className="mute">{b.referrer ? `Recomendado por la reserva ${b.referrer}` : 'Usó su crédito por recomendación'} · 20 % de descuento en el honorario</p>}
+              {b.pay_method === 'usd' && b.usd_amount && (
+                <p className="mute"><strong>Pago en dólares por transferencia:</strong> US$ {b.usd_amount.toLocaleString('es-AR')} (cotización $ {Math.round(b.usd_rate).toLocaleString('es-AR')}){b.status === 'pending' ? ' · esperando la transferencia' : ''}</p>
+              )}
               <p className="mute">
                 Honorario {money(q.fee)}{q.discount ? ` (− ${money(q.discount)})` : ''} · Productos {q.materialsIncluded ? 'incluidos' : money(q.materials || 0)} · Traslado {money(q.travel)}
                 {b.cogs != null && <> · Costo estimado de productos {money(b.cogs)}</>}
@@ -199,6 +223,7 @@ export default function Bookings() {
                 </>
               )}
               <div className="inline-form">
+                {b.status === 'pending' && <button className="btn sm gold" onClick={() => setStatus(b.code, 'paid')}>{b.pay_method === 'usd' ? 'Transferencia recibida: marcar pagada' : 'Marcar pagada'}</button>}
                 {b.status === 'pending' && <button className="btn sm" onClick={() => setStatus(b.code, 'rejected')}>Rechazar</button>}
                 <button className="btn sm" onClick={() => startEdit(b)}>Editar</button>
                 <button className="btn sm danger" onClick={() => remove(b)}>Eliminar</button>

@@ -160,4 +160,12 @@ export default {
   'origin.fish.t': 'Pesca responsable', 'origin.fish.d': 'Todos los pescados y mariscos provienen de pesca responsable.',
   'origin.veg.t': 'Productores locales', 'origin.veg.d': 'Hortalizas y vegetales de productores locales, siempre de temporada.',
   'origin.eco.t': 'Cercanía y eco friendly', 'origin.eco.d': 'Elijo los productos más cercanos posibles para reducir la huella de carbono. Somos eco friendly: compras ajustadas a cada servicio, para no desperdiciar alimentos.',
+  'pay.method.t': 'Forma de pago', 'pay.method.mp.t': 'Pesos con Mercado Pago', 'pay.method.mp.d': 'Con tarjeta (también del exterior) o dinero en cuenta, en pesos argentinos.',
+  'pay.method.usd.t': 'Dólares por transferencia', 'pay.method.usd.d': 'Transfiera el total en dólares a mi cuenta en dólares. La reserva se confirma cuando se acredita el pago.',
+  'pay.usd.total': 'Total en dólares', 'pay.usd.note': 'El monto en dólares se calcula con la cotización del día (dólar oficial, $ {r}) y queda fijo al reservar.', 'pay.btn.usd': 'Reservar y ver los datos de transferencia',
+  'bk.usd.t': 'Transferencia en dólares', 'bk.usd.d': 'Su reserva queda a la espera de la transferencia. Realícela con los datos que figuran a continuación.',
+  'bk.usd.amount': 'Monto a transferir', 'bk.usd.alias': 'Alias', 'bk.usd.copy': 'Copiar alias', 'bk.usd.copied': 'Alias copiado',
+  'bk.usd.until': 'Su fecha queda reservada hasta el {d}.', 'bk.usd.proof': 'Una vez hecha la transferencia, envíeme el comprobante indicando su código de reserva. Confirmaré la reserva en cuanto vea el pago acreditado.',
+  'bk.usd.proofMsg': 'Hola, adjunto el comprobante de la transferencia en dólares de la reserva {c}.', 'bk.usd.wa': 'Enviar comprobante por WhatsApp', 'bk.usd.mail': 'Enviar comprobante por correo',
+  'err.rate': 'No pudimos obtener la cotización del dólar. Por favor, inténtelo nuevamente o elija pagar en pesos.',
 };
