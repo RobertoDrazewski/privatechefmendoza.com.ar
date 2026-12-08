@@ -160,4 +160,5 @@ export default {
   'bk.usd.until': 'Your date is held until {d}.', 'bk.usd.proof': 'Once the transfer is made, please send me the receipt with your booking code. I will confirm the booking as soon as I see the payment.',
   'bk.usd.proofMsg': 'Hello, here is the receipt for the US dollar transfer for booking {c}.', 'bk.usd.wa': 'Send receipt by WhatsApp', 'bk.usd.mail': 'Send receipt by email',
   'err.rate': 'We could not get the dollar rate. Please try again or choose to pay in pesos.',
+  'grill.traces': 'Contains dairy because of the provoleta cheese. The chorizo and blood sausage may contain traces of gluten.',
 };

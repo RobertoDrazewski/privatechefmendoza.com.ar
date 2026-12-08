@@ -1,6 +1,6 @@
 // Cocina argentina: platos de la mesa de siempre. Cada uno: nombre y descripción [es, en, it] y vino de maridaje.
 export const ARG_DISHES = [
-  { key: 'asado', icon: 'grill', file: 'parrillada', wine: 'malbec', reserve: true, a: ['gluten', 'milk', 'sulphites'],
+  { key: 'asado', icon: 'grill', file: 'parrillada', wine: 'malbec', reserve: true, a: ['milk'], traces: true,
     n: ['Asado argentino', 'Argentine asado', 'Asado argentino'],
     d: ['Tira de asado, vacío, entraña, chorizo y achuras sobre brasas, con la sal justa como único aderezo. Usted elige los cortes de un listado completo.',
       'Short rib, flank, skirt, chorizo and offal over embers, with just the right salt. You choose the cuts from a full list.',

@@ -165,4 +165,5 @@ export default {
   'bk.usd.until': 'La Sua data resta riservata fino al {d}.', 'bk.usd.proof': 'Una volta effettuato il bonifico, mi invii la ricevuta indicando il codice di prenotazione. Confermerò la prenotazione non appena vedrò il pagamento.',
   'bk.usd.proofMsg': 'Buongiorno, allego la ricevuta del bonifico in dollari per la prenotazione {c}.', 'bk.usd.wa': 'Invia la ricevuta su WhatsApp', 'bk.usd.mail': 'Invia la ricevuta via e-mail',
   'err.rate': 'Non è stato possibile ottenere il cambio del dollaro. Riprovi oppure scelga di pagare in pesos.',
+  'grill.traces': 'Contiene latticini per la provoleta. Il chorizo e la morcilla possono contenere tracce di glutine.',
 };

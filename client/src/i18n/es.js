@@ -168,4 +168,5 @@ export default {
   'bk.usd.until': 'Su fecha queda reservada hasta el {d}.', 'bk.usd.proof': 'Una vez hecha la transferencia, envíeme el comprobante indicando su código de reserva. Confirmaré la reserva en cuanto vea el pago acreditado.',
   'bk.usd.proofMsg': 'Hola, adjunto el comprobante de la transferencia en dólares de la reserva {c}.', 'bk.usd.wa': 'Enviar comprobante por WhatsApp', 'bk.usd.mail': 'Enviar comprobante por correo',
   'err.rate': 'No pudimos obtener la cotización del dólar. Por favor, inténtelo nuevamente o elija pagar en pesos.',
+  'grill.traces': 'Contiene lácteos por la provoleta. El chorizo y la morcilla pueden contener trazas de gluten.',
 };

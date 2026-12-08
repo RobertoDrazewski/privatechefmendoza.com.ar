@@ -30,6 +30,7 @@ export default function Grill() {
                 <p className="dish-name">{d.n[i]}</p>
                 <p className="dish-desc">{d.d[i]}</p>
                 <Allergens keys={d.a} />
+                {d.traces && <p className="note">{t('grill.traces')}</p>}
                 <div className="dish-pair">
                   {pair.img && <img src={pair.img} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} />}
                   <p>
