@@ -12,9 +12,8 @@ export default function Hero() {
       <section className="wrap hero">
         <div className="hero-text">
           <p className="kicker">{t('hero.kicker')}</p>
-          <h1>{t('about.p1')}</h1>
-          <p className="hero-bio">{t('about.p2')}</p>
-          <p className="hero-bio">{t('about.p3')}</p>
+          <h1>{t('hero.title')}</h1>
+          <p className="hero-bio">{t('hero.bio')}</p>
           <div className="actions">
             <Link to="/reservar" className="btn gold">{t('hero.cta')}</Link>
             <a href="#menus" className="btn">{t('hero.cta2')}</a>
