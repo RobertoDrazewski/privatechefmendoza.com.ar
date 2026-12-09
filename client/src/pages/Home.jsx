@@ -1,4 +1,5 @@
 import Hero from '../components/home/Hero.jsx';
+import About from '../components/home/About.jsx';
 import Menus from '../components/home/Menus.jsx';
 import Grill from '../components/home/Grill.jsx';
 import Kids from '../components/home/Kids.jsx';
@@ -12,6 +13,7 @@ export default function Home() {
   return (
     <main>
       <Hero />
+      <About />
       <Menus />
       <Grill />
       <Kids />

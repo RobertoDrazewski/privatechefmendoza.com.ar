@@ -711,3 +711,22 @@ html { scroll-padding-top: 96px; }
   .admin .card { padding: 16px; }
   .admin-top h2 { font-size: 1.4rem; }
 }
+
+/* Sobre mí: fotos cronológicas + trayectoria */
+.aboutme-photos { display: flex; gap: 14px; margin: 0 -20px 44px; padding: 0 20px 10px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.aboutme-photos li { flex: 0 0 80%; scroll-snap-align: center; }
+.aboutme-photos figure { margin: 0; }
+.aboutme-photos img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); }
+.aboutme-photos figcaption { margin-top: 12px; padding-left: 14px; border-left: 2px solid var(--gold); font: italic 1.1rem var(--serif); color: var(--gold-hi); }
+.aboutme-h { margin-bottom: 18px; color: var(--gold-hi); }
+.aboutme-jobs { display: grid; gap: 14px; margin: 0 0 28px; padding: 0; list-style: none; }
+.rc .role { display: block; margin-bottom: 6px; color: var(--gold); font-size: 0.82rem; letter-spacing: 0.04em; }
+.aboutme-skills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.aboutme-skills li { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(201, 162, 75, 0.07); color: var(--ink); font-size: 0.86rem; }
+.aboutme-actions { margin-top: 28px; }
+@media (min-width: 760px) {
+  .aboutme-photos { margin: 0 0 56px; padding: 0; overflow: visible; }
+  .aboutme-photos li { flex: 1 1 0; }
+  .aboutme-jobs { grid-template-columns: 1fr 1fr; gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .aboutme-photos { scroll-behavior: auto; } }
