@@ -51,14 +51,39 @@ db.exec(`
   );
   CREATE TABLE IF NOT EXISTS reviews (
     id INTEGER PRIMARY KEY,
-    booking_id INTEGER NOT NULL UNIQUE REFERENCES bookings(id),
+    booking_id INTEGER,                        -- ya no se exige: cualquiera puede opinar
     name TEXT NOT NULL,
     rating INTEGER NOT NULL,
-    text TEXT NOT NULL,
-    hidden INTEGER NOT NULL DEFAULT 0,
+    text TEXT NOT NULL DEFAULT '',
+    lang TEXT NOT NULL DEFAULT 'es',           -- idioma de la página en que se escribió
+    hidden INTEGER NOT NULL DEFAULT 1,         -- 1 = pendiente de aprobación
     created_at INTEGER NOT NULL
   );
 `);
+
+// Migración: las opiniones dejan de estar atadas a una reserva y pasan a tener idioma.
+const reviewCols = db.prepare('PRAGMA table_info(reviews)').all();
+if (reviewCols.some((c) => c.name === 'booking_id' && c.notnull)) {
+  db.exec(`
+    ALTER TABLE reviews RENAME TO reviews_old;
+    CREATE TABLE reviews (
+      id INTEGER PRIMARY KEY,
+      booking_id INTEGER,
+      name TEXT NOT NULL,
+      rating INTEGER NOT NULL,
+      text TEXT NOT NULL DEFAULT '',
+      lang TEXT NOT NULL DEFAULT 'es',
+      hidden INTEGER NOT NULL DEFAULT 1,
+      created_at INTEGER NOT NULL
+    );
+    INSERT INTO reviews (id, booking_id, name, rating, text, hidden, created_at)
+      SELECT id, booking_id, name, rating, text, hidden, created_at FROM reviews_old;
+    DROP TABLE reviews_old;
+  `);
+} else if (!reviewCols.some((c) => c.name === 'lang')) {
+  db.exec("ALTER TABLE reviews ADD COLUMN lang TEXT NOT NULL DEFAULT 'es'");
+}
+
 
 // Migración: columnas de recomendación para bases creadas antes de este cambio.
 const cols = db.prepare('PRAGMA table_info(bookings)').all().map((c) => c.name);
@@ -94,11 +119,11 @@ const q = {
   addBlock: db.prepare('INSERT OR IGNORE INTO blocks (date, slot) VALUES (?, ?)'),
   delBlock: db.prepare('DELETE FROM blocks WHERE date = ? AND slot = ?'),
   allBookings: db.prepare('SELECT * FROM bookings ORDER BY date DESC, slot'),
-  addReview: db.prepare('INSERT INTO reviews (booking_id, name, rating, text, hidden, created_at) VALUES (?, ?, ?, ?, 1, ?)'),
+  addReview: db.prepare('INSERT INTO reviews (booking_id, name, rating, text, lang, hidden, created_at) VALUES (NULL, ?, ?, ?, ?, 1, ?)'),
   reviewOf: db.prepare('SELECT id FROM reviews WHERE booking_id = ?'),
-  reviews: db.prepare('SELECT id, name, rating, text, created_at FROM reviews WHERE hidden = 0 ORDER BY created_at DESC LIMIT 50'),
+  reviews: db.prepare('SELECT id, name, rating, text, lang, created_at FROM reviews WHERE hidden = 0 ORDER BY created_at DESC, id DESC LIMIT 5'),
   hideReview: db.prepare('UPDATE reviews SET hidden = ? WHERE id = ?'),
-  allReviews: db.prepare('SELECT id, name, rating, text, hidden, created_at FROM reviews ORDER BY created_at DESC'),
+  allReviews: db.prepare('SELECT id, name, rating, text, lang, hidden, created_at FROM reviews ORDER BY hidden DESC, created_at DESC'),
   paidByEmail: db.prepare(`SELECT COUNT(*) AS n FROM bookings WHERE json_extract(client, '$.email') = ? AND status IN ('paid', 'done')`),
   creditsEarned: db.prepare(`SELECT COUNT(*) AS n FROM bookings r JOIN bookings o ON r.referrer = o.code
     WHERE json_extract(o.client, '$.email') = ? AND r.status IN ('paid', 'done')`),
@@ -149,7 +174,7 @@ export const store = {
   addBlock: (date, slot) => q.addBlock.run(date, slot),
   delBlock: (date, slot) => q.delBlock.run(date, slot),
   allBookings: () => q.allBookings.all().map(parse),
-  addReview: (r) => q.addReview.run(r.bookingId, r.name, r.rating, r.text, Date.now()),
+  addReview: (r) => q.addReview.run(r.name, r.rating, r.text, r.lang, Date.now()),
   hasReview: (bookingId) => Boolean(q.reviewOf.get(bookingId)),
   reviews: () => q.reviews.all(),
   hideReview: (id, hidden) => q.hideReview.run(hidden ? 1 : 0, id),

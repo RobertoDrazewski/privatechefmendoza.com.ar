@@ -57,10 +57,10 @@ export const bookingSchema = quoteSchema.omit({ email: true }).extend({
 
 export const codeSchema = z.object({ code: z.string().trim().toUpperCase().length(8) });
 
+// Cualquiera puede opinar: solo estrellas, nombre de pila (o anónimo) y un comentario opcional.
 export const reviewSchema = z.object({
-  code: z.string().trim().toUpperCase().length(8),
-  email: z.string().trim().toLowerCase().email(),
   name: z.string().trim().max(24).regex(/^[^\s]*$/).default(''),
   rating: z.number().int().min(1).max(5),
-  text: z.string().trim().min(10).max(600),
+  text: z.string().trim().max(600).default(''),
+  lang: z.enum(['es', 'en', 'it']).default('es'),
 });

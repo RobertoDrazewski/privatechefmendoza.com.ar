@@ -22,7 +22,7 @@ export default function Reviews() {
           {list.map((r, i) => (
             <article key={i} className="rc review" style={{ display: 'block' }}>
               <Stars value={r.rating} />
-              <p className="text">{r.text}</p>
+              {r.text && <p className="text" lang={r.lang}>{r.text}</p>}
               <small>{r.name === 'Anónimo' ? t('rv.anon') : r.name} · {date(r.createdAt)}</small>
             </article>
           ))}
