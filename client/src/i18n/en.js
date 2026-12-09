@@ -187,7 +187,7 @@ export default {
   'aboutme.iguanas.d': 'The pass of a busy Latin American restaurant.',
   'aboutme.skills': 'Specialities', 'aboutme.s1': 'Seasonal menus', 'aboutme.s2': 'French, British, Italian and Spanish cooking',
   'aboutme.s3': 'Sourdough, bread and pizza', 'aboutme.s4': 'Food safety (HACCP)', 'aboutme.s5': 'English, Italian and Spanish',
-  'reviews.note': 'Anyone can leave a review. Each one is checked before it is published and shown exactly as it was written.',
+  'reviews.note': 'You can leave your review.',
   'rv.sub': 'Leave your stars and, if you wish, a few words. You can sign with your first name or anonymously.',
   'rv.text': 'Your review (optional)',
   'rv.thanks': 'Thank you very much. Your review was received and will be published once checked.',

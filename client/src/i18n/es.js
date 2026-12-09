@@ -195,7 +195,7 @@ export default {
   'aboutme.iguanas.d': 'El pase de un restaurante latinoamericano muy concurrido.',
   'aboutme.skills': 'Especialidades', 'aboutme.s1': 'Menús de temporada', 'aboutme.s2': 'Cocina francesa, británica, italiana y española',
   'aboutme.s3': 'Masa madre, pan y pizza', 'aboutme.s4': 'Seguridad alimentaria (HACCP)', 'aboutme.s5': 'Español, inglés e italiano',
-  'reviews.note': 'Cualquiera puede dejar su opinión. Cada una se revisa antes de publicarse y se muestra tal como fue escrita.',
+  'reviews.note': 'Puedes dejar tu opinión.',
   'rv.sub': 'Deje sus estrellas y, si quiere, unas palabras. Puede firmar con su nombre de pila o de forma anónima.',
   'rv.text': 'Su opinión (opcional)',
   'rv.thanks': 'Muchas gracias. Su opinión fue recibida y se publicará una vez revisada.',

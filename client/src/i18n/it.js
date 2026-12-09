@@ -192,7 +192,7 @@ export default {
   'aboutme.iguanas.d': 'Il passe di un ristorante latinoamericano molto frequentato.',
   'aboutme.skills': 'Specialità', 'aboutme.s1': 'Menù di stagione', 'aboutme.s2': 'Cucina francese, britannica, italiana e spagnola',
   'aboutme.s3': 'Lievito madre, pane e pizza', 'aboutme.s4': 'Sicurezza alimentare (HACCP)', 'aboutme.s5': 'Spagnolo, inglese e italiano',
-  'reviews.note': 'Chiunque può lasciare un’opinione. Ognuna viene controllata prima della pubblicazione e mostrata così come è stata scritta.',
+  'reviews.note': 'Puoi lasciare la tua opinione.',
   'rv.sub': 'Lasci le Sue stelle e, se vuole, qualche parola. Può firmare con il nome di battesimo o in forma anonima.',
   'rv.text': 'La Sua opinione (facoltativa)',
   'rv.thanks': 'Grazie di cuore. La Sua opinione è stata ricevuta e sarà pubblicata dopo la verifica.',
