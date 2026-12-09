@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { useT } from '../../i18n/index.jsx';
 import { Card } from '../ui.jsx';
 
@@ -21,7 +20,6 @@ const JOBS = [
 ];
 
 const STORY = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'];
-const SKILLS = ['s1', 's2', 's3', 's4', 's5'];
 
 export default function About() {
   const { t } = useT();
@@ -56,14 +54,6 @@ export default function About() {
           </Card>
         ))}
       </ul>
-
-      <ul className="aboutme-skills" aria-label={t('aboutme.skills')}>
-        {SKILLS.map((k) => <li key={k}>{t(`aboutme.${k}`)}</li>)}
-      </ul>
-
-      <div className="actions aboutme-actions">
-        <Link to="/reservar" className="btn gold">{t('hero.cta')}</Link>
-      </div>
     </section>
   );
 }
