@@ -712,24 +712,28 @@ html { scroll-padding-top: 96px; }
   .admin-top h2 { font-size: 1.4rem; }
 }
 
-/* Sobre mí: fotos cronológicas + trayectoria */
-.aboutme-story { display: grid; gap: 16px; max-width: 64ch; margin: 0 0 44px; color: var(--mute); }
-.aboutme-story p:first-child { color: var(--ink); font-family: var(--serif); font-style: italic; font-size: 1.55rem; line-height: 1.35; }
-.aboutme-story p:last-child { color: var(--ink); }
-.aboutme-photos { display: flex; gap: 14px; margin: 0 -20px 44px; padding: 0 20px 10px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
-.aboutme-photos li { flex: 0 0 80%; scroll-snap-align: center; }
-.aboutme-photos figure { margin: 0; }
-.aboutme-photos img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); }
-.aboutme-photos figcaption { margin-top: 12px; padding-left: 14px; border-left: 2px solid var(--gold); font: italic 1.1rem var(--serif); color: var(--gold-hi); }
-.aboutme-h { margin-bottom: 18px; color: var(--gold-hi); }
-.aboutme-jobs { display: grid; gap: 14px; margin: 0 0 28px; padding: 0; list-style: none; }
+/* Sobre mí: texto y foto alternados + trayectoria */
+.aboutme { padding: 48px 0 56px; }
+.aboutme .sec-head { margin-bottom: 28px; text-align: center; justify-items: center; }
+.aboutme-row { display: grid; gap: 18px; margin-bottom: 36px; align-items: center; }
+.aboutme-fig { order: -1; position: relative; margin: 0; }
+.aboutme-fig img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 20px; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); }
+.aboutme-fig figcaption { position: absolute; inset: auto 0 0 0; padding: 56px 18px 16px; border-radius: 0 0 20px 20px; background: linear-gradient(to top, rgba(10, 10, 11, 0.88), transparent); font: italic 1.15rem var(--serif); color: var(--gold-hi); }
+.aboutme-text { display: grid; gap: 14px; color: var(--mute); font-size: 1.03rem; line-height: 1.7; }
+.aboutme-text p { max-width: 58ch; }
+.aboutme-text .lead-p { color: var(--ink); font-family: var(--serif); font-style: italic; font-size: 1.5rem; line-height: 1.35; }
+.aboutme-h { margin: 8px 0 16px; color: var(--gold-hi); }
+.aboutme-jobs { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .rc .role { display: block; margin-bottom: 6px; color: var(--gold); font-size: 0.82rem; letter-spacing: 0.04em; }
-.aboutme-skills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.aboutme-skills li { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(201, 162, 75, 0.07); color: var(--ink); font-size: 0.86rem; }
-.aboutme-actions { margin-top: 28px; }
-@media (min-width: 760px) {
-  .aboutme-photos { margin: 0 0 56px; padding: 0; overflow: visible; }
-  .aboutme-photos li { flex: 1 1 0; }
-  .aboutme-jobs { grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (min-width: 900px) {
+  .aboutme { padding: 56px 0 72px; }
+  .aboutme .sec-head { margin-bottom: 40px; }
+  .aboutme-row { grid-template-columns: 1.2fr 0.8fr; gap: 64px; margin-bottom: 48px; }
+  .aboutme-row.rev { grid-template-columns: 0.8fr 1.2fr; }
+  .aboutme-fig { order: 2; }
+  .aboutme-row.rev .aboutme-fig { order: 1; }
+  .aboutme-row.rev .aboutme-text { order: 2; }
+  .aboutme-text { font-size: 1.12rem; line-height: 1.75; gap: 16px; }
+  .aboutme-text .lead-p { font-size: 1.7rem; }
+  .aboutme-jobs { grid-template-columns: 1fr 1fr; gap: 14px; }
 }
-@media (prefers-reduced-motion: reduce) { .aboutme-photos { scroll-behavior: auto; } }

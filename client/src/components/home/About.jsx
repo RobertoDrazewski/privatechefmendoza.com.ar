@@ -1,11 +1,12 @@
 import { useT } from '../../i18n/index.jsx';
 import { Card } from '../ui.jsx';
 
-// Fotos en orden cronológico, de la más antigua a la más reciente.
-const PHOTOS = [
-  ['chef-brigada', 'ph1', '22% 50%'],
-  ['chef-cocina', 'ph2', '50% 50%'],
-  ['chef-hoy', 'ph3', '50% 50%'],
+// Cada fila alterna texto y foto. Las fotos van en orden cronológico,
+// de la más antigua a la más reciente.
+const ROWS = [
+  { photo: 'chef-brigada', cap: 'ph1', pos: '22% 50%', paras: ['p1', 'p2'] },
+  { photo: 'chef-cocina', cap: 'ph2', pos: '50% 50%', paras: ['p3', 'p4'] },
+  { photo: 'chef-hoy', cap: 'ph3', pos: '50% 50%', paras: ['p5', 'p6'] },
 ];
 
 // Trayectoria, del puesto más reciente al más antiguo.
@@ -19,8 +20,6 @@ const JOBS = [
   ['iguanas', 'knife'],
 ];
 
-const STORY = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'];
-
 export default function About() {
   const { t } = useT();
   return (
@@ -30,20 +29,17 @@ export default function About() {
         <p className="lead">{t('aboutme.sub')}</p>
       </div>
 
-      <div className="aboutme-story">
-        {STORY.map((k) => <p key={k}>{t(`aboutme.${k}`)}</p>)}
-      </div>
-
-      <ul className="aboutme-photos" aria-label={t('aboutme.photos')}>
-        {PHOTOS.map(([file, key, pos]) => (
-          <li key={file}>
-            <figure>
-              <img src={`/about/${file}.jpg`} alt={t(`aboutme.${key}`)} width="1000" height="1000" loading="lazy" style={{ objectPosition: pos }} />
-              <figcaption>{t(`aboutme.${key}`)}</figcaption>
-            </figure>
-          </li>
-        ))}
-      </ul>
+      {ROWS.map((row, i) => (
+        <article key={row.photo} className={`aboutme-row${i % 2 ? ' rev' : ''}`}>
+          <div className="aboutme-text">
+            {row.paras.map((k) => <p key={k} className={k === 'p1' ? 'lead-p' : undefined}>{t(`aboutme.${k}`)}</p>)}
+          </div>
+          <figure className="aboutme-fig">
+            <img src={`/about/${row.photo}.jpg`} alt={t(`aboutme.${row.cap}`)} width="1000" height="1000" loading="lazy" style={{ objectPosition: row.pos }} />
+            <figcaption>{t(`aboutme.${row.cap}`)}</figcaption>
+          </figure>
+        </article>
+      ))}
 
       <h3 className="aboutme-h">{t('aboutme.cv')}</h3>
       <ul className="aboutme-jobs">
