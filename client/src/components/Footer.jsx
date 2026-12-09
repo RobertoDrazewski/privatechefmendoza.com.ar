@@ -20,6 +20,13 @@ export default function Footer() {
           {INFO_LINKS.map((id) => <Link key={id} to={{ pathname: '/informacion', hash: `#${id}` }}>{links[id]}</Link>)}
         </nav>
         <div className="ft-actions">
+          <a className="ft-ig" href="https://www.instagram.com/privatechefmendoza/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @privatechefmendoza">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4.2" />
+              <circle cx="17.3" cy="6.7" r="0.6" fill="currentColor" />
+            </svg>
+          </a>
           <Link to="/admin" className="ft-admin"><Icon name="lock" />{t('footer.admin')}</Link>
           {canInstall && <button type="button" className="btn sm" onClick={install}>{t('footer.install')}</button>}
         </div>
