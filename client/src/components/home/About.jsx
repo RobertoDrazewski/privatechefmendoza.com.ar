@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useT } from '../../i18n/index.jsx';
 import { Card } from '../ui.jsx';
-import Icon from '../Icon.jsx';
 
 // Fotos en orden cronológico, de la más antigua a la más reciente.
 const PHOTOS = [
@@ -21,15 +20,20 @@ const JOBS = [
   ['iguanas', 'knife'],
 ];
 
+const STORY = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'];
 const SKILLS = ['s1', 's2', 's3', 's4', 's5'];
 
 export default function About() {
-  const { t, lang } = useT();
+  const { t } = useT();
   return (
     <section id="about" className="sec wrap aboutme">
       <div className="sec-head">
         <h2>{t('aboutme.title')}</h2>
         <p className="lead">{t('aboutme.sub')}</p>
+      </div>
+
+      <div className="aboutme-story">
+        {STORY.map((k) => <p key={k}>{t(`aboutme.${k}`)}</p>)}
       </div>
 
       <ul className="aboutme-photos" aria-label={t('aboutme.photos')}>
@@ -58,10 +62,7 @@ export default function About() {
       </ul>
 
       <div className="actions aboutme-actions">
-        <a className="btn gold" href={`/cv/cv-${lang}.pdf`} download>
-          <Icon name="download" />{t('aboutme.dl')}
-        </a>
-        <Link to="/reservar" className="btn">{t('hero.cta')}</Link>
+        <Link to="/reservar" className="btn gold">{t('hero.cta')}</Link>
       </div>
     </section>
   );

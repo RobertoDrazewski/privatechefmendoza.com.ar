@@ -713,6 +713,9 @@ html { scroll-padding-top: 96px; }
 }
 
 /* Sobre mí: fotos cronológicas + trayectoria */
+.aboutme-story { display: grid; gap: 16px; max-width: 64ch; margin: 0 0 44px; color: var(--mute); }
+.aboutme-story p:first-child { color: var(--ink); font-family: var(--serif); font-style: italic; font-size: 1.55rem; line-height: 1.35; }
+.aboutme-story p:last-child { color: var(--ink); }
 .aboutme-photos { display: flex; gap: 14px; margin: 0 -20px 44px; padding: 0 20px 10px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
 .aboutme-photos li { flex: 0 0 80%; scroll-snap-align: center; }
 .aboutme-photos figure { margin: 0; }
