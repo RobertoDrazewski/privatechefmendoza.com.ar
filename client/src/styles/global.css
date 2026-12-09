@@ -765,3 +765,11 @@ html { scroll-padding-top: 96px; }
   .rv-list { overflow-y: auto; flex: 1; min-height: 0; }
   .rv-box .car { flex: 1; min-height: 0; overflow: hidden; }
 }
+
+/* Opiniones en móvil: la columna no puede ser más ancha que la pantalla */
+.duo { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.duo-col, .rv-box, .rv-inner, .rv-box .car, .rv-box .car-track, .rv-list, .rv-list li { min-width: 0; max-width: 100%; }
+.rv-box { overflow: hidden; }
+.rv-box .car-track > * { min-width: 0; overflow-wrap: anywhere; }
+.rv-list .text, .rv-box .review .text { overflow-wrap: anywhere; }
