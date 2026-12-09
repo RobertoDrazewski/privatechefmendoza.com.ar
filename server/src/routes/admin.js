@@ -127,7 +127,10 @@ router.delete('/bookings/:code', (req, res) => {
   store.delBooking(req.params.code.toUpperCase());
   ok(res);
 });
+const blockMany = z.object({ dates: z.array(isoDate).min(1).max(400) });
 router.get('/blocks', (_req, res) => res.json(store.allBlocks()));
+router.post('/blocks/bulk', (req, res) => { const b = blockMany.parse(req.body); store.setBlocks([...new Set(b.dates)], true); res.status(201).json({ ok: true, count: b.dates.length }); });
+router.delete('/blocks/bulk', (req, res) => { const b = blockMany.parse(req.body); store.setBlocks([...new Set(b.dates)], false); ok(res); });
 router.post('/blocks', (req, res) => { const b = block.parse(req.body); store.addBlock(b.date, b.slot); res.status(201).json({ ok: true }); });
 router.delete('/blocks', (req, res) => { const b = block.parse(req.body); store.delBlock(b.date, b.slot); ok(res); });
 

@@ -173,6 +173,12 @@ export const store = {
   },
   addBlock: (date, slot) => q.addBlock.run(date, slot),
   delBlock: (date, slot) => q.delBlock.run(date, slot),
+  /** Bloquea o libera muchos días de una vez (todo el día), en una sola transacción. */
+  setBlocks(dates, on) {
+    db.exec('BEGIN');
+    try { dates.forEach((d) => (on ? q.addBlock : q.delBlock).run(d, 'all')); db.exec('COMMIT'); }
+    catch (e) { db.exec('ROLLBACK'); throw e; }
+  },
   allBookings: () => q.allBookings.all().map(parse),
   addReview: (r) => q.addReview.run(r.name, r.rating, r.text, r.lang, Date.now()),
   hasReview: (bookingId) => Boolean(q.reviewOf.get(bookingId)),

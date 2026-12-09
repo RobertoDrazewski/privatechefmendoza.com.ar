@@ -128,13 +128,108 @@ function ClosingPanel({ bookings, reload }) {
 const load = () => Promise.all([admin.bookings(), admin.blocks(), admin.catalog(), admin.costs()]);
 const loadRate = () => admin.usdRate();
 
+// ── Bloqueo de fechas: día, semana, mes, rango o días sueltos ──
+const DAY = 86400000;
+const toMs = (iso) => Date.parse(`${iso}T00:00:00Z`);
+const toIso = (ms) => new Date(ms).toISOString().slice(0, 10);
+const span = (from, to) => { const out = []; for (let t = toMs(from); t <= toMs(to) && out.length < 400; t += DAY) out.push(toIso(t)); return out; };
+const nice = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('es-AR', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+function weekOf(iso) { const dow = (new Date(`${iso}T00:00:00Z`).getUTCDay() + 6) % 7; const mon = toMs(iso) - dow * DAY; return span(toIso(mon), toIso(mon + 6 * DAY)); }
+function monthOf(ym) { const [y, m] = ym.split('-').map(Number); return span(`${ym}-01`, toIso(Date.UTC(y, m, 0))); }
+/** Agrupa fechas consecutivas: [{ from, to, days }] */
+function groups(dates) {
+  const out = [];
+  [...dates].sort().forEach((d) => { const g = out[out.length - 1]; if (g && toMs(d) - toMs(g.to) === DAY) { g.to = d; g.days.push(d); } else out.push({ from: d, to: d, days: [d] }); });
+  return out;
+}
+const MODES = [['day', 'Un día'], ['week', 'Semana'], ['month', 'Mes'], ['range', 'Desde – hasta'], ['pick', 'Días sueltos']];
+
+function BlockDates({ blocks, reload }) {
+  const [mode, setMode] = useState('week');
+  const [one, setOne] = useState('');
+  const [month, setMonth] = useState('');
+  const [from, setFrom] = useState('');
+  const [to, setTo] = useState('');
+  const [picked, setPicked] = useState([]);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
+  const already = new Set(blocks.map((x) => x.date));
+
+  let dates = [];
+  if (mode === 'day' && one) dates = [one];
+  if (mode === 'week' && one) dates = weekOf(one);
+  if (mode === 'month' && month) dates = monthOf(month);
+  if (mode === 'range' && from && to && to >= from) dates = span(from, to);
+  if (mode === 'pick') dates = picked;
+  const fresh = dates.filter((d) => !already.has(d));
+
+  const run = async (fn, list) => { setBusy(true); setMsg(''); try { await fn(list); await reload(); return true; } catch { setMsg('No se pudo guardar. Probá de nuevo.'); return false; } finally { setBusy(false); } };
+  const submit = async (e) => {
+    e.preventDefault();
+    if (!fresh.length) return;
+    if (await run(admin.addBlocks, fresh)) { setOne(''); setMonth(''); setFrom(''); setTo(''); setPicked([]); setMsg(`${fresh.length} ${fresh.length === 1 ? 'día bloqueado' : 'días bloqueados'}.`); }
+  };
+  const addPick = () => { if (one && !picked.includes(one)) setPicked([...picked, one].sort()); setOne(''); };
+
+  const summary = !dates.length ? '' : mode === 'pick' ? `${dates.length} ${dates.length === 1 ? 'día elegido' : 'días elegidos'}` : `${nice(dates[0])} → ${nice(dates[dates.length - 1])} (${dates.length} ${dates.length === 1 ? 'día' : 'días'})`;
+  const list = groups(blocks.map((x) => x.date));
+
+  return (
+    <div className="card">
+      <h3>Bloquear fechas</h3>
+      <div className="tabs">
+        {MODES.map(([k, l]) => <button type="button" key={k} aria-pressed={mode === k} onClick={() => { setMode(k); setMsg(''); }}>{l}</button>)}
+      </div>
+      <form className="inline-form" onSubmit={submit}>
+        {mode === 'day' && <input type="date" value={one} onChange={(e) => setOne(e.target.value)} required />}
+        {mode === 'week' && <input type="date" value={one} onChange={(e) => setOne(e.target.value)} aria-label="Cualquier día de la semana" required />}
+        {mode === 'month' && <input type="month" value={month} onChange={(e) => setMonth(e.target.value)} required />}
+        {mode === 'range' && (<>
+          <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} aria-label="Desde" required />
+          <input type="date" value={to} min={from} onChange={(e) => setTo(e.target.value)} aria-label="Hasta" required />
+        </>)}
+        {mode === 'pick' && (<>
+          <input type="date" value={one} onChange={(e) => setOne(e.target.value)} />
+          <button type="button" className="btn sm" onClick={addPick} disabled={!one}>Agregar día</button>
+        </>)}
+        <button className="btn gold sm" disabled={busy || !fresh.length}>Bloquear</button>
+      </form>
+      {mode === 'week' && <p className="mute">Elegí cualquier día: se bloquea la semana completa, de lunes a domingo.</p>}
+      {mode === 'pick' && picked.length > 0 && (
+        <div className="chips" style={{ marginTop: 10 }}>
+          {picked.map((d) => <button type="button" key={d} className="chip" onClick={() => setPicked(picked.filter((x) => x !== d))}>{nice(d)} ✕</button>)}
+        </div>
+      )}
+      {summary && <p className="mute">{summary}{dates.length !== fresh.length ? ` · ${dates.length - fresh.length} ya estaban bloqueados` : ''}.</p>}
+      {msg && <p role="status" className="mute">{msg}</p>}
+
+      <ul className="plain">
+        {list.map((g) => (
+          <li key={g.from} className="row-between">
+            <span>{g.days.length === 1 ? nice(g.from) : `${nice(g.from)} → ${nice(g.to)} · ${g.days.length} días`}</span>
+            <button className="link" disabled={busy} onClick={() => run(admin.delBlocks, g.days)}>{g.days.length === 1 ? 'Liberar' : 'Liberar todo'}</button>
+          </li>
+        ))}
+        {!list.length && <li className="mute">No hay fechas bloqueadas.</li>}
+      </ul>
+      {list.some((g) => g.days.length > 1) && (
+        <details>
+          <summary className="mute">Liberar días sueltos</summary>
+          <div className="chips" style={{ marginTop: 10 }}>
+            {list.filter((g) => g.days.length > 1).flatMap((g) => g.days).map((d) => <button type="button" key={d} className="chip" disabled={busy} onClick={() => run(admin.delBlocks, [d])}>{nice(d)} ✕</button>)}
+          </div>
+        </details>
+      )}
+    </div>
+  );
+}
+
 export default function Bookings() {
   const { data, reload } = useLoad(load);
   const [filter, setFilter] = useState('paid');
   const [editing, setEditing] = useState(null); // { code, date, slot, name, phone, email, address, allergies }
   const [err, setErr] = useState('');
   const [sheet, setSheet] = useState(''); // código de la reserva con la hoja del servicio abierta
-  const [block, setBlock] = useState({ date: '', slot: 'all' }); // se bloquea el día completo
   if (!data) return null;
   const [bookings, blocks, catalog, costs] = data;
   const list = bookings.filter((b) => filter === 'all' || b.status === filter);
@@ -250,19 +345,7 @@ export default function Bookings() {
         {!list.length && <p className="mute">No hay reservas en esta vista.</p>}
       </div>
 
-      <div className="card">
-        <h3>Bloquear fechas</h3>
-        <form className="inline-form" onSubmit={async (e) => { e.preventDefault(); await admin.addBlock(block.date, block.slot); setBlock({ ...block, date: '' }); reload(); }}>
-          <input type="date" value={block.date} onChange={(e) => setBlock({ ...block, date: e.target.value })} required />
-          <button className="btn gold sm">Bloquear</button>
-        </form>
-        <ul className="plain">
-          {blocks.map((x) => (
-            <li key={x.date + x.slot} className="row-between">{x.date} · Todo el día
-              <button className="link" onClick={async () => { await admin.delBlock(x.date, x.slot); reload(); }}>Liberar</button></li>
-          ))}
-        </ul>
-      </div>
+      <BlockDates blocks={blocks} reload={reload} />
     </section>
   );
 }
