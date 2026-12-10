@@ -7,6 +7,7 @@ import { KIDS_DISHES, KIDS_ING } from '@shared/kids.js';
 import { purchaseList } from '@shared/shopping.js';
 import { wineOrder } from '@shared/wines.js';
 import { beerOrder } from '@shared/beers.js';
+import { FOCACCIA_PP, FOCACCIA_STEPS, ITALIAN_DISHES } from '@shared/italian.js';
 import { ALLERGEN_SHORT, dishAllergens } from '@shared/dishAllergens.js';
 import { BASE_CHECKLIST } from '@shared/checklist.js';
 import { admin } from '../../lib/adminApi.js';
@@ -76,6 +77,15 @@ function Recipes({ b, catalog, info }) {
           </details>
         );
       })}
+      {b.format === 'italian' && (
+        <details className="sheet-dish" open>
+          <summary><strong>Focaccia × {b.persons}</strong><span>{ITALIAN_DISHES[0].n[0]}</span></summary>
+          <p className="mute"><strong>Masa para {b.persons} (una bandeja de 40 × 30):</strong> harina Caputo {Math.round(FOCACCIA_PP.harina * b.persons)} g · agua {Math.round(FOCACCIA_PP.agua * b.persons)} g · sal {(FOCACCIA_PP.sal * b.persons).toFixed(1)} g · levadura fresca {(FOCACCIA_PP.levadura * b.persons).toFixed(1)} g · aceite en la masa {Math.round(FOCACCIA_PP.aceiteMasa * b.persons)} g · aceite en la bandeja {Math.round(FOCACCIA_PP.aceiteBandeja * b.persons)} g · aceite final {Math.round(FOCACCIA_PP.aceiteFinal * b.persons)} g · tomate pelado {Math.round(FOCACCIA_PP.tomate * b.persons)} g.</p>
+          <p className="mute"><strong>Mezclar y empezar el día 1, 48 horas antes del servicio.</strong></p>
+          <ol className="steps">{FOCACCIA_STEPS.map((t, i) => <li key={i}>{t}</li>)}</ol>
+          <p className="mute"><strong>Ingredientes por persona:</strong> {ITALIAN_DISHES[0].i.map(([k, q]) => `${ing(k)} ${q}`).join(' · ')}</p>
+        </details>
+      )}
       {b.format === 'grill' && (
         <details className="sheet-dish" open>
           <summary><strong>Parrilla × {b.persons}</strong><span>{(s.cuts || []).map(ing).join(', ')}</span></summary>
@@ -92,7 +102,7 @@ function Recipes({ b, catalog, info }) {
           </details>
         );
       })}
-      {!dishes.length && !kids.length && b.format !== 'grill' && <p className="mute">Esta reserva no tiene platos del menú. Revisá las notas del cliente en la reserva.</p>}
+      {!dishes.length && !kids.length && b.format !== 'grill' && b.format !== 'italian' && <p className="mute">Esta reserva no tiene platos del menú. Revisá las notas del cliente en la reserva.</p>}
     </div>
   );
 }
