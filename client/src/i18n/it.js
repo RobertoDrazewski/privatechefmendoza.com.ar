@@ -135,7 +135,7 @@ export default {
   'rv.thanks': 'Grazie di cuore. La Sua opinione è stata ricevuta e sarà pubblicata dopo la verifica.',
   'nav.grill': 'Cucina argentina', 'grill.title': 'Cucina argentina', 'grill.tag': 'Cucina argentina', 'grill.ask': 'Chiedi di questo piatto',
   'grill.sub': 'Oltre alla cucina d’autore, preparo le ricette argentine di sempre: ideali per una festa patria, una celebrazione di famiglia o per chi visita il paese e vuole conoscerne la gastronomia.',
-  'grill.cta': 'Prenota l’asado',
+  'grill.cta': 'Prenota l’asado', 'nav.italian': 'Cucina italiana', 'italian.title': 'Cucina italiana', 'italian.tag': 'Cucina italiana', 'italian.sub': 'Un antipasto ispirato al nord Italia, con impasto a lunga fermentazione cotto a casa Sua. Da 2 a 8 ospiti.', 'italian.cta': 'Prenota il menù italiano', 'italian.note': 'Prenotando può aggiungere birre artigianali di Mendoza. Porto l’impasto pronto in teglia e lo cuocio nel Suo forno.',
   'grill.p3': 'Alcuni piatti si mangiano tutto l’anno e altri hanno la loro stagione: il locro, ad esempio, è più invernale. Disponibile per gruppi fino a venti persone.',
   'kids.title': 'Menù per bambini', 'kids.tag': 'Menù per bambini', 'kids.ask': 'Chiedi del menù per bambini',
   'kids.sub': 'Piatti pensati per i più piccoli: semplici, ben cotti e con i sapori che amano, preparati con prodotti freschi.',

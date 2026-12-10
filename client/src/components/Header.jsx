@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { BRAND } from '@shared/constants.js';
 import { LANGS, useT } from '../i18n/index.jsx';
 
-const LINKS = ['about', 'menus', 'grill', 'special', 'how', 'referral', 'contact'];
+const LINKS = ['about', 'menus', 'italian', 'grill', 'special', 'how', 'referral', 'contact'];
 // En estas pantallas el botón fijo de reserva no corresponde.
 const NO_BAR = /^\/(reservar|admin|reserva|resena|informacion)/;
 

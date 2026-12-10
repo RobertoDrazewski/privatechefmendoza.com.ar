@@ -130,7 +130,7 @@ export default {
   'rv.thanks': 'Thank you very much. Your review was received and will be published once checked.',
   'nav.grill': 'Argentine cooking', 'grill.title': 'Argentine cooking', 'grill.tag': 'Argentine cooking', 'grill.ask': 'Ask about this dish',
   'grill.sub': 'Besides my signature cooking, I prepare the classic Argentine recipes: ideal for a national holiday, a family celebration, or for visitors who want to discover the local cuisine.',
-  'grill.cta': 'Book the asado',
+  'grill.cta': 'Book the asado', 'nav.italian': 'Italian cuisine', 'italian.title': 'Italian cuisine', 'italian.tag': 'Italian cuisine', 'italian.sub': 'A starter inspired by northern Italy, with a long-fermented dough baked in your home. For 2 to 8 guests.', 'italian.cta': 'Book the Italian menu', 'italian.note': 'You can add Mendoza craft beers when booking. I bring the dough ready in a tray and bake it in your oven.',
   'grill.p3': 'Some dishes are eaten all year and others have their season: locro, for example, is more of a winter dish. Available for groups of up to twenty guests.',
   'kids.title': 'Children’s menu', 'kids.tag': 'Children’s menu', 'kids.ask': 'Ask about the children’s menu',
   'kids.sub': 'Dishes designed for the youngest guests: simple, well cooked and with the flavours they love, made with fresh produce.',
