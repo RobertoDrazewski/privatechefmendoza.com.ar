@@ -44,6 +44,8 @@ const MAIL = {
     hello: (n) => `Estimado/a ${n}:`,
     intro: 'Su reserva está confirmada. Muchas gracias por su confianza.',
     receipt: { name: 'Comprobante de reserva', text: 'Adjunto el comprobante de su reserva en PDF, junto con mi documentación.' },
+    insuranceH: 'Seguro',
+    insurance: 'Cada servicio cuenta con un seguro contratado por mí.',
     accessH: 'Acceso al domicilio',
     access: 'Viajo en auto de aplicación (Uber o similar). Le ruego autorizar el ingreso del vehículo hasta la puerta de su casa. Si la política del barrio no lo permite, por favor infórmelo antes del servicio para coordinar el ingreso.',
     summary: 'Resumen de su reserva',
@@ -87,6 +89,8 @@ const MAIL = {
     hello: (n) => `Dear ${n},`,
     intro: 'Your booking is confirmed. Thank you for your trust.',
     receipt: { name: 'Booking receipt', text: 'Please find attached the receipt for your booking in PDF, together with my documentation.' },
+    insuranceH: 'Insurance',
+    insurance: 'Every service is covered by an insurance policy I take out myself.',
     accessH: 'Access to your home',
     access: 'I travel by ride-hailing car (Uber or similar). Please authorise the vehicle to drive up to your front door. If the neighbourhood policy does not allow it, please let me know before the service so we can arrange the entry.',
     summary: 'Your booking summary',
@@ -130,6 +134,8 @@ const MAIL = {
     hello: (n) => `Gentile ${n},`,
     intro: 'La sua prenotazione è confermata. La ringrazio per la fiducia.',
     receipt: { name: 'Ricevuta di prenotazione', text: 'In allegato la ricevuta della sua prenotazione in PDF, insieme alla mia documentazione.' },
+    insuranceH: 'Assicurazione',
+    insurance: 'Ogni servizio è coperto da un’assicurazione che stipulo personalmente.',
     accessH: 'Accesso all\'abitazione',
     access: 'Viaggio con un\'auto a chiamata (Uber o simili). La prego di autorizzare l\'ingresso del veicolo fino alla porta di casa. Se la politica del quartiere non lo consente, mi informi prima del servizio per concordare l\'ingresso.',
     summary: 'Riepilogo della prenotazione',
@@ -237,6 +243,7 @@ function buildConfirmation(b) {
   blocks.push({ h: m.who, p: m.privacy });
   const attachments = bookingDocs(lang);
   if (attachments.length) blocks.push({ h: m.docsH, p: [m.docsIntro, ...attachments.map((d) => `· ${d.label}`)] });
+  blocks.push({ h: m.insuranceH, p: [m.insurance] });
   blocks.push({ h: m.accessH, p: [m.access] });
   blocks.push({ h: m.cancel, p: [m.cancelText, `${m.terms}: ${link('/informacion#cancelacion')}`] });
   blocks.push({ p: [m.bye, BRAND] });
