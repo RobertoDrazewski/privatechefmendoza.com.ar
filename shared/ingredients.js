@@ -54,7 +54,7 @@ export const INGREDIENTS = {
   panceta: ['panceta', 'pancetta', 'pancetta', 'g', 'c'],
   jamon_crudo: ['jamón crudo', 'cured ham', 'prosciutto crudo', 'g', 'c'],
   salame: ['salame', 'salami', 'salame', 'g', 'c'],
-  bondiola_curada: ['bondiola curada', 'cured pork loin', 'bondiola stagionata', 'g', 'c'],
+  bondiola_curada: ['bondiola curada', 'cured pork neck', 'capocollo', 'g', 'c'],
   carre_cordero: ['carré de cordero', 'rack of lamb', 'carré di agnello', 'g', 'c'],
   asado_tira: ['asado de tira', 'short ribs', 'costine di manzo', 'g', 'c'],
   vacio: ['vacío', 'flank steak (vacío)', 'vacío', 'g', 'c'],
