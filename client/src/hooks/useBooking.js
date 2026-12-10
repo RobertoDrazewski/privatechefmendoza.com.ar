@@ -1,7 +1,8 @@
 import { useMemo, useReducer } from 'react';
 import { WINE_MAX, WINE_TOTAL_MAX } from '@shared/wines.js';
+import { BEER_MAX, BEER_TOTAL_MAX } from '@shared/beers.js';
 import { KIDS_KEYS } from '@shared/kids.js';
-import { FORMATS, LIMITS, TIME_RE, seasonOf, sum, toISO, validateSelection } from '@shared/constants.js';
+import { FORMATS, LIMITS, TIME_RE, personsMax, personsMin, seasonOf, sum, toISO, validateSelection } from '@shared/constants.js';
 
 export const STEPS = ['who', 'format', 'choose', 'date', 'details', 'pay'];
 export const STEP_ICONS = { who: 'users', format: 'hat', choose: 'list', date: 'calendar', details: 'pin', pay: 'card' };
@@ -17,6 +18,7 @@ const initial = (format) => ({
   desserts: {},
   cuts: [],
   wines: {},
+  beers: {},
   exclude: [],
   kidsOn: false,
   kids: {},
@@ -37,7 +39,8 @@ function reducer(s, a) {
     case 'persons': {
       // Al cambiar la cantidad se reparten de nuevo los platos; si el formato ya no alcanza, se vuelve a elegir.
       let format = s.format;
-      if (a.value > LIMITS.menuMax) format = format === 'menu' ? 'grill' : format === 'grill' ? 'grill' : '';
+      if (a.value > LIMITS.menuMax) format = format === 'menu' ? 'grill' : format === 'grill' ? 'grill' : format === 'italian' && a.value <= LIMITS.italianMax ? 'italian' : '';
+      if (format === 'italian' && a.value < LIMITS.italianMin) format = '';
       return { ...s, persons: a.value, starters: {}, lines: {}, desserts: {}, format };
     }
     case 'format':
@@ -54,6 +57,11 @@ function reducer(s, a) {
       // Hasta 12 botellas por vino y 24 por reserva.
       const room = WINE_TOTAL_MAX - (sum(s.wines) - (s.wines[a.key] || 0));
       return { ...s, wines: { ...s.wines, [a.key]: Math.max(0, Math.min(a.value, WINE_MAX, room)) } };
+    }
+    case 'beer': {
+      // Hasta 12 botellas por cerveza y 24 por reserva.
+      const room = BEER_TOTAL_MAX - (sum(s.beers) - (s.beers[a.key] || 0));
+      return { ...s, beers: { ...s.beers, [a.key]: Math.max(0, Math.min(a.value, BEER_MAX, room)) } };
     }
     case 'allergen': {
       const cur = s.client.allergens || [];
@@ -84,16 +92,17 @@ export function useBooking(format) {
   const [s, dispatch] = useReducer(reducer, format, initial);
 
   const selection = useMemo(
-    () => ({ format: s.format, persons: s.persons, season: s.season, starters: s.starters, lines: s.lines, desserts: s.desserts, cuts: s.cuts, wines: s.wines, kids: s.kidsOn ? s.kids : {}, exclude: s.exclude, notes: s.notes }),
-    [s.format, s.persons, s.season, s.starters, s.lines, s.desserts, s.cuts, s.wines, s.kidsOn, s.kids, s.exclude, s.notes],
+    () => ({ format: s.format, persons: s.persons, season: s.season, starters: s.starters, lines: s.lines, desserts: s.desserts, cuts: s.cuts, wines: s.wines, beers: s.beers, kids: s.kidsOn ? s.kids : {}, exclude: s.exclude, notes: s.notes }),
+    [s.format, s.persons, s.season, s.starters, s.lines, s.desserts, s.cuts, s.wines, s.beers, s.kidsOn, s.kids, s.exclude, s.notes],
   );
 
   const valid = useMemo(() => {
     const c = s.client;
-    const max = s.format === 'grill' ? LIMITS.grillMax : LIMITS.menuMax;
+    const max = personsMax(s.format);
+    const min = personsMin(s.format);
     return {
       who: Boolean(s.zone) && s.persons >= 1 && s.persons <= LIMITS.grillMax && s.utensils === 'yes',
-      format: Boolean(s.format) && s.persons <= max,
+      format: Boolean(s.format) && s.persons <= max && s.persons >= min,
       choose: Boolean(s.format) && !validateSelection(selection),
       date: Boolean(s.date && TIME_RE.test(s.slot)),
       details:

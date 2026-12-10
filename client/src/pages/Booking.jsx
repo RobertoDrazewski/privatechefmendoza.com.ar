@@ -37,7 +37,7 @@ export default function Booking() {
   };
   const proof = t('bk.usd.proofMsg', { c: booking.code });
   const wa = booking.contact?.whatsapp;
-  const prep = booking.format === 'menu' || booking.format === 'grill' ? 'bk.prep' : 'bk.menu';
+  const prep = booking.format === 'menu' || booking.format === 'italian' || booking.format === 'grill' ? 'bk.prep' : 'bk.menu';
 
   return (
     <main className="narrow reserve">

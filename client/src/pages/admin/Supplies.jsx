@@ -86,6 +86,26 @@ export default function Supplies() {
       </div>
 
       <div className="card">
+        <h3>Cervezas artesanales</h3>
+        <p className="mute">Las cervezas que el cliente puede sumar a su reserva (menú italiano y demás servicios). Cargá nombre, cervecería, costo y precio de venta; el logo es la dirección de la imagen (por ejemplo /beers/barraca.png). Mientras la lista esté vacía, la opción no aparece en la reserva.</p>
+        <div className="stack">
+          {(costs.beers || []).map((be, i) => (
+            <div className="fee-row wide" key={be.id}>
+              <label className="field"><span>Nombre</span><input value={be.name} onChange={(e) => edit((c) => { c.beers[i].name = e.target.value; })} /></label>
+              <label className="field"><span>Cervecería</span><input value={be.brand} onChange={(e) => edit((c) => { c.beers[i].brand = e.target.value; })} /></label>
+              <label className="field"><span>Estilo</span><input value={be.style} onChange={(e) => edit((c) => { c.beers[i].style = e.target.value; })} /></label>
+              <label className="field"><span>Descripción corta</span><input value={be.note} onChange={(e) => edit((c) => { c.beers[i].note = e.target.value; })} /></label>
+              <label className="field"><span>Logo (dirección de la imagen)</span><input value={be.logo} onChange={(e) => edit((c) => { c.beers[i].logo = e.target.value; })} /></label>
+              <label className="field"><span>Costo por botella</span><input type="number" min="0" value={be.cost} onChange={(e) => edit((c) => { c.beers[i].cost = num(e.target.value); })} /></label>
+              <label className="field"><span>Precio de venta</span><input type="number" min="0" value={be.price} onChange={(e) => edit((c) => { c.beers[i].price = num(e.target.value); })} /></label>
+              <button type="button" className="btn sm" onClick={() => edit((c) => { c.beers.splice(i, 1); })}>Quitar</button>
+            </div>
+          ))}
+        </div>
+        <button type="button" className="btn sm" onClick={() => edit((c) => { c.beers = [...(c.beers || []), { id: `cerveza-${Date.now().toString(36)}`, name: 'Nueva cerveza', brand: '', style: '', note: '', logo: '', cost: 0, price: 0 }]; })}>Agregar cerveza</button>
+      </div>
+
+      <div className="card">
         <h3>Vinos de Mendoza</h3>
         <p className="mute">Subí los PDF de lista de precios de tu proveedor (vinos, espumantes) y elegí para cada estilo el vino real. El costo sale de la lista y el precio de venta suma el recargo por retiro en depósito. El cliente ve el vino y su foto; el precio solo aparece en el último paso de la reserva.</p>
         <div className="wine-tools">

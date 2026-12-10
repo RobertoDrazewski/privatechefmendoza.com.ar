@@ -7,7 +7,9 @@ import { useT } from '../../i18n/index.jsx';
 import Icon from '../Icon.jsx';
 import { WINES, WINE_MAX, recommendWines, wineById } from '@shared/wines.js';
 import { KIDS_DISHES, KIDS_ING } from '@shared/kids.js';
-import { Counter, DESSERT_ICON, LINE_ICON, SeasonTabs } from '../ui.jsx';
+import { BEER_MAX } from '@shared/beers.js';
+import { ITALIAN_DISHES } from '@shared/italian.js';
+import { Allergens, Counter, DESSERT_ICON, DishPhoto, LINE_ICON, SeasonTabs } from '../ui.jsx';
 
 /** Reparte los comensales entre opciones (platos o postres). */
 function Allocation({ title, items, group, b }) {
@@ -74,6 +76,34 @@ function WinePicker({ b }) {
   );
 }
 
+/** Cervezas artesanales opcionales: las que el chef cargó en el panel; si todavía no hay ninguna, no se muestra. */
+function BeerPicker({ b }) {
+  const { t } = useT();
+  const { s, dispatch } = b;
+  const catalog = useCatalog();
+  const beers = catalog.beers || [];
+  if (!beers.length) return null;
+  return (
+    <div className="alloc">
+      <p className="label">{t('choose.beers.t')}</p>
+      <p className="note">{t('choose.beers.hint')}</p>
+      <div className="alloc-rows hs">
+        {beers.map((be) => (
+          <div className="alloc-row" key={be.id}>
+            <span className="ico">{be.logo ? <img className="wine-thumb" src={be.logo} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} /> : <Icon name="drop" />}</span>
+            <span>
+              <p><strong>{be.name}</strong></p>
+              <p className="sub">{[be.brand, be.style].filter(Boolean).join(' · ')}</p>
+              {be.note && <p className="sub">{be.note}</p>}
+            </span>
+            <Counter value={s.beers[be.id] || 0} max={BEER_MAX} label={be.name} onChange={(v) => dispatch({ type: 'beer', key: be.id, value: v })} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const SKIP = new Set(['carbon', 'aceite_oliva', 'azucar', 'vinagre_vino', 'vinagre_balsamico']);
 
 /** Ingredientes de lo elegido, para que el cliente quite lo que no le gusta. */
@@ -86,6 +116,7 @@ function dislikeKeys(s, menu) {
       if (s.lines[l]) add(menu.main[l].i);
     }
   }
+  if (s.format === 'italian') ITALIAN_DISHES.forEach((d) => add(d.i));
   if (s.format === 'grill') {
     s.cuts.forEach((k) => keys.add(k));
     GRILL_SIDES.forEach(([k]) => keys.add(k));
@@ -161,6 +192,33 @@ export default function StepChoose({ b }) {
 
   const dessertItems = DESSERTS.map((d) => ({ key: d, icon: DESSERT_ICON[d], title: t(`dessert.${d}`), sub: name(menu.pos[d]) }));
 
+  if (s.format === 'italian') {
+    const i = IDX[lang];
+    return (
+      <>
+        <h2>{t('format.italian.t')}</h2>
+        <p className="note">{t('choose.italian.intro')}</p>
+        <div className="alloc-rows">
+          {ITALIAN_DISHES.map((d) => (
+            <article key={d.key} className="dish-card">
+              <DishPhoto file={d.file} alt={d.n[i]} icon={d.icon} />
+              <div className="dish-body">
+                <p className="dish-name">{d.n[i]}</p>
+                <p className="dish-desc">{d.d[i]}</p>
+                <Allergens keys={d.a} />
+              </div>
+            </article>
+          ))}
+        </div>
+        <p className="note">{t('choose.italian.oven')}</p>
+        <Dislikes b={b} menu={menu} />
+        <KidsPicker b={b} />
+        <WinePicker b={b} />
+        <BeerPicker b={b} />
+      </>
+    );
+  }
+
   if (s.format === 'diet' || s.format === 'fridge') {
     return (
       <>
@@ -219,6 +277,7 @@ export default function StepChoose({ b }) {
       <Dislikes b={b} menu={menu} />
       <KidsPicker b={b} />
       <WinePicker b={b} />
+      <BeerPicker b={b} />
     </>
   );
 }

@@ -58,13 +58,13 @@ export default {
 
   'who.persons': 'Cantidad de comensales', 'who.zone': 'Zona o localidad', 'who.zone.ph': 'Seleccione su zona',
   'who.zone.note': 'Si su zona no figura en la lista, le ruego que me escriba y lo evaluaremos.',
-  'who.rule': 'El menú de temporada está disponible para hasta {menu} comensales. Para grupos mayores ofrezco parrilla, hasta {grill} personas.', 'who.utensils.t': 'Utensilios de cocina',
+  'who.rule': 'El menú de temporada está disponible para hasta {menu} comensales. El menú italiano es para 2 a {italian} comensales. Para grupos mayores ofrezco parrilla, hasta {grill} personas.', 'who.utensils.t': 'Utensilios de cocina',
   'who.utensils.d': 'Trabajo con la cocina y los utensilios de su hogar. Es necesario que cuente con ollas y sartenes, tablas de cortar, bandejas, horno y hornallas en funcionamiento, y vajilla para servir.',
   'who.utensils.yes': 'Mi cocina cuenta con todo lo indicado', 'who.utensils.no': 'Me falta alguno o no estoy seguro',
   'who.utensils.contact': 'Le ruego que se comunique conmigo antes de continuar. Evaluaremos juntos cómo resolverlo y se lo confirmaré antes de presupuestar.',
   'who.contact.wa': 'Escribir por WhatsApp', 'who.contact.mail': 'Escribir por correo',
 
-  'format.title': 'Seleccione el servicio', 'format.menu.t': 'Menú de temporada', 'format.menu.d': 'Entrada, plato principal y postre, elaborados en su cocina.', 'format.grill.t': 'Parrilla',
+  'format.title': 'Seleccione el servicio', 'format.menu.t': 'Menú de temporada', 'format.menu.d': 'Entrada, plato principal y postre, elaborados en su cocina.', 'format.italian.t': 'Menú italiano', 'format.italian.d': 'Focaccia de 48 horas con tomate y albahaca, y fiambres locales. De 2 a 8 comensales, con cervezas artesanales opcionales.', 'choose.italian.intro': 'Entrada inspirada en el norte de Italia, con maridaje opcional de cerveza artesanal o vino.', 'choose.italian.oven': 'Llevo la masa ya fermentada en bandeja y la horneo en su horno. Necesito que entre una bandeja de 40 × 30 cm y que llegue a 230 °C.', 'choose.beers.t': 'Cervezas artesanales (opcional)', 'choose.beers.hint': 'Puede sumar las que desee, hasta 12 botellas de cada una.', 'pay.beers': 'Cervezas', 'format.grill.t': 'Parrilla',
   'format.grill.d': 'Cortes a elección de un listado, con valor base para cinco comensales y hasta veinte personas.', 'format.diet.t': 'Dieta médica',
   'format.diet.d': 'Menú adaptado a las indicaciones de su profesional de la salud.', 'format.fridge.t': 'Con sus productos',
   'format.fridge.d': 'Un menú diseñado con los productos que usted ya tiene en su hogar.', 'format.locked': 'No disponible para este número de comensales',

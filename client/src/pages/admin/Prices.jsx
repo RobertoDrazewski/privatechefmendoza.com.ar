@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { FORMATS, LIMITS, SEASONS } from '@shared/constants.js';
+import { FORMATS, SEASONS, personsMax, personsMin } from '@shared/constants.js';
 import { admin, hours, money, range } from '../../lib/adminApi.js';
 import { SaveNote, useSave } from './hooks.jsx';
 
-const LABEL = { menu: 'Menú de estación', grill: 'Parrilla', diet: 'Dieta médica', fridge: 'Con los productos del cliente' };
+const LABEL = { menu: 'Menú de estación', italian: 'Menú italiano', grill: 'Parrilla', diet: 'Dieta médica', fridge: 'Con los productos del cliente' };
 const HELP = {
+  italian: 'Menú italiano de 2 a 8 comensales: honorario por persona (valor de ejemplo, ajustalo). Los productos se suman aparte con el mismo margen que el menú de estación.',
   menu: 'Entrada, plato principal y postre por persona. Los productos se suman aparte (costo de compra más el margen de abajo).',
   grill: 'El valor base cubre hasta las personas incluidas e incluye cortes, guarniciones y carbón. Cada persona adicional suma el valor por persona; cada postre elegido suma el valor por postre.',
   diet: 'Honorario por persona; los productos se estiman con el valor fijo por persona de abajo.',
@@ -19,14 +20,14 @@ function Simulator({ zones, stamp }) {
   useEffect(() => {
     if (!f.zone) return undefined;
     let live = true;
-    const max = f.format === 'grill' ? LIMITS.grillMax : LIMITS.menuMax;
-    admin.simulate({ ...f, persons: Math.min(f.persons, max) }).then((x) => live && setR(x)).catch(() => live && setR(null));
+    const max = personsMax(f.format);
+    admin.simulate({ ...f, persons: Math.max(personsMin(f.format), Math.min(f.persons, max)) }).then((x) => live && setR(x)).catch(() => live && setR(null));
     return () => { live = false; };
   }, [f, stamp]);
-  const max = f.format === 'grill' ? LIMITS.grillMax : f.format === 'menu' ? LIMITS.menuMax : LIMITS.menuMax;
-  const persons = Math.min(f.persons, max);
+  const max = personsMax(f.format);
+  const persons = Math.max(personsMin(f.format), Math.min(f.persons, max));
   const hourly = (n) => (r ? (n / (r.plan.totalMin / 60)) : 0);
-  const pass = f.format === 'menu' || f.format === 'diet';
+  const pass = f.format === 'menu' || f.format === 'italian' || f.format === 'diet';
 
   return (
     <div className="card">
@@ -46,7 +47,7 @@ function Simulator({ zones, stamp }) {
             {pass && <tr><td>Productos que se le cobran</td><td>{range(r.materials.min, r.materials.max)}</td></tr>}
             <tr><td>Movilidad (se cobra igual que lo que cuesta)</td><td>{money(r.travel)}</td></tr>
             <tr><td><strong>Total que paga el cliente</strong></td><td><strong>{range(r.total.min, r.total.max)}</strong></td></tr>
-            <tr><td><strong>Te queda</strong> (honorario{f.format === 'menu' ? ' + margen de productos' : f.format === 'grill' ? ' − costo de la carne y guarniciones' : ''})</td><td><strong>{range(Math.min(r.net.worst, r.net.best), Math.max(r.net.worst, r.net.best))}</strong></td></tr>
+            <tr><td><strong>Te queda</strong> (honorario{f.format === 'menu' || f.format === 'italian' ? ' + margen de productos' : f.format === 'grill' ? ' − costo de la carne y guarniciones' : ''})</td><td><strong>{range(Math.min(r.net.worst, r.net.best), Math.max(r.net.worst, r.net.best))}</strong></td></tr>
             <tr><td>Duración estimada del servicio</td><td>{hours(r.plan.totalMin)}</td></tr>
             <tr><td>Ingreso estimado por hora</td><td>{range(Math.min(hourly(r.net.worst), hourly(r.net.best)), Math.max(hourly(r.net.worst), hourly(r.net.best)))}</td></tr>
           </tbody>

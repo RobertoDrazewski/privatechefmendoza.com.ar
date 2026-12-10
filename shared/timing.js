@@ -38,6 +38,10 @@ export function servicePlan(sel, catalog) {
     dishes.push(...desserts);
     lead = T.setup + 60 + 2 * sel.persons + sumPrep(desserts);
     service = 100 + 4 * sel.persons;
+  } else if (sel.format === 'italian') {
+    // Se llega con la bandeja de focaccia ya fermentada: reposo a temperatura ambiente, aderezo y horneado.
+    lead = T.setup + 75 + 4 * sel.persons;
+    service = T.courseMin * 2;
   } else if (sel.format === 'diet') {
     lead = T.setup + 60 + 8 * sel.persons;
     service = T.courseMin * 3;

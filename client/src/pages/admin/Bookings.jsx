@@ -10,7 +10,7 @@ import { useLoad } from './hooks.jsx';
 import ServiceSheet from './ServiceSheet.jsx';
 
 const STATUS = { paid: 'Pagada', pending: 'Sin pagar', done: 'Realizada', rejected: 'Rechazada', cancelled: 'Cancelada' };
-const FORMAT = { menu: 'Menú', grill: 'Parrilla', diet: 'Dieta médica', fridge: 'Con los productos del cliente' };
+const FORMAT = { menu: 'Menú', italian: 'Menú italiano', grill: 'Parrilla', diet: 'Dieta médica', fridge: 'Con los productos del cliente' };
 const LABEL = { vegano: 'vegano', vegetariano: 'vegetariano', carne: 'carne', pescado: 'pescado', lactosa: 'sin lactosa', gluten: 'sin gluten', full: 'sin restricciones' };
 const counts = (o = {}) => Object.entries(o).filter(([, n]) => n).map(([k, n]) => `${n} ${LABEL[k]}`).join(', ');
 const STAGES = [['booked', 'Reservada'], ['service', 'En servicio'], ['photo', 'Cocina lista'], ['closed', 'Cerrada']];
@@ -271,7 +271,7 @@ export default function Bookings() {
           const s = b.selection;
           const q = b.quote;
           const cuts = (s.cuts || []).map((k) => catalog.ingredients[k]?.[IDX.es] || k).join(', ');
-          const shop = b.format === 'menu' || b.format === 'grill' || sum(s.kids) > 0;
+          const shop = b.format === 'menu' || b.format === 'italian' || b.format === 'grill' || sum(s.kids) > 0;
           return (
             <article className="card booking-card" key={b.code}>
               <div className="row-between">
@@ -283,6 +283,7 @@ export default function Bookings() {
               {b.format === 'menu' && <p className="mute">Entradas: {counts(startersOf(s))}. Principales: {counts(s.lines)}. Postres: {counts(s.desserts)}.</p>}
               {b.format === 'grill' && <p className="mute">Cortes: {cuts}.{counts(s.desserts) ? ` Postres: ${counts(s.desserts)}.` : ''}</p>}
               {sum(s.kids) > 0 && <p className="mute">Menú infantil: {Object.entries(s.kids).filter(([, n]) => n).map(([k, n]) => `${n} × ${KIDS_DISHES.find((d) => d.key === k)?.n[0] || k}`).join(', ')}.</p>}
+              {b.beerOrder?.length > 0 && <p className="mute">Cervezas a pedir: {b.beerOrder.map((w) => `${w.qty} × ${w.name}`).join(' · ')}</p>}
               {b.wineOrder?.length > 0 && <p className="mute">Vinos a pedir: {b.wineOrder.map((w) => `${w.qty} × ${w.label || w.name}`).join(' · ')}</p>}
               {s.notes && <p className="mute">“{s.notes}”</p>}
               {b.client.allergens?.length > 0 && <p className="mute"><strong>Alergias:</strong> {b.client.allergens.map((k) => ALLERGENS.find((x) => x.key === k)?.n[0] || k).join(', ')}.</p>}

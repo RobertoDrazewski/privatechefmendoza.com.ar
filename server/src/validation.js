@@ -4,6 +4,7 @@ import { CUTS } from '../../shared/grill.js';
 import { ALLERGEN_KEYS } from '../../shared/allergens.js';
 import { KIDS_KEYS } from '../../shared/kids.js';
 import { WINE_IDS, WINE_MAX } from '../../shared/wines.js';
+import { BEER_MAX } from '../../shared/beers.js';
 
 const counts = (keys) =>
   z.object(Object.fromEntries(keys.map((k) => [k, z.number().int().min(0).max(20).optional()]))).strict().default({});
@@ -17,6 +18,7 @@ const selectionSchema = z
     lines: counts(LINES),
     desserts: counts(DESSERTS),
     wines: z.object(Object.fromEntries(WINE_IDS.map((k) => [k, z.number().int().min(0).max(WINE_MAX).optional()]))).strict().default({}),
+    beers: z.record(z.string().regex(/^[a-z0-9-]{1,40}$/), z.number().int().min(0).max(BEER_MAX)).default({}),
     kids: counts(KIDS_KEYS),
     exclude: z.array(z.string().regex(/^[a-z0-9_]{1,40}$/)).max(60).default([]),
     cuts: z.array(z.enum(CUTS.map((c) => c.key))).max(20).default([]),

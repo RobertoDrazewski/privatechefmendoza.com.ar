@@ -4,6 +4,7 @@ import { CUTS, GRILL_SIDES, GRILL_TARGET_G } from './grill.js';
 import { lineCost } from './costs.js';
 import { startersOf } from './constants.js';
 import { KIDS_ING } from './kids.js';
+import { ITALIAN_DISHES } from './italian.js';
 
 const UNIT_U = { es: 'u', en: 'pcs', it: 'pz' };
 
@@ -21,6 +22,10 @@ function shoppingTotals(sel, catalog = DEFAULT_CATALOG) {
         for (const [k, q] of menu[course][line].i) add(k, q * n);
       }
     }
+  }
+
+  if (sel.format === 'italian') {
+    for (const d of ITALIAN_DISHES) for (const [k, q] of d.i) add(k, q * sel.persons);
   }
 
   if (sel.format === 'grill') {

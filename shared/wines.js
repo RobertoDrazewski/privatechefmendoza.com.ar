@@ -96,6 +96,8 @@ export function recommendWines(sel) {
     for (const l of Object.keys(st)) if (st[l] > 0) add(pairWine(sel.season, 'ent', l));
     for (const l of Object.keys(sel.lines || {})) if (sel.lines[l] > 0) add(pairWine(sel.season, 'main', l));
     for (const d of Object.keys(sel.desserts || {})) if (sel.desserts[d] > 0) add(pairWine(sel.season, 'pos', d));
+  } else if (sel.format === 'italian') {
+    ['espumante', 'sauvignon', 'pinot'].forEach(add);
   } else if (sel.format === 'grill') {
     ['malbec', 'malbec_altura', 'cabfranc'].forEach(add);
     if (Object.values(sel.desserts || {}).some((n) => n > 0)) add('tardio');

@@ -6,6 +6,7 @@ import { ALLERGENS } from '@shared/allergens.js';
 import { KIDS_DISHES, KIDS_ING } from '@shared/kids.js';
 import { purchaseList } from '@shared/shopping.js';
 import { wineOrder } from '@shared/wines.js';
+import { beerOrder } from '@shared/beers.js';
 import { ALLERGEN_SHORT, dishAllergens } from '@shared/dishAllergens.js';
 import { BASE_CHECKLIST } from '@shared/checklist.js';
 import { admin } from '../../lib/adminApi.js';
@@ -99,6 +100,7 @@ function Recipes({ b, catalog, info }) {
 function Buy({ b, catalog, costs, done, toggle, onPdf }) {
   const { groups } = purchaseList(b.selection, catalog, costs.prices);
   const wines = wineOrder(b.selection, costs.wines);
+  const beers = beerOrder(b.selection, costs.beers || []);
   return (
     <div className="stack">
       {groups.map((g) => {
@@ -116,7 +118,13 @@ function Buy({ b, catalog, costs, done, toggle, onPdf }) {
           {wines.map((w, i) => <Check key={i} id={`wine-${i}`} done={done} toggle={toggle}>{w.qty} × {w.label || w.name}</Check>)}
         </div>
       )}
-      {!groups.length && !wines.length && <p className="mute">Esta reserva no lleva lista de compras.</p>}
+      {beers.length > 0 && (
+        <div className="stack">
+          <p className="label">Cervezas (pedido al proveedor)</p>
+          {beers.map((w, i) => <Check key={i} id={`beer-${i}`} done={done} toggle={toggle}>{w.qty} × {w.name}</Check>)}
+        </div>
+      )}
+      {!groups.length && !wines.length && !beers.length && <p className="mute">Esta reserva no lleva lista de compras.</p>}
       {onPdf && <button className="btn sm" onClick={onPdf}>Descargar lista en PDF</button>}
     </div>
   );

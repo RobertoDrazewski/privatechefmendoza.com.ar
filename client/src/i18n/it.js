@@ -54,13 +54,13 @@ export default {
   'nav.back': 'Indietro', 'nav.next': 'Continua', 'nav.grill': 'Griglia',
 
   'who.persons': 'Numero di ospiti', 'who.zone': 'Zona o località', 'who.zone.ph': 'Selezioni la Sua zona', 'who.zone.note': 'Se la Sua zona non è in elenco, La prego di scrivermi e la valuteremo.',
-  'who.rule': 'Il menù stagionale è disponibile fino a {menu} ospiti. Per gruppi più numerosi offro la parrilla, fino a {grill} persone.', 'who.utensils.t': 'Utensili da cucina',
+  'who.rule': 'Il menù stagionale è disponibile fino a {menu} ospiti. Il menù italiano è per 2–{italian} ospiti. Per gruppi più numerosi offro la parrilla, fino a {grill} persone.', 'who.utensils.t': 'Utensili da cucina',
   'who.utensils.d': 'Lavoro con la cucina e gli utensili della sua casa. È necessario disporre di pentole e padelle, taglieri, vassoi, forno e fornelli funzionanti e stoviglie per servire.',
   'who.utensils.yes': 'La mia cucina dispone di tutto quanto indicato', 'who.utensils.no': 'Manca qualcosa o non ne sono sicuro',
   'who.utensils.contact': 'La prego di contattarmi prima di continuare. Valuteremo insieme come risolvere e glielo confermerò prima del preventivo.', 'who.contact.wa': 'Scrivere su WhatsApp',
   'who.contact.mail': 'Scrivere per e-mail',
 
-  'format.title': 'Selezioni il servizio', 'format.menu.t': 'Menù stagionale', 'format.menu.d': 'Antipasto, piatto principale e dessert, preparati nella Sua cucina.', 'format.grill.t': 'Parrilla',
+  'format.title': 'Selezioni il servizio', 'format.menu.t': 'Menù stagionale', 'format.menu.d': 'Antipasto, piatto principale e dessert, preparati nella Sua cucina.', 'format.italian.t': 'Menù italiano', 'format.italian.d': 'Focaccia di 48 ore con pomodoro e basilico, e salumi locali. Da 2 a 8 ospiti, con birre artigianali facoltative.', 'choose.italian.intro': 'Un antipasto ispirato al nord Italia, con abbinamento facoltativo di birra artigianale o vino.', 'choose.italian.oven': 'Porto l’impasto già fermentato in teglia e lo cuocio nel Suo forno. Deve entrare una teglia da 40 × 30 cm e raggiungere i 230 °C.', 'choose.beers.t': 'Birre artigianali (facoltative)', 'choose.beers.hint': 'Può aggiungerne quante desidera, fino a 12 bottiglie per tipo.', 'pay.beers': 'Birre', 'format.grill.t': 'Parrilla',
   'format.grill.d': 'Tagli a scelta da un elenco, con prezzo base per cinque ospiti e fino a venti persone.', 'format.diet.t': 'Dieta medica',
   'format.diet.d': 'Menù adattato alle indicazioni del Suo professionista sanitario.', 'format.fridge.t': 'Con i Suoi prodotti', 'format.fridge.d': 'Un menu pensato con i prodotti che ha già in casa.',
   'format.locked': 'Non disponibile per questo numero di ospiti',

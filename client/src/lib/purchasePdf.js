@@ -1,6 +1,7 @@
 import { BRAND, slotTime } from '@shared/constants.js';
 import { purchaseList } from '@shared/shopping.js';
 import { wineOrder } from '@shared/wines.js';
+import { beerOrder } from '@shared/beers.js';
 
 const GOLD = [160, 124, 40];
 const CATS = { v: 'Verduleria y frutas', c: 'Carniceria', p: 'Pescaderia', l: 'Lacteos y huevos', a: 'Almacen' };
@@ -51,6 +52,20 @@ export async function downloadPurchaseList(booking, catalog, costs) {
     }
     doc.setFont('helvetica', 'bold').text(`Subtotal ${money(g.subtotal)}`, W - 18, y, { align: 'right' });
     y += 9;
+  }
+  const beers = beerOrder(booking.selection, costs.beers || []);
+  if (beers.length) {
+    if (y > H - 50) newPage();
+    doc.setFont('helvetica', 'bold').setFontSize(11).setTextColor(...GOLD).text('CERVEZAS (PEDIDO AL PROVEEDOR)', 18, y);
+    y += 6;
+    doc.setFont('helvetica', 'normal').setFontSize(10.5).setTextColor(30);
+    for (const w of beers) {
+      if (y > H - 20) newPage();
+      doc.text(ascii(`${w.qty} x ${w.name}`), 22, y);
+      doc.text(money(w.cost), W - 18, y, { align: 'right' });
+      y += 5.6;
+    }
+    y += 6;
   }
   const wines = wineOrder(booking.selection, costs.wines);
   if (wines.length) {

@@ -14,7 +14,7 @@ export default function StepWho({ b, config }) {
       <div className="field">
         <span>{t('who.persons')}</span>
         <Counter value={s.persons} min={1} max={LIMITS.grillMax} label={t('who.persons')} onChange={(v) => dispatch({ type: 'persons', value: v })} />
-        <p className="note">{t('who.rule', { menu: LIMITS.menuMax, grill: LIMITS.grillMax })}</p>
+        <p className="note">{t('who.rule', { menu: LIMITS.menuMax, italian: LIMITS.italianMax, grill: LIMITS.grillMax })}</p>
       </div>
       <label className="field">
         <span>{t('who.zone')}</span>

@@ -53,13 +53,13 @@ export default {
   'nav.back': 'Back', 'nav.next': 'Continue', 'nav.grill': 'Grill',
 
   'who.persons': 'Number of guests', 'who.zone': 'Area or locality', 'who.zone.ph': 'Select your area', 'who.zone.note': 'If your area is not listed, please write to me and we will review it.',
-  'who.rule': 'The seasonal menu is available for up to {menu} guests. For larger groups I offer a parrilla, up to {grill} guests.', 'who.utensils.t': 'Kitchen utensils',
+  'who.rule': 'The seasonal menu is available for up to {menu} guests. The Italian menu is for 2 to {italian} guests. For larger groups I offer a parrilla, up to {grill} guests.', 'who.utensils.t': 'Kitchen utensils',
   'who.utensils.d': 'I work with the kitchen and utensils in your home. You will need pots and pans, cutting boards, trays, a working oven and hob, and tableware for serving.',
   'who.utensils.yes': 'My kitchen has everything listed', 'who.utensils.no': 'Something is missing or I am not sure',
   'who.utensils.contact': 'Please contact me before continuing. We will work out together how to resolve it, and I will confirm before quoting.', 'who.contact.wa': 'Write on WhatsApp',
   'who.contact.mail': 'Write by email',
 
-  'format.title': 'Select the service', 'format.menu.t': 'Seasonal menu', 'format.menu.d': 'Starter, main course and dessert, prepared in your kitchen.', 'format.grill.t': 'Parrilla',
+  'format.title': 'Select the service', 'format.menu.t': 'Seasonal menu', 'format.menu.d': 'Starter, main course and dessert, prepared in your kitchen.', 'format.italian.t': 'Italian menu', 'format.italian.d': '48-hour focaccia with tomato and basil, and local cured meats. For 2 to 8 guests, with optional craft beers.', 'choose.italian.intro': 'A starter inspired by northern Italy, with an optional craft beer or wine pairing.', 'choose.italian.oven': 'I bring the dough already fermented in a tray and bake it in your oven. It must fit a 40 × 30 cm tray and reach 230 °C.', 'choose.beers.t': 'Craft beers (optional)', 'choose.beers.hint': 'Add as many as you like, up to 12 bottles of each.', 'pay.beers': 'Beers', 'format.grill.t': 'Parrilla',
   'format.grill.d': 'Cuts of your choice from a list, with a base price for five guests and up to twenty people.', 'format.diet.t': 'Medical diet',
   'format.diet.d': 'A menu adapted to the guidance of your healthcare professional.', 'format.fridge.t': 'From your ingredients',
   'format.fridge.d': 'A menu designed with the products you already have at home.', 'format.locked': 'Not available for this number of guests',

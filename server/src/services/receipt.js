@@ -21,8 +21,8 @@ const T = {
     paid: 'Pago acreditado', via: { mp: 'Mercado Pago, en pesos argentinos', usd: 'Transferencia en dólares' },
     usdLine: (amount, rate) => `Abonado: US$ ${amount} · cotización de referencia $ ${rate} por dólar`,
     serviceH: 'Servicio contratado', client: 'Cliente', service: 'Servicio', date: 'Fecha', time: 'Horario', guests: 'Comensales', address: 'Domicilio', allergies: 'Alergias e intolerancias declaradas', none: 'No declaró alergias ni intolerancias',
-    formats: { menu: 'Menú de temporada', grill: 'Cocina argentina típica', diet: 'Dieta médica', fridge: 'Con los productos de su heladera' },
-    amountsH: 'Importes', fee: 'Honorarios del chef', materials: 'Productos', wines: 'Vinos', kids: 'Menú infantil', travel: 'Traslado', discount: 'Descuento', total: 'Total',
+    formats: { menu: 'Menú de temporada', italian: 'Menú italiano', grill: 'Cocina argentina típica', diet: 'Dieta médica', fridge: 'Con los productos de su heladera' },
+    amountsH: 'Importes', fee: 'Honorarios del chef', materials: 'Productos', wines: 'Vinos', beers: 'Cervezas', kids: 'Menú infantil', travel: 'Traslado', discount: 'Descuento', total: 'Total',
     condH: 'Condiciones',
     access: 'Acceso al domicilio: el cliente debe autorizar el ingreso del auto (Uber o similar) hasta la puerta de la casa. Si el barrio no lo permite, debe informarlo antes del servicio.',
     cancel: 'Puede cancelar hasta una hora antes del servicio. La cancelación no genera reembolso: los productos se compran frescos para cada servicio y se retiene su costo, junto con el valor del día reservado.',
@@ -35,8 +35,8 @@ const T = {
     paid: 'Payment received', via: { mp: 'Mercado Pago, in Argentine pesos', usd: 'Bank transfer in US dollars' },
     usdLine: (amount, rate) => `Paid: US$ ${amount} · reference rate ARS ${rate} per dollar`,
     serviceH: 'Service booked', client: 'Client', service: 'Service', date: 'Date', time: 'Time', guests: 'Guests', address: 'Address', allergies: 'Declared allergies and intolerances', none: 'No allergies or intolerances declared',
-    formats: { menu: 'Seasonal menu', grill: 'Traditional Argentine cuisine', diet: 'Medical diet', fridge: 'With the ingredients in your fridge' },
-    amountsH: 'Amounts', fee: 'Chef fee', materials: 'Ingredients', wines: 'Wines', kids: 'Children’s menu', travel: 'Travel', discount: 'Discount', total: 'Total',
+    formats: { menu: 'Seasonal menu', italian: 'Italian menu', grill: 'Traditional Argentine cuisine', diet: 'Medical diet', fridge: 'With the ingredients in your fridge' },
+    amountsH: 'Amounts', fee: 'Chef fee', materials: 'Ingredients', wines: 'Wines', beers: 'Beers', kids: 'Children’s menu', travel: 'Travel', discount: 'Discount', total: 'Total',
     condH: 'Terms',
     access: 'Access to the home: the client must authorise the car (Uber or similar) to drive up to the front door. If the neighbourhood does not allow it, the client must let me know before the service.',
     cancel: 'You can cancel up to one hour before the service. Cancellation is not refunded: the ingredients are bought fresh for each service and their cost is retained, together with the value of the reserved date.',
@@ -49,8 +49,8 @@ const T = {
     paid: 'Pagamento ricevuto', via: { mp: 'Mercado Pago, in pesos argentini', usd: 'Bonifico in dollari' },
     usdLine: (amount, rate) => `Pagato: US$ ${amount} · cambio di riferimento ARS ${rate} per dollaro`,
     serviceH: 'Servizio prenotato', client: 'Cliente', service: 'Servizio', date: 'Data', time: 'Orario', guests: 'Ospiti', address: 'Indirizzo', allergies: 'Allergie e intolleranze dichiarate', none: 'Nessuna allergia o intolleranza dichiarata',
-    formats: { menu: 'Menù di stagione', grill: 'Cucina argentina tipica', diet: 'Dieta medica', fridge: 'Con i prodotti del suo frigorifero' },
-    amountsH: 'Importi', fee: 'Compenso dello chef', materials: 'Prodotti', wines: 'Vini', kids: 'Menù per bambini', travel: 'Trasferta', discount: 'Sconto', total: 'Totale',
+    formats: { menu: 'Menù di stagione', italian: 'Menù italiano', grill: 'Cucina argentina tipica', diet: 'Dieta medica', fridge: 'Con i prodotti del suo frigorifero' },
+    amountsH: 'Importi', fee: 'Compenso dello chef', materials: 'Prodotti', wines: 'Vini', beers: 'Birre', kids: 'Menù per bambini', travel: 'Trasferta', discount: 'Sconto', total: 'Totale',
     condH: 'Condizioni',
     access: 'Accesso all’abitazione: il cliente deve autorizzare l’ingresso dell’auto (Uber o simili) fino alla porta di casa. Se il quartiere non lo consente, deve comunicarlo prima del servizio.',
     cancel: 'Può cancellare fino a un’ora prima del servizio. La cancellazione non prevede rimborso: i prodotti si acquistano freschi per ogni servizio e il loro costo viene trattenuto, insieme al valore del giorno riservato.',
@@ -127,7 +127,7 @@ export function buildReceipt(b) {
   y += 14;
 
   heading(t.amountsH);
-  const lines = [[t.fee, q.fee], [t.materials, q.materialsIncluded ? 0 : q.materials], [t.wines, q.wines], [t.kids, q.kids], [t.travel, q.travel]];
+  const lines = [[t.fee, q.fee], [t.materials, q.materialsIncluded ? 0 : q.materials], [t.wines, q.wines], [t.beers, q.beers || 0], [t.kids, q.kids], [t.travel, q.travel]];
   for (const [k, v] of lines) if (v > 0) row(k, money(v, lang));
   if (q.discount > 0) row(t.discount, `− ${money(q.discount, lang)}`);
   doc.moveTo(L, y).lineTo(R, y).lineWidth(0.6).strokeColor(LINE).stroke();

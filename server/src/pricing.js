@@ -16,6 +16,7 @@ export const DEFAULT_PRICING = {
   currency: 'ARS',
   fee: {
     menu: { base: 0, perPerson: 60000, included: 0, dessert: 0 },
+    italian: { base: 0, perPerson: 60000, included: 0, dessert: 0 },
     grill: { base: 260000, perPerson: 45000, included: 5, dessert: 12000 },
     diet: { base: 0, perPerson: 70000, included: 0, dessert: 0 },
     fridge: { base: 90000, perPerson: 0, included: 0, dessert: 0 },
@@ -76,7 +77,7 @@ function kidsOf(P, sel) {
 
 /** Productos que se cobran aparte: menú (costo + margen) y dieta (estimación). La parrilla los incluye. */
 function materialsOf(P, sel) {
-  if (sel.format === 'menu') return round100(cogsOf(withoutKids(sel)) * (1 + P.materials.markupPct / 100));
+  if (sel.format === 'menu' || sel.format === 'italian') return round100(cogsOf(withoutKids(sel)) * (1 + P.materials.markupPct / 100));
   if (sel.format === 'diet') return round100(P.materials.dietPerPerson * sel.persons);
   return 0;
 }
@@ -85,6 +86,12 @@ function materialsOf(P, sel) {
 const winesOf = (sel) => {
   const { wines } = getCosts();
   return WINES.reduce((a, w) => a + (sel.wines?.[w.id] || 0) * (wines[w.id]?.price || 0), 0);
+};
+
+/** Cervezas elegidas a precio de venta (las de la lista del panel); no se les aplica descuento. */
+const beersOf = (sel) => {
+  const { beers } = getCosts();
+  return Object.entries(sel.beers || {}).reduce((a, [id, n]) => a + (n || 0) * (beers.find((b) => b.id === id)?.price || 0), 0);
 };
 
 /** `discountPct`: porcentaje sobre el honorario (productos y traslado no se descuentan). */
@@ -96,9 +103,10 @@ export function quote(selection, zoneId, discountPct = 0) {
   const materials = materialsOf(P, selection);
   const travel = travelOf(P, zone);
   const wines = winesOf(selection);
+  const beers = beersOf(selection);
   const kids = kidsOf(P, selection);
   const discount = round100((fee * discountPct) / 100);
-  return { currency: P.currency, fee, materials, materialsIncluded: selection.format === 'grill', wines, kids, discount, travel, total: fee + materials + wines + kids - discount + travel };
+  return { currency: P.currency, fee, materials, materialsIncluded: selection.format === 'grill', wines, beers, kids, discount, travel, total: fee + materials + wines + beers + kids - discount + travel };
 }
 
 // ── Simulador de rentabilidad (panel de administración) ───────────────────────
@@ -119,6 +127,10 @@ function cogsRange(P, { format, persons, season }) {
     const mk = (keys) => cogsOf({ format: 'grill', persons, season, starters: {}, lines: {}, desserts: {}, cuts: keys, notes: '' });
     return { min: mk(ranked.slice(0, 4).map((r) => r.key)), max: mk(ranked.map((r) => r.key)) };
   }
+  if (format === 'italian') {
+    const v = cogsOf({ format: 'italian', persons, season, starters: {}, lines: {}, desserts: {}, cuts: [], notes: '' });
+    return { min: v, max: v };
+  }
   if (format === 'diet') return { min: P.materials.dietPerPerson * persons, max: P.materials.dietPerPerson * persons };
   return { min: 0, max: 0 };
 }
@@ -133,7 +145,7 @@ export function simulate(sel, zoneId) {
   const markup = 1 + P.materials.markupPct / 100;
   const travel = travelOf(P, zone);
   // Menú: los productos se cobran aparte con margen. Parrilla: el honorario ya los incluye, así que se descuentan.
-  const charged = (n) => (sel.format === 'menu' ? round100(n * markup) : sel.format === 'diet' ? n : 0);
+  const charged = (n) => (sel.format === 'menu' || sel.format === 'italian' ? round100(n * markup) : sel.format === 'diet' ? n : 0);
   const net = (cost) => fee + charged(cost) - cost;
   return {
     currency: P.currency, fee, travel,

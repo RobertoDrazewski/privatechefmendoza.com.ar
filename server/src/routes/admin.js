@@ -12,6 +12,7 @@ import { materialsCost } from '../../../shared/shopping.js';
 import { arrivalTime, servicePlan } from '../../../shared/timing.js';
 import { parseSupplierPdf } from '../services/supplier.js';
 import { wineOrder } from '../../../shared/wines.js';
+import { beerOrder } from '../../../shared/beers.js';
 import { SEASONS, LINES, DESSERTS, FORMATS, slotTime, sum } from '../../../shared/constants.js';
 import { getBase, getCosts, getInfo } from '../catalog.js';
 import { notifyPaid, sendServiceClosing } from '../services/mailer.js';
@@ -40,12 +41,12 @@ router.get('/check', (_req, res) => ok(res));
 router.get('/bookings', (_req, res) => {
   const photos = store.photoCodes();
   const catalog = { ...getBase(), info: publicInfo(getInfo()) };
-  const { prices, wines } = getCosts();
+  const { prices, wines, beers } = getCosts();
   res.json(store.allBookings().map((b) => {
     const plan = servicePlan(b.selection, catalog);
     const time = slotTime(b.slot);
-    const cogs = b.format === 'menu' || b.format === 'grill' || sum(b.selection.kids) > 0 ? Math.round(materialsCost(b.selection, catalog, prices)) : null;
-    return { ...b, hasPhoto: photos.has(b.code), plan: { ...plan, arrival: arrivalTime(time, plan.leadMin) }, cogs, wineOrder: wineOrder(b.selection, wines) };
+    const cogs = ['menu', 'italian', 'grill'].includes(b.format) || sum(b.selection.kids) > 0 ? Math.round(materialsCost(b.selection, catalog, prices)) : null;
+    return { ...b, hasPhoto: photos.has(b.code), plan: { ...plan, arrival: arrivalTime(time, plan.leadMin) }, cogs, wineOrder: wineOrder(b.selection, wines), beerOrder: beerOrder(b.selection, beers) };
   }));
 });
 router.patch('/bookings/:code', (req, res) => {
@@ -172,7 +173,7 @@ router.get('/accounting', (_req, res) => {
   // Productos estimados de los servicios cobrados, a los precios de compra vigentes.
   const catalog = getBase();
   const { prices } = getCosts();
-  const cogs = Math.round(all.filter((b) => received(b) && (b.format === 'menu' || b.format === 'grill' || sum(b.selection.kids) > 0)).reduce((a, b) => a + materialsCost(b.selection, catalog, prices), 0));
+  const cogs = Math.round(all.filter((b) => received(b) && (['menu', 'italian', 'grill'].includes(b.format) || sum(b.selection.kids) > 0)).reduce((a, b) => a + materialsCost(b.selection, catalog, prices), 0));
   res.json({ months: rows, income, expenses, balance: income - expenses, pending, cogs });
 });
 
@@ -240,6 +241,16 @@ const costsSchema = z.object({
   kcal: z.record(z.string(), z.number().min(0).max(1000)),
   wineMarkup: z.number().min(0).max(200).default(10),
   wines: z.record(z.string(), z.object({ label: z.string().trim().max(120).default(''), img: z.string().trim().max(300).default(''), code: z.number().int().min(0).default(0), cost: z.number().min(0).max(1e7), price: z.number().min(0).max(1e7) })).default({}),
+  beers: z.array(z.object({
+    id: z.string().regex(/^[a-z0-9-]{1,40}$/),
+    name: z.string().trim().min(1).max(80),
+    brand: z.string().trim().max(80).default(''),
+    style: z.string().trim().max(60).default(''),
+    note: z.string().trim().max(300).default(''),
+    logo: z.string().trim().max(300).default(''),
+    cost: z.number().min(0).max(1e7),
+    price: z.number().min(0).max(1e7),
+  })).max(40).default([]),
   suppliers: z.array(z.object({
     id: z.string().regex(/^[a-z0-9-]{2,40}$/),
     name: z.string().trim().min(1).max(80),
