@@ -773,3 +773,92 @@ html { scroll-padding-top: 96px; }
 .rv-box { overflow: hidden; }
 .rv-box .car-track > * { min-width: 0; overflow-wrap: anywhere; }
 .rv-list .text, .rv-box .review .text { overflow-wrap: anywhere; }
+
+/* ============================================================
+   Pulido final: ritmo, simetría, botones y navegación móvil
+   ============================================================ */
+html { -webkit-text-size-adjust: 100%; }
+a, button { -webkit-tap-highlight-color: transparent; }
+button, .btn, a.btn { touch-action: manipulation; }
+body { overflow-x: clip; }
+
+/* Ritmo vertical: una sola separación entre secciones, sin doble relleno */
+.sec { padding: 44px 0; }
+@media (min-width: 760px) { .sec { padding: 68px 0; } }
+.sec-head { margin-bottom: 32px; }
+@media (min-width: 760px) { .sec-head { margin-bottom: 44px; } }
+.sec-head .lead { font-size: 1.04rem; line-height: 1.65; }
+
+/* Botones: misma altura, misma respuesta al tacto */
+.btn { min-height: 50px; padding: 0 28px; font-weight: 500; letter-spacing: 0.04em; transition: transform 0.18s, box-shadow 0.25s, border-color 0.25s, background-color 0.25s, color 0.25s; }
+.btn:hover { background: rgba(201, 162, 75, 0.08); }
+.btn.gold:hover { background: var(--gold-grad); filter: brightness(1.06); }
+.btn:active { transform: translateY(0) scale(0.98); }
+.btn.sm { min-height: 40px; padding: 0 20px; }
+.actions .btn { min-width: 150px; }
+@media (max-width: 479px) { .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .actions .btn { min-width: 0; padding: 0 14px; } }
+
+/* Encabezado: en móvil solo marca + menú; el idioma vive dentro del menú */
+.menu-btn { display: inline-grid; align-content: center; gap: 5px; width: 44px; height: 44px; padding: 0 11px; border-radius: 50%; border: 1px solid var(--line); background: transparent; cursor: pointer; }
+.menu-btn span { display: block; height: 1.5px; background: var(--gold-hi); border-radius: 2px; transition: transform 0.25s, opacity 0.2s; }
+.site.menu-open .menu-btn span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.site.menu-open .menu-btn span:nth-child(2) { opacity: 0; }
+.site.menu-open .menu-btn span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.tools .lang:not(.in-menu) { display: none; }
+.mobile-menu { border-top: 1px solid var(--line); background: rgba(10, 10, 11, 0.97); backdrop-filter: blur(16px); max-height: calc(100svh - 70px); overflow-y: auto; }
+.mobile-menu[hidden] { display: none; }
+.site .mobile-menu .wrap { display: grid; justify-content: stretch; gap: 0; min-height: 0; padding: 6px 0 20px; }
+.mobile-menu nav a { padding: 15px 4px; border-bottom: 1px solid rgba(201, 162, 75, 0.14); font: italic 500 1.35rem var(--serif); color: var(--ink); }
+.mobile-menu nav a:active { color: var(--gold-hi); }
+.mobile-menu .lang { justify-self: start; margin-top: 18px; }
+.mobile-menu .lang button { padding: 9px 16px; }
+@media (min-width: 900px) {
+  .menu-btn, .mobile-menu { display: none; }
+  .tools .lang:not(.in-menu) { display: flex; }
+}
+
+/* Botón de reserva fijo en móvil */
+.book-bar { position: fixed; inset: auto 0 0 0; z-index: 19; padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(to top, rgba(10, 10, 11, 0.96) 55%, rgba(10, 10, 11, 0)); pointer-events: none; transform: translateY(110%); transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.book-bar.show { transform: none; }
+.book-bar .btn { width: 100%; max-width: 520px; margin-inline: auto; display: flex; pointer-events: auto; box-shadow: 0 10px 34px rgba(0, 0, 0, 0.55), 0 8px 28px rgba(201, 162, 75, 0.28); }
+@media (min-width: 900px) { .book-bar { display: none; } }
+@media (max-width: 899px) { .footer.ft { padding-bottom: 96px; } .ft-powered { margin-bottom: 0; } }
+
+/* Hero: mejor aprovechamiento del primer pantallazo */
+@media (max-width: 759px) { .hero-photo { max-width: 270px; } .hero-photo img { max-height: 42svh; } .hero-text { text-align: center; justify-items: center; } .hero-text .actions { width: 100%; } .hero-bio { max-width: 34ch; } }
+
+/* Sobre mí: texto y foto pegados al eje central, sin huecos */
+@media (max-width: 899px) { .aboutme-fig img { aspect-ratio: 5 / 4; } .aboutme-row { margin-bottom: 28px; gap: 16px; } .aboutme-text { text-align: center; justify-items: center; } .aboutme-text .lead-p { font-size: 1.35rem; } }
+@media (min-width: 900px) {
+  .aboutme-row, .aboutme-row.rev { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; margin-bottom: 40px; align-items: center; }
+  .aboutme-fig { order: 2; justify-self: start; width: 100%; max-width: 440px; }
+  .aboutme-row.rev .aboutme-fig { order: 1; justify-self: end; }
+  .aboutme-text { justify-self: end; max-width: 440px; padding-left: 28px; border-left: 1px solid var(--line); }
+  .aboutme-row.rev .aboutme-text { order: 2; justify-self: start; padding-left: 28px; }
+  .aboutme-text .lead-p { font-size: 1.6rem; }
+}
+
+/* Tarjetas: misma altura y botón siempre abajo */
+.grid.two { align-items: stretch; }
+.feature { align-content: stretch; grid-template-rows: auto 1fr; height: 100%; }
+.feature-row > span:last-child { display: flex; flex-direction: column; height: 100%; }
+.feature-row p { margin-bottom: 18px; }
+.feature-row .btn { margin-top: auto; align-self: flex-start; }
+.grid.three { align-items: stretch; }
+.origin-grid { align-items: stretch; }
+.rc, .grid > *, .origin-grid > * { transition: border-color 0.25s, background-color 0.25s; }
+
+/* Notas bajo los menús: más compactas y ordenadas */
+.sec > .note, .sec > .kcal-note { margin: 0 auto 12px; font-size: 0.86rem; line-height: 1.6; max-width: 64ch; }
+.sec > .note:first-of-type { margin-top: 24px; }
+
+/* Opiniones: estado vacío y altura pareja con el programa de recomendación */
+.rv-empty { display: grid; place-items: center; text-align: center; flex: 1; min-height: 110px; padding: 24px 12px 8px; color: var(--mute); font: italic 1.25rem/1.4 var(--serif); }
+.rv-box .rv-cta { margin-top: 10px; }
+@media (max-width: 899px) { .duo { gap: 40px; } .rv-box { min-height: 240px; } }
+.ref-block .btn { min-width: 0; }
+
+/* Pie y formulario */
+.contact-form, form.contact { max-width: 640px; margin-inline: auto; }
+.ft-grid { gap: 24px; }
+@media (min-width: 900px) { .ft-links { padding: 18px 56px; } }

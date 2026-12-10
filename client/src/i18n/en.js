@@ -4,6 +4,7 @@ export default {
   'hero.kicker': 'Private chef · Mendoza',
   'hero.title': 'Professional, personal and confidential cooking, in your home.', 'hero.bio': 'A private at-home service, by recommendation only, in complete confidence.',
   'hero.cta': 'Book', 'hero.cta2': 'View the menus',
+  'rv.empty': 'Reviews from guests who have already enjoyed the service will appear here.',
 
   'how.title': 'The service', 'how.sub': 'You choose; I take care of everything else, with discretion and punctuality.', 'how.choose.t': 'Menu selection',
   'how.choose.d': 'A seasonal menu or a parrilla, on the date and at the time that suit you.', 'how.pay.t': 'Booking with advance payment',

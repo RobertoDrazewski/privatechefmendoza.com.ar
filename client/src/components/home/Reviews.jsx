@@ -25,6 +25,7 @@ export default function Reviews() {
       </div>
       <div className="rv-box">
         <div className="rv-inner">
+          {shown.length === 0 && <p className="rv-empty">{t('rv.empty')}</p>}
           {shown.length > 0 && (long ? (
             <Carousel always className="rv-track">
               {shown.map((r, i) => (

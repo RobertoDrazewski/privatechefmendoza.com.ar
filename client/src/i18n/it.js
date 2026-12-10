@@ -4,6 +4,7 @@ export default {
   'hero.kicker': 'Chef privato · Mendoza',
   'hero.title': 'Cucina professionale, personale e riservata, a casa Sua.', 'hero.bio': 'Un servizio privato a domicilio, solo su raccomandazione, nella massima riservatezza.',
   'hero.cta': 'Prenota', 'hero.cta2': 'Scopra i menù',
+  'rv.empty': 'Qui compariranno le opinioni di chi ha già vissuto il servizio.',
 
   'how.title': 'Il servizio', 'how.sub': 'Lei sceglie; al resto penso io, con discrezione e puntualità.', 'how.choose.t': 'Scelta del menù',
   'how.choose.d': 'Menù stagionale o parrilla, nella data e nell’orario che preferisce.', 'how.pay.t': 'Prenotazione con pagamento anticipato',
