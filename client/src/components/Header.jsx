@@ -5,21 +5,12 @@ import { LANGS, LANG_NAME, useT } from '../i18n/index.jsx';
 import { langPrefix } from '@shared/langs.js';
 
 const LINKS = ['about', 'menus', 'italian', 'grill', 'special', 'how', 'referral', 'contact'];
-// En estas pantallas el botón fijo de reserva no corresponde.
-const NO_BAR = /^\/(reservar|admin|reserva|resena|informacion)/;
 
 export default function Header() {
   const { t, lang, setLang } = useT();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
-  const [bar, setBar] = useState(false);
   const [menuLang, setMenuLang] = useState(false);
-  useEffect(() => {
-    const on = () => setBar(window.scrollY > 520);
-    on();
-    window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
-  }, []);
   useEffect(() => { setOpen(false); setMenuLang(false); }, [pathname]);
   useEffect(() => {
     if (!menuLang) return undefined;
@@ -97,11 +88,6 @@ export default function Header() {
           </nav>
         </div>
       </header>
-      {!NO_BAR.test(pathname) && (
-        <div className={`book-bar${bar ? ' show' : ''}`}>
-          <Link to="/reservar" className="btn gold">{t('nav.book')}</Link>
-        </div>
-      )}
     </>
   );
 }
