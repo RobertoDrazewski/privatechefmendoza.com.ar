@@ -58,3 +58,10 @@ if (typeof Intl === 'undefined' || !Intl.NumberFormat) {
     return (n < 0 ? '-' : '') + int + (dec ? ',' + dec : '');
   };
 }
+
+// Carrusel del home: en este Safari los elementos no tienen scrollTo({ left }).
+if (!Element.prototype.scrollTo) {
+  Element.prototype.scrollTo = function (a, b) {
+    if (a && typeof a === 'object') { if (a.left != null) this.scrollLeft = a.left; if (a.top != null) this.scrollTop = a.top; } else { this.scrollLeft = a; this.scrollTop = b || 0; }
+  };
+}
