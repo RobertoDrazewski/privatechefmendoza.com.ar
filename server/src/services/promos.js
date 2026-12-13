@@ -2,7 +2,9 @@ import { store } from '../db.js';
 
 // Promociones guardadas en la tabla de ajustes (clave «promos»). El descuento se aplica al honorario, igual que el de recomendación.
 // Cada promo: { id, active, title:[es,en,it], sub:[es,en,it], pct, from, to, image }  (from/to = fechas del SERVICIO)
-export const getPromos = () => store.getSetting('promos') || [];
+// Siempre en orden cronológico de aparición de la oferta (fecha de inicio del servicio), sin importar cuándo se creó.
+const byDate = (a, b) => String(a.from).localeCompare(String(b.from)) || String(a.to).localeCompare(String(b.to));
+export const getPromos = () => [...(store.getSetting('promos') || [])].sort(byDate);
 export const savePromos = (list) => store.putSetting('promos', list);
 
 const today = () => {
