@@ -76,7 +76,7 @@ export async function pullGoogle() {
     if (pageToken) q.set('pageToken', pageToken);
     const j = await g(`/events?${q}`);
     for (const e of j.items || []) {
-      if (e.status === 'cancelled' || !e.start?.date || e.transparency === 'transparent') continue;
+      if (e.status === 'cancelled' || !e.start?.date) continue; // los de día completo creados a mano vienen como «Libre»: igual ocupan la fecha
       if (e.extendedProperties?.private?.source === 'chefweb' || (e.summary || '').startsWith(MARK)) continue;
       events++;
       let day = e.start.date;
