@@ -1,4 +1,3 @@
-import './polyfills.js';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import { LangProvider } from '../i18n/index.jsx';
