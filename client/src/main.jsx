@@ -21,7 +21,7 @@ let lang = langFromPath(window.location.pathname);
 let leaving = false;
 try {
   const path = window.location.pathname;
-  if (lang === DEFAULT_LANG && !path.startsWith('/admin') && !path.startsWith('/ipad') && !/bot|crawl|spider|google|bing|lighthouse|facebookexternalhit/i.test(navigator.userAgent)) {
+  if (lang === DEFAULT_LANG && !path.startsWith('/admin') && !path.startsWith('/ipad') && !/\.[a-z0-9]+$/i.test(path) && !/bot|crawl|spider|google|bing|lighthouse|facebookexternalhit/i.test(navigator.userAgent)) {
     const saved = localStorage.getItem('lang');
     const nav = (navigator.language || '').slice(0, 2).toLowerCase();
     const want = saved || (nav === 'nb' || nav === 'nn' ? 'no' : nav);
