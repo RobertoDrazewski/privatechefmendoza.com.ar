@@ -210,3 +210,33 @@ th, td { padding: 10px 10px 10px 0; border-bottom: 1px solid rgba(201,162,75,.12
 
 /* Sin zoom accidental al girar el iPad ni al tocar dos veces */
 html, body, button, input, select, textarea, label, summary, a { -ms-touch-action: manipulation; touch-action: manipulation; }
+
+/* Promociones, recetas con IA y botones más grandes para tocar */
+.btn { min-height: 52px; }
+.btn.sm { min-height: 48px; padding: 0 20px; }
+.actions { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 -5px; }
+.actions > * { margin: 5px; }
+.login-site { display: -webkit-flex; display: flex; width: 100%; margin-top: 12px; text-decoration: none; }
+.admin-actions { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; }
+.idea-chips { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 -4px; }
+.idea-chips > * { margin: 4px; }
+.idea-chips .btn[aria-pressed="true"] { background: #c9a24b; color: #15110a; border-color: transparent; }
+.promo { position: relative; display: block; overflow: hidden; border-radius: 18px; border: 1px solid rgba(201,162,75,.28); background: #121214; }
+.promo img, .promo .promo-bg { display: block; width: 100%; height: auto; }
+.promo .promo-bg { min-height: 180px; background: #2a1d0c; }
+.promo-body { padding: 16px 18px; background: #15120f; }
+.promo-body > * + * { margin-top: 8px; }
+.promo-off { display: inline-block; padding: 4px 14px; border-radius: 999px; background: #c9a24b; color: #15110a; font-weight: 600; font-size: .85rem; }
+.promo-body h3 { font-size: 1.6rem; line-height: 1.1; color: #fff; }
+.promo-body p { color: #eadfc6; }
+.promo-row { display: -webkit-flex; display: flex; -webkit-align-items: flex-start; align-items: flex-start; }
+.promo-row > img, .promo-row > .promo-bg { width: 104px; height: 70px; -webkit-flex: none; flex: none; margin-right: 14px; border-radius: 10px; object-fit: cover; display: block; background: #2a1d0c; }
+.promo-row > div { -webkit-flex: 1; flex: 1; min-width: 0; }
+.promo-row > div > * + * { margin-top: 6px; }
+.ing-edit li { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-bottom: 8px; }
+.ing-edit li > span:first-child { -webkit-flex: 1; flex: 1; min-width: 0; margin-right: 10px; }
+.ing-edit input { width: 90px; min-height: 44px; }
+.ing-edit li > button { margin-left: 10px; }
+.ai-notes { margin: 0; padding-left: 18px; color: #a29c8d; }
+.ai-result > * + * { margin-top: 14px; }
+.recipe-ai > * + * { margin-top: 14px; }

@@ -8,6 +8,7 @@ import Booking from './pages/Booking.jsx';
 import Review from './pages/Review.jsx';
 import Info from './pages/Info.jsx';
 import Admin from './pages/Admin.jsx';
+import ChatWidget from './components/ChatWidget.jsx';
 
 // Navega a #seccion al cambiar de ruta o de hash; sin hash vuelve arriba.
 function ScrollManager() {
@@ -35,6 +36,7 @@ export default function App() {
         <Route path="*" element={<Home />} />
       </Routes>
       <Footer />
+      <ChatWidget />
     </>
   );
 }

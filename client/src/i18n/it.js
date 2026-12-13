@@ -106,6 +106,7 @@ export default {
   'rv.thanks': 'Grazie di cuore. La Sua opinione è stata pubblicata.',
 
   'err.slot_taken': 'Quella data è appena stata prenotata. La prego di sceglierne un’altra.', 'err.date': 'La data non è valida.', 'err.season': 'La data non corrisponde alla stagione del Suo menù.',
+  'promo.label': 'Promozioni', 'promo.off': '{pct}% di sconto', 'promo.dates': 'Servizi dal {a} al {b}', 'promo.cta': 'Prenota con sconto', 'pay.discount.promo': 'Promozione', 'chat.title': 'Chatta con lo chef', 'chat.close': 'Chiudi', 'chat.hello': 'Buongiorno, sono l’assistente virtuale dello chef. Come posso aiutarla con il menù o la prenotazione?', 'chat.ph': 'Scriva la sua domanda…', 'chat.send': 'Invia', 'chat.err': 'Non sono riuscito a rispondere. Riprovi o scriva su WhatsApp.', 'chat.note': 'Assistente virtuale. Disponibilità e prezzi si confermano in fase di prenotazione.',
   'car.prev': 'Precedente', 'car.next': 'Successivo',
   'err.captcha': 'Non è stato possibile verificare che non è un robot. La preghiamo di riprovare.',
   'err.generic': 'Non è stato possibile completare l’operazione. La preghiamo di riprovare.', 'err.not_client': 'Non abbiamo trovato un servizio pagato con quel codice e quell’e-mail.',

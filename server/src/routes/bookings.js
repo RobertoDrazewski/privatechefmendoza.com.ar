@@ -6,6 +6,7 @@ import { quote } from '../pricing.js';
 import { bookingError, newHold } from '../services/booking.js';
 import { requireCaptcha } from '../services/turnstile.js';
 import { discountFor } from '../services/referral.js';
+import { bestDiscount } from '../services/promos.js';
 import { env } from '../config.js';
 import { toUsd, usdRate } from '../services/fx.js';
 import { syncIfStale } from '../services/calendarSync.js';
@@ -15,19 +16,21 @@ const writeLimit = rateLimit({ windowMs: 60 * 60 * 1000, limit: 30, standardHead
 
 // Presupuesto: el precio aparece recién en el último paso.
 router.post('/quote', async (req, res) => {
-  const { selection, zone, email, referral } = quoteSchema.parse(req.body);
-  const d = discountFor(email, referral);
+  const { selection, zone, email, referral, date } = quoteSchema.parse(req.body);
+  const d = bestDiscount(discountFor(email, referral), date);
   const q = quote(selection, zone, d.pct);
   if (!q) return res.status(400).json({ error: 'zone' });
   const fx = env.usdAlias ? await usdRate() : null;
-  res.json({ ...q, discountReason: d.reason, referralInvalid: d.referralInvalid, usd: fx ? { rate: fx.rate, total: toUsd(q.total, fx.rate) } : null });
+  res.json({ ...q, discountReason: d.reason, promoTitle: d.promo?.title || null, referralInvalid: d.referralInvalid, usd: fx ? { rate: fx.rate, total: toUsd(q.total, fx.rate) } : null });
 });
 
 router.post('/', writeLimit, requireCaptcha, async (req, res) => {
   const { selection, zone, date, slot, client, referral } = bookingSchema.parse(req.body); // `utensils` ya fue validado
-  const d = discountFor(client.email, referral);
+  const d = bestDiscount(discountFor(client.email, referral), date);
   const q = quote(selection, zone, d.pct);
   if (!q) return res.status(400).json({ error: 'zone' });
+  q.discountReason = d.reason;
+  if (d.promo) q.promoTitle = d.promo.title;
   await syncIfStale(); // última mirada al calendario de Airbnb antes de ocupar el día
   const error = bookingError(date, selection);
   if (error) return res.status(409).json({ error });

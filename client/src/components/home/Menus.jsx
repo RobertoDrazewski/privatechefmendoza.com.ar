@@ -49,7 +49,7 @@ export default function Menus() {
                     <span className="tag"><Icon name={icon} />{' '}{tag}</span>
                     <p className="dish-name">{name}</p>
                     {desc && <p className="dish-desc">{desc}</p>}
-                    <Allergens keys={dishAllergens(dish.i)} />
+                    <Allergens keys={dishAllergens(dish.i, dish.a)} />
                     <div className="dish-pair">
                       {pair.img && <img src={pair.img} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} />}
                       <p>

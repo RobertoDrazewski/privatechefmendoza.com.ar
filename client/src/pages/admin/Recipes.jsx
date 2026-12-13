@@ -4,6 +4,7 @@ import { dishKcal } from '@shared/nutrition.js';
 import { lineCost } from '@shared/costs.js';
 import { admin, money } from '../../lib/adminApi.js';
 import { SaveNote, useSave } from './hooks.jsx';
+import RecipeAI from './RecipeAI.jsx';
 
 const SEASON_LABEL = { ver: 'Verano', oto: 'Otoño', inv: 'Invierno', pri: 'Primavera' };
 const KEY_LABEL = { vegano: 'Vegano', vegetariano: 'Vegetariano', carne: 'Carne', pescado: 'Pescado', lactosa: 'Sin lactosa', gluten: 'Sin gluten', full: 'Sin restricciones' };
@@ -19,7 +20,8 @@ export default function Recipes() {
   const [open, setOpen] = useState('');
   const [editing, setEditing] = useState('');
   const [state, run] = useSave();
-  useEffect(() => { Promise.all([admin.dishinfo(), admin.catalog(), admin.costs()]).then(([info, catalog, costs]) => setData({ info, catalog, costs })); }, []);
+  const load = () => Promise.all([admin.dishinfo(), admin.catalog(), admin.costs()]).then(([info, catalog, costs]) => setData({ info, catalog, costs }));
+  useEffect(() => { load(); }, []);
   if (!data) return null;
   const { info, catalog, costs } = data;
   const edit = (id, fn) => setData((cur) => { const n = structuredClone(cur); fn(n.info[id]); return n; });
@@ -28,6 +30,7 @@ export default function Recipes() {
 
   return (
     <section className="admin-sec">
+      <RecipeAI onDone={load} />
       <div className="tabs">{SEASONS.map((s) => <button key={s} aria-pressed={season === s} onClick={() => { setSeason(s); setOpen(''); setEditing(''); }}>{SEASON_LABEL[s]}</button>)}</div>
 
       {COURSES.map(([course, title, keys]) => (

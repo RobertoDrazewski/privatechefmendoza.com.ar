@@ -18,8 +18,8 @@ const ING = {};
 for (const [a, list] of Object.entries(BY_ALLERGEN)) for (const k of list) (ING[k] ||= []).push(a);
 
 /** Alérgenos de un plato a partir de sus ingredientes [[clave, cantidad], ...]. Siguen el orden de la lista oficial. */
-export function dishAllergens(items = []) {
-  const found = new Set();
+export function dishAllergens(items = [], extra = []) {
+  const found = new Set(extra);
   for (const [k] of items) (ING[k] || []).forEach((a) => found.add(a));
   return ALLERGEN_KEYS.filter((a) => found.has(a));
 }

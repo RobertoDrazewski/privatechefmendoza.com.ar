@@ -57,6 +57,12 @@ db.exec(`
     photo BLOB NOT NULL,
     created_at INTEGER NOT NULL
   );
+  CREATE TABLE IF NOT EXISTS images (
+    id TEXT PRIMARY KEY,                       -- banners de promociones y fotos de platos subidas desde el panel
+    mime TEXT NOT NULL,
+    data BLOB NOT NULL,
+    created_at INTEGER NOT NULL
+  );
   CREATE TABLE IF NOT EXISTS reviews (
     id INTEGER PRIMARY KEY,
     booking_id INTEGER,                        -- ya no se exige: cualquiera puede opinar
@@ -160,6 +166,9 @@ const q = {
   getPhoto: db.prepare('SELECT mime, photo FROM closings WHERE code = ?'),
   delPhoto: db.prepare('DELETE FROM closings WHERE code = ?'),
   photoCodes: db.prepare('SELECT code FROM closings'),
+  putImage: db.prepare('INSERT INTO images (id, mime, data, created_at) VALUES (?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET mime = excluded.mime, data = excluded.data, created_at = excluded.created_at'),
+  getImage: db.prepare('SELECT mime, data, created_at FROM images WHERE id = ?'),
+  delImage: db.prepare('DELETE FROM images WHERE id = ?'),
 };
 
 const parse = (row) =>
@@ -229,5 +238,8 @@ export const store = {
   savePhoto: (code, mime, buf) => q.putPhoto.run(code, mime, buf, Date.now()),
   photo: (code) => q.getPhoto.get(code) || null,
   clearPhoto: (code) => q.delPhoto.run(code),
+  saveImage: (id, mime, buf) => q.putImage.run(id, mime, buf, Date.now()),
+  image: (id) => q.getImage.get(id) || null,
+  clearImage: (id) => q.delImage.run(id),
   photoCodes: () => new Set(q.photoCodes.all().map((r) => r.code)),
 };

@@ -1346,6 +1346,91 @@ body { overflow-x: clip; }
 .recipe-read .ing li > *:last-child { margin-right: 0; }
 .recipe-read .ing li span:last-child { color: #a39b8b; white-space: nowrap; }
 @media (min-width: 720px) { .recipe-read.grid2 { align-items: flex-start; display: flex; flex-direction: row; flex-wrap: nowrap; } .recipe-read.grid2 > * { margin: 0 0 0 0; -webkit-flex: 1 1 0%; flex: 1 1 0%; min-width: 0; } .recipe-read.grid2 > *:nth-child(2n) { margin-right: 0; } .recipe-read.grid2 > *:nth-child(1) { -webkit-flex: 1 1 0%; flex: 1 1 0%; width: auto; } .recipe-read.grid2 > *:nth-child(2) { -webkit-flex: 1.4 1 0%; flex: 1.4 1 0%; width: auto; } }
+
+/* ── Promociones (carrusel bajo la portada) ── */
+.promos { margin-top: 28px; }
+.promo { position: relative; display: flex; border-radius: 18px; overflow: hidden; border: 1px solid rgba(201, 162, 75, 0.22); background: #110f0c; flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+.promo > * { margin: 0 0 0 0; width: auto; -webkit-flex: 0 0 auto; flex: 0 0 auto; }
+.promo > *:last-child { margin-bottom: 0; }
+.promo img, .promo .promo-bg { display: block; width: 100%; height: auto; object-fit: cover; }
+.promo .promo-bg { background: linear-gradient(135deg, #3a290f, #0a0908 70%); }
+.promo-body { display: flex; padding: 18px; background: linear-gradient(160deg, #15120f, #110f0c); flex-direction: column; flex-wrap: nowrap; align-items: flex-start; }
+.promo-body > * { margin: 0 0 8px 0; width: auto; -webkit-flex: 0 0 auto; flex: 0 0 auto; }
+.promo-body > *:last-child { margin-bottom: 0; }
+.promo-off { padding: 4px 14px; border-radius: 999px; background: linear-gradient(135deg, #e8c872, #c9a24b 55%, #a67c2a); color: #15110a; font-weight: 600; font-size: 0.85rem; }
+.promo-body h3 { font-size: 24.8px; line-height: 1.1; color: #fff; }
+@media (min-width: 414px) {
+ .promo-body h3 { font-size: 6vw; } }
+@media (min-width: 614px) {
+ .promo-body h3 { font-size: 36.8px; } }
+.promo-body p { color: #eadfc6; font-size: 0.98rem; line-height: 1.45; max-width: 48ch; }
+.promo-body small { color: #e8c872; font-size: 0.85rem; }
+@media (min-width: 760px) {
+  .promo img, .promo .promo-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+  .promo { min-height: 380px; align-items: end; }
+  .promo::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(10, 9, 8, 0.94) 0%, rgba(10, 9, 8, 0.6) 38%, rgba(10, 9, 8, 0) 68%); }
+  .promo-body { position: relative; z-index: 1; padding: 32px 44px; background: none; }
+}
+
+/* ── Chat flotante con el chef ── */
+.chat { position: fixed; right: 14px; bottom: calc(14px + 0px); z-index: 60; }
+.chat-fab { display: flex; align-items: center; padding: 5px 18px 5px 5px; border-radius: 999px; border: 1px solid #c9a24b; background: rgba(17, 15, 12, 0.95); color: #efe7d6; font: 500 0.92rem 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; cursor: pointer; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55); }
+.chat-fab > * { margin-right: 10px; }
+.chat-fab > *:last-child { margin-right: 0; }
+.chat-fab img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #e8c872; }
+.chat-panel { position: fixed; left: 0; right: 0; bottom: 0; height: 560px; display: flex; flex-direction: column; background: #110f0c; border: 1px solid rgba(201, 162, 75, 0.22); border-radius: 18px 18px 0 0; box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.6); }
+.chat-panel header { display: flex; align-items: center; padding: 10px 6px 10px 14px; border-bottom: 1px solid rgba(201, 162, 75, 0.22); }
+.chat-panel header > * { margin-right: 12px; }
+.chat-panel header > *:last-child { margin-right: 0; }
+.chat-panel header img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #e8c872; }
+.chat-x { margin-left: auto; width: 48px; height: 48px; font-size: 1.8rem; line-height: 1; background: none; border: 0; color: #efe7d6; cursor: pointer; }
+.chat-log { -webkit-flex: 1; flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; }
+.chat-log > * { margin-bottom: 10px; }
+.chat-log > *:last-child { margin-bottom: 0; }
+.msg { max-width: 88%; margin: 0; padding: 10px 14px; border-radius: 14px; font-size: 0.96rem; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg.bot { align-self: flex-start; background: #15120f; border: 1px solid rgba(201, 162, 75, 0.22); }
+.msg.me { align-self: flex-end; background: linear-gradient(135deg, #e8c872, #c9a24b 55%, #a67c2a); color: #15110a; }
+.msg.typing { display: flex; }
+.msg.typing > * { margin-right: 5px; }
+.msg.typing > *:last-child { margin-right: 0; }
+.msg.typing i { width: 7px; height: 7px; border-radius: 50%; background: #c9a24b; animation: chat-dot 1s infinite ease-in-out; }
+.msg.typing i:nth-child(2) { animation-delay: 0.15s; }
+.msg.typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes chat-dot { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+.chat-panel form { display: flex; padding: 10px 12px; border-top: 1px solid rgba(201, 162, 75, 0.22); }
+.chat-panel form > * { margin-right: 8px; }
+.chat-panel form > *:last-child { margin-right: 0; }
+.chat-panel input { -webkit-flex: 1; flex: 1; min-width: 0; min-height: 46px; padding: 0 14px; font: inherit; font-size: 16px; color: #efe7d6; background: #0a0908; border: 1px solid rgba(201, 162, 75, 0.22); border-radius: 999px; }
+.chat-panel small { display: block; padding: 0 14px calc(10px + 0px); color: #a39b8b; font-size: 0.74rem; }
+@media (min-width: 560px) { .chat-panel { left: auto; right: 18px; bottom: 18px; width: 380px; height: 540px; border-radius: 18px; } }
+
+/* ── Panel: volver a la web, promociones y recetas con IA ── */
+.admin-actions { display: flex; flex-wrap: wrap; }
+.admin-actions > * { margin: 0 8px 8px 0; }
+.admin-login .btn { width: 100%; }
+.admin .actions { display: flex; flex-wrap: wrap; }
+.admin .actions > * { margin: 0 10px 10px 0; }
+.admin select { width: 100%; min-height: 46px; padding: 0 12px; font: inherit; color: #efe7d6; background: #0a0908; border: 1px solid rgba(201, 162, 75, 0.22); border-radius: 10px; }
+.idea-chips { display: flex; flex-wrap: wrap; }
+.idea-chips > * { margin: 0 8px 8px 0; }
+.idea-chips .btn[aria-pressed='true'] { background: linear-gradient(135deg, #e8c872, #c9a24b 55%, #a67c2a); color: #15110a; border-color: transparent; }
+.promo-row { display: flex; align-items: flex-start; flex-direction: row; flex-wrap: nowrap; }
+.promo-row > * { margin: 0 14px 0 0; -webkit-flex: 1 1 0%; flex: 1 1 0%; min-width: 0; }
+.promo-row > *:nth-child(2n) { margin-right: 0; }
+.promo-row > *:nth-child(1) { -webkit-flex: 0 0 auto; flex: 0 0 auto; width: 104px; }
+.promo-row > *:nth-child(2) { -webkit-flex: 1 1 0%; flex: 1 1 0%; width: auto; }
+.promo-row > img, .promo-row > .promo-bg { width: 104px; height: 70px; object-fit: cover; border-radius: 10px; display: block; }
+.promo-row > div { display: flex; min-width: 0; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; }
+.promo-row > div > * { margin: 0 0 6px 0; width: auto; -webkit-flex: 0 0 auto; flex: 0 0 auto; }
+.promo-row > div > *:last-child { margin-bottom: 0; }
+.ing-edit li { display: flex; align-items: center; flex-direction: row; flex-wrap: nowrap; }
+.ing-edit li > * { margin: 0 10px 0 0; -webkit-flex: 1 1 0%; flex: 1 1 0%; min-width: 0; }
+.ing-edit li > *:nth-child(3n) { margin-right: 0; }
+.ing-edit li > *:nth-child(1) { -webkit-flex: 1 1 0%; flex: 1 1 0%; width: auto; }
+.ing-edit li > *:nth-child(2) { -webkit-flex: 0 0 auto; flex: 0 0 auto; width: auto; }
+.ing-edit li > *:nth-child(3) { -webkit-flex: 0 0 auto; flex: 0 0 auto; width: auto; }
+.ing-edit input { width: 84px; min-height: 40px; }
+.ai-notes { margin: 0; padding-left: 18px; color: #a39b8b; }
 .photo > img, .photo > .ph, .rc .photo > img, .rc .photo > .ph, .feature .photo > img, .feature .photo > .ph, .car .dish-card .photo > img, .car .dish-card .photo > .ph, .car.on .dish-card .photo > img, .car.on .dish-card .photo > .ph { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-photo img, .aboutme-fig img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
 
@@ -1365,6 +1450,24 @@ body { overflow-x: clip; }
 .ft-links > a, .ft-links > *:nth-child(n) { width: 130px; margin: 0 20px 12px; }
 @media (min-width: 900px) { .ft-grid > .ft-links { width: 520px; } .ft-links > a, .ft-links > *:nth-child(n) { width: 150px; } }
 .ft-admin svg, .btn svg { margin-right: 8px; }
+
+/* ── iPad viejo: botones del carrusel, opiniones y promociones ── */
+.car-ctl { -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
+.car-ctl > * { margin: 0 12px; }
+.car-btn { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; width: 52px; height: 52px; padding: 0; -webkit-appearance: none; appearance: none; border-radius: 50%; border: 1px solid #c9a24b; background: rgba(201,162,75,.1); color: #e8c872; -webkit-flex: none; flex: none; }
+.car-btn svg { display: block; width: 24px; height: 24px; -webkit-flex: none; flex: none; fill: none; stroke: #e8c872; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.car-dots { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+.car-dots i { display: block; margin: 0 5px; }
+.rv-box { display: block; position: relative; padding: 6px 22px; -webkit-flex: none; flex: none; height: auto; overflow: visible; }
+.rv-inner { display: block; position: static; padding: 0; height: auto; }
+.rv-list { display: block; overflow: visible; }
+.rv-box .car { display: block; -webkit-flex: none; flex: none; height: auto; overflow: hidden; }
+.rv-box .rv-cta { display: -webkit-inline-flex; display: inline-flex; margin: 14px auto 20px; }
+.rv-inner { text-align: center; }
+.rv-list li, .rv-box .rc.review { text-align: left; }
+.promo { overflow: hidden; }
+.promo-bg { min-height: 200px; }
+.promo-body { -webkit-box-sizing: border-box; box-sizing: border-box; }
 
 html{-webkit-text-size-adjust:100%}
 a,button{touch-action:manipulation}

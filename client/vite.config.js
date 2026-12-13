@@ -22,7 +22,7 @@ export default defineConfig({
         globIgnores: ['dishes/**', 'ipad/**'],
         runtimeCaching: [{
           urlPattern: ({ url }) => url.pathname.startsWith('/dishes/'),
-          handler: 'CacheFirst',
+          handler: 'StaleWhileRevalidate',
           options: { cacheName: 'dishes', expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 30 } },
         }],
       },

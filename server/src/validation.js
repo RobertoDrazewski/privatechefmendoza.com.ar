@@ -47,6 +47,7 @@ export const quoteSchema = z.object({
   zone: z.string().max(40),
   email: z.string().trim().toLowerCase().max(120).optional().default(''),
   referral,
+  date: isoDate.optional(),
 });
 
 export const bookingSchema = quoteSchema.omit({ email: true }).extend({

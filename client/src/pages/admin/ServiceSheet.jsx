@@ -59,7 +59,7 @@ function Recipes({ b, catalog, info }) {
     <div className="stack">
       {dishes.map(({ id, course, key, n, dish }) => {
         const f = info?.[id];
-        const alg = dishAllergens(dish.i);
+        const alg = dishAllergens(dish.i, dish.a);
         return (
           <details className="sheet-dish" key={id}>
             <summary>

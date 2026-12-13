@@ -21,10 +21,19 @@ app.use(helmet({
 }));
 app.use('/api/admin/supplier', express.json({ limit: '8mb' }));
 app.use('/api/admin/photo', express.json({ limit: '4mb' }));
+app.use(['/api/admin/ai', '/api/admin/promos'], express.json({ limit: '7mb' }));
 app.use(express.json({ limit: '50kb' }));
 app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, limit: 300, standardHeaders: true, legacyHeaders: false }));
 app.use('/api', api);
 app.use('/api', (_req, res) => res.status(404).json({ error: 'not_found' }));
+
+// Fotos de platos subidas desde el panel: tienen prioridad sobre las del repositorio.
+app.get('/dishes/:file', (req, res, next) => {
+  const m = /^([a-z]{3}-[a-z]+-[a-z]+)\.jpg$/.exec(req.params.file);
+  const row = m && store.image(`dish-${m[1]}`);
+  if (!row) return next();
+  res.set('Content-Type', row.mime).set('Cache-Control', 'no-cache').send(Buffer.from(row.data));
+});
 
 // En producción el mismo servidor entrega el front compilado.
 if (existsSync(env.clientDist)) {

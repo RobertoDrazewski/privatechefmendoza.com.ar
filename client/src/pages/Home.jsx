@@ -1,4 +1,5 @@
 import Hero from '../components/home/Hero.jsx';
+import Promos from '../components/home/Promos.jsx';
 import About from '../components/home/About.jsx';
 import Menus from '../components/home/Menus.jsx';
 import Italian from '../components/home/Italian.jsx';
@@ -14,6 +15,7 @@ export default function Home() {
   return (
     <main>
       <Hero />
+      <Promos />
       <About />
       <Menus />
       <Italian />

@@ -10,6 +10,7 @@ import Recipes from './admin/Recipes.jsx';
 import Supplies from './admin/Supplies.jsx';
 import Reviews from './admin/Reviews.jsx';
 import CalendarSync from './admin/CalendarSync.jsx';
+import Promos from './admin/Promos.jsx';
 
 const TABS = [
   ['bookings', 'Reservas', Bookings],
@@ -20,6 +21,7 @@ const TABS = [
   ['recipes', 'Recetas', Recipes],
   ['supplies', 'Insumos', Supplies],
   ['prices', 'Tarifas', Prices],
+  ['promos', 'Promociones', Promos],
   ['reviews', 'Reseñas', Reviews],
 ];
 
@@ -42,6 +44,7 @@ function Login({ onOk }) {
         </label>
         {error && <p className="err">Clave incorrecta.</p>}
         <button className="btn gold" disabled={!value}>Entrar</button>
+        <a className="btn" href="/">Volver a la web</a>
       </form>
     </main>
   );
@@ -65,7 +68,10 @@ export default function Admin() {
     <main className="wrap admin">
       <header className="admin-top">
         <div><p className="kicker">Panel de control</p><h2>{BRAND}</h2></div>
-        <button className="btn sm" onClick={() => { token.clear(); setAuthed(false); }}>Salir</button>
+        <div className="admin-actions">
+          <a className="btn sm" href="/">Volver a la web</a>
+          <button className="btn sm" onClick={() => { token.clear(); window.location.assign('/'); }}>Salir</button>
+        </div>
       </header>
       <nav className="admin-nav" aria-label="Secciones">
         {TABS.map(([k, label]) => <button key={k} aria-pressed={tab === k} onClick={() => setTab(k)}>{label}</button>)}

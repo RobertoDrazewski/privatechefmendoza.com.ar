@@ -10,6 +10,7 @@ import Recipes from '../pages/admin/Recipes.jsx';
 import Supplies from '../pages/admin/Supplies.jsx';
 import Reviews from '../pages/admin/Reviews.jsx';
 import CalendarSync from '../pages/admin/CalendarSync.jsx';
+import Promos from '../pages/admin/Promos.jsx';
 
 // Mismas secciones, en el mismo orden que el panel de la web.
 const TABS = [
@@ -21,6 +22,7 @@ const TABS = [
   ['recipes', 'Recetas', Recipes],
   ['supplies', 'Insumos', Supplies],
   ['prices', 'Tarifas', Prices],
+  ['promos', 'Promociones', Promos],
   ['reviews', 'Reseñas', Reviews],
 ];
 
@@ -43,6 +45,7 @@ function Login({ onOk }) {
         </label>
         {error && <p className="err">Clave incorrecta.</p>}
         <button className="btn gold" disabled={!value}>Entrar</button>
+        <a className="btn login-site" href="/ipad/home/index.html">Volver a la web</a>
       </form>
     </main>
   );
@@ -93,7 +96,7 @@ export default function IpadAdmin() {
         <nav className="side-nav" aria-label="Secciones">
           {TABS.map(([k, label]) => <button key={k} aria-pressed={found[0] === k} onClick={() => go(k)}>{label}</button>)}
         </nav>
-        <button className="btn sm side-out" onClick={() => { token.clear(); setAuthed(false); }}>Salir</button>
+        <button className="btn sm side-out" onClick={() => { token.clear(); window.location.assign('/ipad/home/index.html'); }}>Salir</button>
       </aside>
       <main className="main admin">
         <h1 className="page-title">{found[1]}</h1>

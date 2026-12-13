@@ -102,6 +102,7 @@ export default {
   'rv.text': 'Your review', 'rv.name': 'Name to display', 'rv.send': 'Publish review', 'rv.thanks': 'Thank you very much. Your review has been published.',
 
   'err.slot_taken': 'That date has just been booked. Please choose another day.', 'err.date': 'The date is not valid.', 'err.season': 'The date does not fall within the season of your menu.',
+  'promo.label': 'Promotions', 'promo.off': '{pct}% off', 'promo.dates': 'Services from {a} to {b}', 'promo.cta': 'Book with discount', 'pay.discount.promo': 'Promotion', 'chat.title': 'Chat with the chef', 'chat.close': 'Close', 'chat.hello': 'Hello, I’m the chef’s virtual assistant. How can I help with your menu or booking?', 'chat.ph': 'Type your question…', 'chat.send': 'Send', 'chat.err': 'I couldn’t answer just now. Please try again or message us on WhatsApp.', 'chat.note': 'Virtual assistant. Availability and prices are confirmed when booking.',
   'car.prev': 'Previous', 'car.next': 'Next',
   'err.captcha': 'We could not verify that you are not a robot. Please try again.',
   'err.generic': 'We were unable to complete the operation. Please try again.', 'err.not_client': 'We could not find a paid service with that code and email address.',

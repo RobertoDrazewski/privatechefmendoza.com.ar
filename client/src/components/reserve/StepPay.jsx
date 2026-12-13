@@ -16,9 +16,9 @@ export default function StepPay({ b, config, goTo }) {
 
   useEffect(() => {
     let live = true;
-    api.quote(selection, s.zone, s.client.email.trim(), s.client.referral.trim()).then((r) => live && setQ(r)).catch(() => live && setError('generic'));
+    api.quote(selection, s.zone, s.client.email.trim(), s.client.referral.trim(), s.date).then((r) => live && setQ(r)).catch(() => live && setError('generic'));
     return () => { live = false; };
-  }, [selection, s.zone, s.client.email, s.client.referral]);
+  }, [selection, s.zone, s.client.email, s.client.referral, s.date]);
 
   const money = (n) => new Intl.NumberFormat(lang === 'es' ? 'es-AR' : lang, { style: 'currency', currency: q.currency, maximumFractionDigits: 0 }).format(n);
   const zone = config.zones.find((z) => z.id === s.zone)?.name;
@@ -63,7 +63,7 @@ export default function StepPay({ b, config, goTo }) {
             {q.kids > 0 && <div><dt>{t('pay.kids')}</dt><dd>{money(q.kids)}</dd></div>}
             {q.wines > 0 && <div><dt>{t('pay.wines')}</dt><dd>{money(q.wines)}</dd></div>}
             {q.beers > 0 && <div><dt>{t('pay.beers')}</dt><dd>{money(q.beers)}</dd></div>}
-            {q.discount > 0 && <div><dt>{t(`pay.discount.${q.discountReason}`)}</dt><dd>− {money(q.discount)}</dd></div>}
+            {q.discount > 0 && <div><dt>{q.discountReason === 'promo' && q.promoTitle ? `${t('pay.discount.promo')} · ${q.promoTitle[{ es: 0, en: 1, it: 2 }[lang] ?? 0]}` : t(`pay.discount.${q.discountReason}`)}</dt><dd>− {money(q.discount)}</dd></div>}
             <div><dt>{t('pay.travel')}</dt><dd>{money(q.travel)}</dd></div>
             <div className="total"><dt>{t('pay.total')}</dt><dd>{money(q.total)}</dd></div>
             {inUsd && <div className="total"><dt>{t('pay.usd.total')}</dt><dd>{usdMoney(usd.total)}</dd></div>}

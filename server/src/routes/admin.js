@@ -19,6 +19,8 @@ import { notifyPaid, sendServiceClosing } from '../services/mailer.js';
 import { usdRate } from '../services/fx.js';
 import { syncExternal } from '../services/calendarSync.js';
 import { pushToGoogle } from '../services/googleCalendar.js';
+import adminAi from './adminAi.js';
+import { ALLERGEN_KEYS } from '../../../shared/allergens.js';
 
 // Cada vez que cambia un bloqueo se avisa enseguida al calendario de Google (y de ahí a Airbnb), sin esperar los 15 minutos.
 const notify = () => { pushToGoogle().catch(() => {}); };
@@ -35,6 +37,7 @@ router.use((req, res, next) => {
   next();
 });
 
+router.use(adminAi);
 const ok = (res) => res.json({ ok: true });
 const block = z.object({ date: isoDate, slot: z.literal('all').default('all') });
 const received = (b) => (b.status === 'paid' || b.status === 'done' ? b.quote.total : 0);
@@ -234,7 +237,7 @@ router.delete('/pricing', (_req, res) => { store.delSetting('pricing'); res.json
 
 // ── Menús e ingredientes ──────────────────────────────
 const names = z.tuple([z.string().trim().min(1).max(160), z.string().trim().min(1).max(160), z.string().trim().min(1).max(160)]);
-const dish = z.object({ n: names, i: z.array(z.tuple([z.string(), z.number().positive().max(5000)])).max(30) });
+const dish = z.object({ n: names, i: z.array(z.tuple([z.string(), z.number().positive().max(5000)])).max(30), a: z.array(z.enum(ALLERGEN_KEYS)).max(14).optional() });
 const shape = (keys) => z.object(Object.fromEntries(keys.map((k) => [k, dish])));
 const catalogSchema = z.object({
   menus: z.object(Object.fromEntries(SEASONS.map((s) => [s, z.object({ ent: shape(LINES), main: shape(LINES), pos: shape(DESSERTS) })]))),
