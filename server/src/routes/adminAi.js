@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
@@ -9,6 +10,7 @@ import { chatJson, makeImage, aiEnabled } from '../services/openai.js';
 import { getPromos, savePromos } from '../services/promos.js';
 import { getBase, getCosts, getInfo } from '../catalog.js';
 import { DEFAULT_CATALOG } from '../../../shared/catalog.js';
+import { GROUPS, brief } from '../../../shared/promoScene.js';
 import { DEFAULT_DISHINFO, mergeInfo } from '../../../shared/dishinfo.js';
 import { KCAL, dishKcal } from '../../../shared/nutrition.js';
 import { dishAllergens } from '../../../shared/dishAllergens.js';
@@ -78,29 +80,43 @@ router.post('/promos/copy', wrap(async (req, res) => {
 - title: máximo 7 palabras, gracioso y con gancho, sin mencionar precios; incluí el descuento solo si queda natural.
 - sub: máximo 16 palabras: condición clara (fechas, que se reserva desde la web del chef) con un guiño de humor.
 - Los tres idiomas deben sonar naturales (es-AR, en, it), no traducción literal.
-- scene: descripción en INGLÉS (60-110 palabras) de la foto publicitaria: el chef (siempre con su chaqueta de cocinero negra; solo un pequeño detalle de la ocasión, p. ej. una escarapela) cocinando para los invitados, que sí van disfrazados o vestidos para la ocasión; mesa con platos apetitosos de la cocina argentina/italiana; escena graciosa y creíble en Mendoza. Sin texto, letras ni carteles en la imagen. ${SEASON_NOW}`,
+- scene: descripción en INGLÉS (40-80 palabras) SOLO del motivo de la promoción: qué ocasión se celebra, cómo van vestidos o disfrazados los invitados y el gesto gracioso o la situación. NO describas el lugar ni el plato (eso se elige aparte). El chef va con su chaqueta negra lisa: nunca pines, escarapelas, banderas ni insignias, salvo que la ocasión sea una fiesta patria argentina. Escena creíble, de alto nivel y exclusiva. Sin texto, letras ni carteles en la imagen. ${SEASON_NOW}`,
     `Idea: ${idea}\nDescuento: ${pct}% en el honorario\nServicios del ${from} al ${to}`);
   const t = z.object({ title: trio, sub: trio, scene: z.string().min(20).max(1500) }).safeParse(out);
   if (!t.success) return res.status(502).json({ error: 'ai_format' });
   res.json(t.data);
 }));
 
-const STYLE = `Real commercial advertising photograph, shot on a full-frame camera with an 85mm lens at f/2.8, for a premium private-chef service in Mendoza, Argentina. It must look like an actual marketing photo taken by a top food-and-lifestyle photographer, not an illustration or an AI render: natural skin with pores and imperfections, real fabric and metal textures, believable lighting and shadows, warm natural golden-hour light, appetizing real dishes with steam and glossy sauces, warm colour grade, a playful 1990s Argentine beer-commercial mood. The image must make people want to book this service.
-COMPOSITION (critical, the photo will be cropped into a very wide banner): wide medium shot with generous empty space above the heads; the chef's whole head (top of the bald head included, never cut off) and every guest's whole head must sit inside the central horizontal band of the frame, roughly between 30% and 65% of its height, with nothing important in the top 25% or the bottom 25%. The chef is clearly the hero, near the centre, facing the camera or in a three-quarter view, his face fully visible and sharp. Keep the bottom fifth calm and dark.
-CHEF: the man in the reference photos; keep his face, bald head, black-rimmed glasses, full dark beard, tattooed forearms and build exactly; he ALWAYS wears a black double-breasted chef jacket (only a small occasion detail may be added to it).
-REALISM RULES, no exceptions: every object is a real, correctly built object. A frying pan or pot has exactly ONE handle (or two symmetrical side handles only on a casserole), never duplicated or fused; cutlery, glasses, plates and bottles are normal, complete and physically plausible; each person has exactly two arms, two hands and five fingers per hand, natural proportions, no merged or extra limbs; no floating or melted objects. Absolutely no text, letters, numbers, logos, watermarks or signs anywhere in the image.`;
+const STYLE = `Real commercial advertising photograph, shot on a full-frame camera with an 85mm lens at f/2.0-2.8, for an exclusive private-chef service in Mendoza, Argentina, whose clients are wealthy families in luxury residences. It must look like a genuine campaign photo by a top food-and-lifestyle photographer, never an illustration, 3D render or stock-looking AI image: natural skin with pores, real fabric, metal and wood textures, believable light and shadows, subtle film grain, shallow depth of field with creamy bokeh, rich but natural colour grade, appetizing real dishes with steam and glossy sauces. It must convey exclusivity, professionalism and the chef's warm, confident personality, and make people want to book. Every image is a unique, new composition: never reuse the same background, props or table layout between images.
+CHEF: the man in the reference photos; keep his face, glasses, full dark beard, tattooed forearms and build exactly. Follow the chef wardrobe notes in the direction below.
+REALISM RULES, no exceptions: every object is a real, correctly built object. A frying pan or pot has exactly ONE handle (or two symmetrical side handles only on a casserole), never duplicated or fused; cutlery, glasses, plates and bottles are normal, complete and physically plausible; each person has exactly two arms, two hands and five fingers per hand, natural proportions, no merged or extra limbs; no floating or melted objects; no duplicated faces. Absolutely no text, letters, numbers, logos, watermarks or signs anywhere in the image.`;
 
-const refs = () => {
+const composition = (hands) => (hands
+  ? 'COMPOSITION: the photo will be cropped into a very wide banner. Wide framing with the hands and food in the central horizontal band (30% to 70% of the height), generous calm space around, nothing important in the top 20% or bottom 20%.'
+  : 'COMPOSITION (critical, the photo will be cropped into a very wide banner): wide medium shot with generous empty space above the heads; the chef\'s whole head with his hat, and every guest\'s whole head, must sit inside the central horizontal band of the frame, roughly between 30% and 65% of its height, with nothing important in the top 25% or the bottom 25%. The chef is the hero, near the centre, facing the camera or in three-quarter view, his face fully visible and sharp. Keep the bottom fifth calm and dark.');
+
+const assets = (f) => fileURLToPath(new URL(`../../assets/${f}`, import.meta.url));
+
+const refs = (hat) => {
   const dir = [env.clientDist, join(env.clientDist, '../public')].find((d) => existsSync(join(d, 'chef.jpg')));
-  return dir ? ['chef.jpg', 'about/chef-cocina.jpg'].map((f) => join(dir, f)).filter(existsSync) : [];
+  const photos = dir ? ['chef.jpg', 'about/chef-sombrero.jpg', 'about/chef-cocina.jpg'].map((f) => join(dir, f)).filter(existsSync) : [];
+  return hat ? [...photos, assets('logo-512.png')].filter(existsSync) : photos;
 };
 
 router.post('/promos/:id/image', wrap(async (req, res) => {
-  const { scene } = z.object({ scene: z.string().trim().min(20).max(1500) }).parse(req.body);
+  const optIds = Object.fromEntries(GROUPS.map((g) => [g.key, z.string().max(20).default('auto')]));
+  const { scene, opts, hat, patriot } = z.object({
+    scene: z.string().trim().min(20).max(1500),
+    opts: z.object(optIds).partial().default({}),
+    hat: z.boolean().default(true),
+    patriot: z.boolean().default(false),
+  }).parse(req.body);
   const list = getPromos();
   const p = list.find((x) => x.id === req.params.id);
   if (!p) return res.status(404).json({ error: 'not_found' });
-  const buf = await makeImage(`${STYLE}\n\nScene: ${scene}`, refs());
+  const d = brief(opts, { hat, patriot });
+  const prompt = `${STYLE}\n\n${composition(d.hands)}\n\nDIRECTION (it overrides any conflicting detail of the story below):\n${d.text}\n\nStory of the promotion (occasion, costumes, humour only): ${scene}`;
+  const buf = await makeImage(prompt, refs(hat && !d.hands), 'high');
   store.saveImage(`promo-${p.id}`, 'image/jpeg', buf);
   p.image = String(Date.now());
   savePromos(list);

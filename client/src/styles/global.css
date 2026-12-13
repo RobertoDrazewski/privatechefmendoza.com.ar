@@ -981,3 +981,18 @@ body { overflow-x: clip; }
 .progress-track { height: 12px; border-radius: 999px; background: rgba(201, 162, 75, 0.14); overflow: hidden; }
 .progress-track i { display: block; height: 100%; border-radius: 999px; background: var(--gold-grad); transition: width 0.3s linear; }
 .progress small { color: var(--mute); }
+
+/* Dirección de foto en promociones */
+.photo-dir { display: grid; gap: 14px; margin: 14px 0; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.dir-row { display: grid; gap: 6px; }
+.dir-name { font-size: 0.86rem; color: var(--gold); font-weight: 500; }
+.photo-dir .chip { min-height: 40px; cursor: pointer; }
+.photo-dir .field.inline input { width: auto; }
+
+/* Idiomas en el menú móvil: cuadrícula a todo el ancho, sin recortes */
+.mobile-menu .lang.in-menu.lang-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; justify-self: stretch; overflow: visible; border: 0; border-radius: 0; margin: 18px 0 0; padding: 0; }
+.mobile-menu .lang-grid a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; font: 500 1rem var(--sans); font-style: normal; letter-spacing: 0; white-space: nowrap; overflow: visible; text-align: center; }
+.mobile-menu .lang-grid a[aria-current] { border-color: var(--gold-hi); background: rgba(201, 162, 75, 0.14); color: var(--gold-hi); }
+/* Con el menú móvil abierto, el chat no tapa los idiomas */
+body:has(.mobile-menu:not([hidden])) .chat { display: none; }
+.mobile-menu { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }

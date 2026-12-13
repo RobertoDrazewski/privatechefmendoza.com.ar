@@ -40,7 +40,7 @@ export async function chatJson(system, user, image) {
 }
 
 /** Genera un banner tomando como referencia las fotos del chef. Devuelve un Buffer JPEG. */
-export async function makeImage(prompt, refFiles) {
+export async function makeImage(prompt, refFiles, quality) {
   const refs = [];
   for (const f of refFiles) { try { refs.push(await readFile(f)); } catch { /* foto ausente */ } }
   const attempt = async (full) => {
@@ -48,11 +48,11 @@ export async function makeImage(prompt, refFiles) {
     fd.set('model', IMAGE_MODEL());
     fd.set('prompt', prompt);
     fd.set('size', '1536x1024');
-    if (full) { fd.set('quality', IMAGE_QUALITY()); fd.set('output_format', 'jpeg'); fd.set('output_compression', '85'); }
+    if (full) { fd.set('quality', quality || IMAGE_QUALITY()); fd.set('output_format', 'jpeg'); fd.set('output_compression', '85'); }
     refs.forEach((b, i) => fd.append('image[]', new Blob([b], { type: 'image/jpeg' }), `ref${i}.jpg`));
     return post(refs.length ? '/images/edits' : '/images/generations', refs.length ? { body: fd } : {
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: IMAGE_MODEL(), prompt, size: '1536x1024', ...(full ? { quality: IMAGE_QUALITY(), output_format: 'jpeg', output_compression: 85 } : {}) }),
+      body: JSON.stringify({ model: IMAGE_MODEL(), prompt, size: '1536x1024', ...(full ? { quality: quality || IMAGE_QUALITY(), output_format: 'jpeg', output_compression: 85 } : {}) }),
     }, 240_000);
   };
   let data;

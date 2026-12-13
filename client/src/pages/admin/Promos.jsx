@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { admin, shrinkImage } from '../../lib/adminApi.js';
 import Progress from './Progress.jsx';
+import { GROUPS, DEFAULTS } from '@shared/promoScene.js';
 import { SaveNote, useSave } from './hooks.jsx';
 
 const LANGS = ['Español', 'English', 'Italiano'];
@@ -37,7 +38,8 @@ const IDEAS = [
   ['Feriado largo', () => nextOn(3, 24, 3), 'Feriado largo: amigos reunidos en una casa de campo en Mendoza y el chef cocinando para todos mientras ellos descansan.'],
 ];
 
-const blank = (idea = '', dates) => ({ id: `p${Date.now().toString(36)}`, active: false, title: ['', '', ''], sub: ['', '', ''], pct: 20, from: (dates || nextOn(1, 1))[0], to: (dates || nextOn(1, 1))[1], image: null, idea, scene: '' });
+const PATRIA = /patri|mayo|julio/i;
+const blank = (idea = '', dates, name = '') => ({ opts: { ...DEFAULTS }, hat: true, patriot: PATRIA.test(name), id: `p${Date.now().toString(36)}`, active: false, title: ['', '', ''], sub: ['', '', ''], pct: 20, from: (dates || nextOn(1, 1))[0], to: (dates || nextOn(1, 1))[1], image: null, idea, scene: '' });
 
 export default function Promos() {
   const [list, setList] = useState(null);
@@ -52,10 +54,11 @@ export default function Promos() {
   useEffect(() => { load(); }, []);
   if (!list) return null;
 
-  const clean = (p) => { const { idea, scene, ...rest } = p; return rest; }; // eslint-disable-line no-unused-vars
+  const clean = (p) => { const { idea, scene, opts, hat, patriot, ...rest } = p; return rest; }; // eslint-disable-line no-unused-vars
   const persist = async (next) => { await admin.savePromos(next.map(clean)); setList(next.map(clean)); };
   const upsert = (p) => (list.some((x) => x.id === p.id) ? list.map((x) => (x.id === p.id ? clean(p) : x)) : [...list, clean(p)]);
   const set = (patch) => setDraft((d) => ({ ...d, ...patch }));
+  const setOpt = (k, v) => setDraft((d) => ({ ...d, opts: { ...d.opts, [k]: v } }));
   const setAt = (k, i, v) => setDraft((d) => ({ ...d, [k]: d[k].map((x, j) => (j === i ? v : x)) }));
   const err = (e) => setMsg(e.message === 'ai_off' ? 'La IA no está activada: falta cargar OPENAI_API_KEY en el servidor.' : e.message === 'ai_error' ? 'OpenAI rechazó el pedido. Revisá la clave y el saldo de la cuenta.' : e.message === 'rate' ? 'Muchas solicitudes seguidas. Esperá un rato.' : 'No se pudo completar. Revisá los datos.');
 
@@ -70,7 +73,7 @@ export default function Promos() {
     setBusy('img'); setMsg('');
     try {
       await persist(upsert(draft));
-      const r = await admin.promoImage(draft.id, draft.scene);
+      const r = await admin.promoImage(draft.id, { scene: draft.scene, opts: draft.opts || DEFAULTS, hat: draft.hat !== false, patriot: !!draft.patriot });
       set({ image: r.image });
       setList((l) => l.map((x) => (x.id === draft.id ? { ...x, image: r.image } : x)));
     } catch (e) { err(e); } finally { setBusy(''); }
@@ -120,7 +123,22 @@ export default function Promos() {
         <div className="card">
           <label className="field"><span>Escena de la imagen (en inglés)</span>
             <textarea style={{ minHeight: 110 }} value={draft.scene} onChange={(e) => set({ scene: e.target.value })} placeholder="La IA la propone al crear los textos; podés ajustarla." /></label>
-          <p className="mute">La imagen sale con calidad de foto gastronómica, tomando tus fotos de la web como referencia, y siempre sin letras: el texto va aparte, en el idioma del visitante. Cada imagen se cobra en tu cuenta de OpenAI.</p>
+          <div className="photo-dir">
+            <p className="label">Dirección de la foto</p>
+            {GROUPS.map((g) => (
+              <div className="dir-row" key={g.key}>
+                <span className="dir-name">{g.label}</span>
+                <div className="chips">
+                  {[['auto', 'Al azar'], ...g.values.map((v) => [v[0], v[1]])].map(([id, label]) => (
+                    <button type="button" key={id} className="chip" aria-pressed={(draft.opts?.[g.key] || 'auto') === id} onClick={() => setOpt(g.key, id)}>{label}</button>
+                  ))}
+                </div>
+              </div>
+            ))}
+            <label className="field inline"><input type="checkbox" checked={draft.hat !== false} onChange={(e) => set({ hat: e.target.checked })} /><span>Con mi sombrero negro de chef</span></label>
+            <label className="field inline"><input type="checkbox" checked={!!draft.patriot} onChange={(e) => set({ patriot: e.target.checked })} /><span>Fiesta patria (escarapela y banderas)</span></label>
+          </div>
+          <p className="mute">La imagen sale con calidad de foto gastronómica, tomando tus fotos de la web como referencia, y siempre sin letras: el texto va aparte, en el idioma del visitante. Cada imagen se cobra en tu cuenta de OpenAI (calidad alta: cuesta algo más que antes).</p>
           <div className="actions">
             <button className="btn gold" disabled={!ai || busy || (draft.scene || '').trim().length < 20} onClick={image}>{busy === 'img' ? 'Generando…' : draft.image ? 'Generar otra imagen' : 'Generar imagen con IA'}</button>
             <label className="btn">Sacar foto<input type="file" accept="image/*" capture="environment" hidden onChange={(e) => { upload(e.target.files[0]); e.target.value = ''; }} /></label>
@@ -150,7 +168,7 @@ export default function Promos() {
       <div className="row-between"><h3>Promociones</h3><button className="btn gold sm" onClick={() => setDraft(blank())}>Nueva promoción</button></div>
       <div className="card">
         <p className="label">Ideas listas (fechas y texto de partida)</p>
-        <div className="idea-chips">{IDEAS.map(([name, dates, idea]) => <button key={name} className="btn sm" onClick={() => setDraft(blank(idea, dates()))}>{name}</button>)}</div>
+        <div className="idea-chips">{IDEAS.map(([name, dates, idea]) => <button key={name} className="btn sm" onClick={() => setDraft(blank(idea, dates(), name))}>{name}</button>)}</div>
       </div>
       {list.length === 0 && <p className="mute">Todavía no hay promociones. Elegí una idea o creá una nueva.</p>}
       {list.map((p) => (
@@ -161,7 +179,7 @@ export default function Promos() {
             <span className="mute">{p.pct} % · {p.from} al {p.to}</span>
             <span className={`badge ${p.active ? 'paid' : ''}`}>{p.active ? 'Activa' : 'Pausada'}</span>
             <div className="actions">
-              <button className="btn sm" onClick={() => setDraft({ ...p, idea: '', scene: '' })}>Editar</button>
+              <button className="btn sm" onClick={() => setDraft({ ...p, idea: '', scene: '', opts: { ...DEFAULTS }, hat: true, patriot: false })}>Editar</button>
               <button className="btn sm" onClick={() => toggle(p)}>{p.active ? 'Pausar' : 'Activar'}</button>
               <button className="btn sm danger" onClick={() => remove(p)}>Eliminar</button>
             </div>
