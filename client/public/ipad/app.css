@@ -193,3 +193,18 @@ th, td { padding: 10px 10px 10px 0; border-bottom: 1px solid rgba(201,162,75,.12
 .sheet-dish[open] > * + * { margin-top: 10px; }
 .wine-edit > * + * { margin-top: 10px; }
 .close-photo, .dish-photo { image-orientation: from-image; }
+
+/* ── Menú que se guarda con el dedo ── */
+.menu-fab, .side-hide { font-size: 1rem; cursor: pointer; }
+.menu-fab { display: none; position: fixed; top: 12px; left: 12px; z-index: 30; min-height: 48px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(201,162,75,.5); background: #121214; color: #e8c872; -webkit-box-shadow: 0 6px 20px rgba(0,0,0,.5); box-shadow: 0 6px 20px rgba(0,0,0,.5); }
+.side-hide { display: block; width: 100%; min-height: 46px; margin-bottom: 14px; border-radius: 12px; border: 1px solid rgba(201,162,75,.3); background: none; color: #a29c8d; text-align: left; padding: 0 14px; }
+.shell.collapsed .menu-fab { display: block; }
+.shell.collapsed .side { display: none; }
+.shell.collapsed .main { margin-left: 0; max-width: none; padding-top: 76px; }
+@media (min-width: 900px) {
+  .side { -webkit-transition: -webkit-transform .2s; transition: transform .2s; }
+  .shell.collapsed .side { display: block; -webkit-transform: translateX(-110%); transform: translateX(-110%); }
+}
+
+/* Sin zoom accidental al girar el iPad ni al tocar dos veces */
+html, body, button, input, select, textarea, label, summary, a { -ms-touch-action: manipulation; touch-action: manipulation; }

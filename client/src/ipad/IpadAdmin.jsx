@@ -53,6 +53,24 @@ export default function IpadAdmin() {
   const [checking, setChecking] = useState(!!token.get());
   const [tab, setTab] = useState(() => { try { return sessionStorage.getItem('chef-ipad-tab') || 'bookings'; } catch { return 'bookings'; } });
 
+  const [menu, setMenu] = useState(() => { try { return localStorage.getItem('chef-ipad-menu') !== 'closed'; } catch { return true; } });
+  const toggle = (open) => { setMenu(open); try { localStorage.setItem('chef-ipad-menu', open ? 'open' : 'closed'); } catch { /* sin storage */ } };
+
+  // Deslizar el dedo: hacia la izquierda sobre el menú lo guarda; desde el borde izquierdo lo vuelve a sacar.
+  useEffect(() => {
+    let x0 = 0, y0 = 0, inSide = false;
+    const start = (e) => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; inSide = !!(e.target.closest && e.target.closest('.side')); };
+    const end = (e) => {
+      const t = e.changedTouches[0]; const dx = t.clientX - x0; const dy = t.clientY - y0;
+      if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      if (dx < 0 && inSide) toggle(false);
+      if (dx > 0 && x0 < 40) toggle(true);
+    };
+    document.addEventListener('touchstart', start, false);
+    document.addEventListener('touchend', end, false);
+    return () => { document.removeEventListener('touchstart', start, false); document.removeEventListener('touchend', end, false); };
+  }, []);
+
   useEffect(() => {
     document.title = `Admin · ${BRAND}`;
     if (token.get()) admin.check().then(() => setAuthed(true)).catch(() => token.clear()).finally(() => setChecking(false));
@@ -66,9 +84,11 @@ export default function IpadAdmin() {
   const found = TABS.filter(([k]) => k === tab)[0] || TABS[0];
   const Panel = found[2];
   return (
-    <div className="shell">
+    <div className={`shell${menu ? '' : ' collapsed'}`}>
+      <button className="menu-fab" onClick={() => toggle(true)} aria-label="Mostrar el menú">☰ Menú</button>
       <aside className="side">
         <div className="side-brand"><p className="kicker">Panel de control</p><h2>{BRAND}</h2></div>
+        <button className="side-hide" onClick={() => toggle(false)}>‹ Ocultar menú</button>
         <nav className="side-nav" aria-label="Secciones">
           {TABS.map(([k, label]) => <button key={k} aria-pressed={found[0] === k} onClick={() => go(k)}>{label}</button>)}
         </nav>
