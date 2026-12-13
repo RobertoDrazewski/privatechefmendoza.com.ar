@@ -15,7 +15,7 @@ export const GROUPS = [
     ['morning', 'Mañana', 'morning light, fresh and airy'],
     ['lunch', 'Almuerzo', 'a long lunch under bright midday light'],
     ['golden', 'Atardecer', 'golden hour, warm low sun, long soft shadows'],
-    ['postcarrusel', 'Asado de mañana (después del Carrusel)', 'a late-morning feast for a large group after the Vendimia parade (Carrusel): bright morning sun, a long table, an asado already on the fire, guests still in festive harvest-parade spirit, with a hint of decorated floats or grape-cluster decorations in the background', true],
+    ['postcarrusel', 'Almuerzo después del Carrusel', 'a long festive lunch for a large group right after the Vendimia parade (Carrusel): bright midday sun, a long table, an asado already on the fire, guests still in festive harvest-parade spirit, with a hint of decorated floats or grape-cluster decorations in the background', true],
     ['prefiesta', 'Cena antes de la Fiesta', 'an elegant early-evening dinner for tourists arriving for the Vendimia festival, dusk with the first stage lights glowing far away on a hillside, guests dressed up for the night, a sense of anticipation', true],
     ['dinner', 'Cena', 'an evening dinner: deep blue dusk or night sky, warm candles, pendant lamps and string lights, rich shadows'],
   ] },
