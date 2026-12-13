@@ -84,7 +84,6 @@ export default function Header() {
             {LINKS.map((k) => (
               <Link key={k} to={`/#${k}`} onClick={() => setOpen(false)}>{t(`nav.${k}`)}</Link>
             ))}
-            {langs('lang in-menu', true)}
           </nav>
         </div>
       </header>

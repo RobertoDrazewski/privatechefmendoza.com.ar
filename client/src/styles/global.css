@@ -804,7 +804,6 @@ body { overflow-x: clip; }
 .site.menu-open .menu-btn span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
 .site.menu-open .menu-btn span:nth-child(2) { opacity: 0; }
 .site.menu-open .menu-btn span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-.tools .lang:not(.in-menu) { display: none; }
 .mobile-menu { border-top: 1px solid var(--line); background: rgba(10, 10, 11, 0.97); backdrop-filter: blur(16px); max-height: calc(100svh - 70px); overflow-y: auto; }
 .mobile-menu[hidden] { display: none; }
 .site .mobile-menu .wrap { display: grid; justify-content: stretch; gap: 0; min-height: 0; padding: 6px 0 20px; }
@@ -996,3 +995,10 @@ body { overflow-x: clip; }
 /* Con el menú móvil abierto, el chat no tapa los idiomas */
 body:has(.mobile-menu:not([hidden])) .chat { display: none; }
 .mobile-menu { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+
+/* Selector de idioma siempre visible en el encabezado (también en móvil) */
+.tools { gap: 8px; }
+.tools .lang.lang-pop { display: block; }
+.tools .lang-cur { min-height: 44px; padding: 0 11px; }
+.tools .lang-list { max-height: calc(100svh - 96px); }
+@media (max-width: 420px) { .site .brand .lockup .est { display: none; } .site .brand b { font-size: 1.12rem; } .site .brand img { width: 38px; height: 38px; } }
