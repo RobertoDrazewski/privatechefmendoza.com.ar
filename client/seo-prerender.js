@@ -93,8 +93,12 @@ export default function seoPrerender() {
       const base = readFileSync(file, 'utf8');
       const put = (name, source) => { mkdirSync(dirname(join(outDir, name)), { recursive: true }); writeFileSync(join(outDir, name), source); };
       for (const l of langs.filter((x) => x !== DEFAULT_LANG)) put(`${l}/index.html`, variant(base, l, dicts[l], langs));
-      const xdef = pageUrl(langs.includes('en') ? 'en' : DEFAULT_LANG);
-      const urls = langs.map((l) => `  <url>\n    <loc>${pageUrl(l)}</loc>\n${langs.map((x) => `    <xhtml:link rel="alternate" hreflang="${hreflang(x)}" href="${pageUrl(x)}" />`).join('\n')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${xdef}" />\n    <priority>${l === 'es' || l === 'en' ? '1.0' : '0.8'}</priority>\n  </url>`).join('\n');
+      const today = new Date().toISOString().slice(0, 10);
+      const urls = [['', 'weekly', '1.0'], ['reservar', 'monthly', '0.8']].flatMap(([page, freq, prio]) => {
+        const loc = (l) => (page ? `${SITE_URL}${l === DEFAULT_LANG ? '' : `/${l}`}/${page}` : pageUrl(l));
+        const alts = `${langs.map((x) => `    <xhtml:link rel="alternate" hreflang="${hreflang(x)}" href="${loc(x)}" />`).join('\n')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${loc(langs.includes('en') ? 'en' : DEFAULT_LANG)}" />`;
+        return langs.map((l) => `  <url>\n    <loc>${loc(l)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${freq}</changefreq>\n    <priority>${l === 'es' || l === 'en' ? prio : (Number(prio) - 0.2).toFixed(1)}</priority>\n${alts}\n  </url>`);
+      }).join('\n');
       put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`);
       put('robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /ipad\nDisallow: /api\nDisallow: /reserva/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
     },
