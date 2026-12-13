@@ -862,3 +862,53 @@ body { overflow-x: clip; }
 .contact-form, form.contact { max-width: 640px; margin-inline: auto; }
 .ft-grid { gap: 24px; }
 @media (min-width: 900px) { .ft-links { padding: 18px 56px; } }
+
+/* ── Panel en el celular: navegación sin scroll lateral, calendario y recetas ── */
+.admin-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 22px; }
+.admin-nav button { min-height: 48px; padding: 0 6px; border-radius: 12px; border: 1px solid var(--line); background: none; color: var(--mute); font: 500 0.92rem var(--sans); cursor: pointer; }
+.admin-nav button[aria-pressed='true'] { background: var(--gold-grad); color: #15110a; border-color: transparent; }
+@media (min-width: 720px) {
+  .admin-nav { display: flex; flex-wrap: wrap; justify-content: center; }
+  .admin-nav button { min-height: 40px; padding: 0 18px; border-radius: 999px; }
+}
+.admin .tabs { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; justify-content: flex-start; }
+.admin .tabs button { min-height: 42px; padding: 0 16px; }
+
+.cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cal-head h3 { margin: 0; text-transform: capitalize; }
+.cal-nav { display: flex; gap: 8px; }
+.cal-nav button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.cal-dow { text-align: center; color: var(--mute); font-size: 0.8rem; padding-bottom: 2px; }
+.cal-day { aspect-ratio: 1; min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: none; color: var(--ink); font: 500 1rem var(--sans); cursor: pointer; padding: 0; }
+.cal-day.web { background: #c9a24b; color: #0a0908; border-color: transparent; }
+.cal-day.external { background: #3b6ea5; color: #fff; border-color: transparent; }
+.cal-day.block { background: #6d6558; color: #fff; border-color: transparent; }
+.cal-day.past { opacity: 0.35; pointer-events: none; }
+.cal-day.today { outline: 2px solid var(--gold-hi); outline-offset: 1px; }
+.cal-day.clash { outline: 2px solid #d9534f; outline-offset: 1px; }
+.cal-day[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--ink); }
+.cal-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 0; color: var(--mute); font-size: 0.88rem; }
+.cal-legend span, .cal-entry { display: inline-flex; align-items: center; gap: 8px; }
+.cal-entry { margin: 0; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 4px; flex: none; }
+.dot.web { background: #c9a24b; } .dot.external { background: #3b6ea5; } .dot.block { background: #6d6558; }
+.cal-detail { border-color: var(--gold); }
+.cal-status { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+
+/* Recetas: lectura cómoda y foto del emplatado */
+.dish { overflow: hidden; }
+.dish-head { display: grid; grid-template-columns: 76px 1fr; gap: 14px; align-items: center; width: 100%; text-align: left; background: none; border: 0; color: inherit; padding: 0; cursor: pointer; font: inherit; }
+.dish-thumb { width: 76px; height: 76px; border-radius: 14px; object-fit: cover; background: #14130f; border: 1px solid var(--line); }
+.dish-head .dish-title { display: grid; gap: 4px; }
+.dish-head strong { font: 600 1.05rem/1.3 var(--sans); }
+.dish-photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); background: #14130f; }
+.dish-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.dish-chips span { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.86rem; color: var(--mute); }
+.recipe-read { display: grid; gap: 16px; }
+.recipe-read h4 { margin: 0; color: var(--gold-hi); font: 600 1.05rem var(--sans); }
+.recipe-read p, .recipe-read li { font-size: 1.04rem; line-height: 1.6; }
+.recipe-read ul, .recipe-read ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+.recipe-read .ing li { display: flex; justify-content: space-between; gap: 12px; list-style: none; margin-left: -1.3em; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.recipe-read .ing li span:last-child { color: var(--mute); white-space: nowrap; }
+@media (min-width: 720px) { .recipe-read.grid2 { grid-template-columns: 1fr 1.4fr; align-items: start; } .dish-photo.big { aspect-ratio: 16 / 10; } }

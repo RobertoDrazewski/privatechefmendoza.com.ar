@@ -18,6 +18,10 @@ import { getBase, getCosts, getInfo } from '../catalog.js';
 import { notifyPaid, sendServiceClosing } from '../services/mailer.js';
 import { usdRate } from '../services/fx.js';
 import { syncExternal } from '../services/calendarSync.js';
+import { pushToGoogle } from '../services/googleCalendar.js';
+
+// Cada vez que cambia un bloqueo se avisa enseguida al calendario de Google (y de ahí a Airbnb), sin esperar los 15 minutos.
+const notify = () => { pushToGoogle().catch(() => {}); };
 
 const router = Router();
 
@@ -131,10 +135,10 @@ router.delete('/bookings/:code', (req, res) => {
 });
 const blockMany = z.object({ dates: z.array(isoDate).min(1).max(400) });
 router.get('/blocks', (_req, res) => res.json(store.allBlocks()));
-router.post('/blocks/bulk', (req, res) => { const b = blockMany.parse(req.body); store.setBlocks([...new Set(b.dates)], true); res.status(201).json({ ok: true, count: b.dates.length }); });
-router.delete('/blocks/bulk', (req, res) => { const b = blockMany.parse(req.body); store.setBlocks([...new Set(b.dates)], false); ok(res); });
-router.post('/blocks', (req, res) => { const b = block.parse(req.body); store.addBlock(b.date, b.slot); res.status(201).json({ ok: true }); });
-router.delete('/blocks', (req, res) => { const b = block.parse(req.body); store.delBlock(b.date, b.slot); ok(res); });
+router.post('/blocks/bulk', (req, res) => { const b = blockMany.parse(req.body); store.setBlocks([...new Set(b.dates)], true); notify(); res.status(201).json({ ok: true, count: b.dates.length }); });
+router.delete('/blocks/bulk', (req, res) => { const b = blockMany.parse(req.body); store.setBlocks([...new Set(b.dates)], false); notify(); ok(res); });
+router.post('/blocks', (req, res) => { const b = block.parse(req.body); store.addBlock(b.date, b.slot); notify(); res.status(201).json({ ok: true }); });
+router.delete('/blocks', (req, res) => { const b = block.parse(req.body); store.delBlock(b.date, b.slot); notify(); ok(res); });
 
 // ── Calendarios: lo propio y lo importado (Airbnb, Google) en una sola vista ──
 router.get('/calendar', (_req, res) => {

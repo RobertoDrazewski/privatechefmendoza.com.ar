@@ -67,7 +67,7 @@ export default function Admin() {
         <div><p className="kicker">Panel de control</p><h2>{BRAND}</h2></div>
         <button className="btn sm" onClick={() => { token.clear(); setAuthed(false); }}>Salir</button>
       </header>
-      <nav className="tabs" aria-label="Secciones">
+      <nav className="admin-nav" aria-label="Secciones">
         {TABS.map(([k, label]) => <button key={k} aria-pressed={tab === k} onClick={() => setTab(k)}>{label}</button>)}
       </nav>
       <Panel />

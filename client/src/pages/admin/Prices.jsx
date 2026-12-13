@@ -11,6 +11,7 @@ const HELP = {
   diet: 'Honorario por persona; los productos se estiman con el valor fijo por persona de abajo.',
   fridge: 'Honorario fijo: los productos los pone el cliente.',
 };
+const EXAMPLE = { menu: 4, italian: 4, grill: 8, diet: 2, fridge: 4 };
 const SEASON_LABEL = { ver: 'Verano', oto: 'Otoño', inv: 'Invierno', pri: 'Primavera' };
 const num = (v) => (v === '' ? 0 : Number(v));
 
@@ -82,6 +83,7 @@ export default function Prices() {
           {FORMATS.map((k) => (
             <div className="fee-row wide" key={k}><strong>{LABEL[k]}</strong>
               <p className="mute help">{HELP[k]}</p>
+              <p className="help fee-example">Ejemplo con {EXAMPLE[k]} comensales: <strong>{money(p.fee[k].base + p.fee[k].perPerson * Math.max(0, EXAMPLE[k] - p.fee[k].included))}</strong>{p.fee[k].base === 0 ? ' · Base en 0 significa sin cargo fijo: se cobra solo por persona.' : ` · La base (${money(p.fee[k].base)}) se cobra siempre${p.fee[k].included ? ` y cubre hasta ${p.fee[k].included} personas` : ''}.`}</p>
               {field(k, 'base', 'Base')}
               {field(k, 'perPerson', 'Por persona')}
               {field(k, 'included', 'Personas incluidas en la base')}
