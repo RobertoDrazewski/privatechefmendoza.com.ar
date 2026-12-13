@@ -16,10 +16,10 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['chef.jpg', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'],
       workbox: {
-        navigateFallbackDenylist: [/^\/api/],
+        navigateFallbackDenylist: [/^\/api/, /^\/ipad/],
         globPatterns: ['**/*.{js,css,html,woff2,jpg,png}'],
         // Las fotos de los platos no se descargan al instalar: se guardan a medida que se miran.
-        globIgnores: ['dishes/**'],
+        globIgnores: ['dishes/**', 'ipad/**'],
         runtimeCaching: [{
           urlPattern: ({ url }) => url.pathname.startsWith('/dishes/'),
           handler: 'CacheFirst',
