@@ -54,7 +54,7 @@ export default function Promos() {
   useEffect(() => { load(); }, []);
   if (!list) return null;
 
-  const clean = (p) => { const { idea, scene, opts, hat, patriot, ...rest } = p; return rest; }; // eslint-disable-line no-unused-vars
+  const clean = (p) => { const { idea, scene, opts, hat, patriot, ...rest } = p; return { ...rest, pct: Math.round(Number(rest.pct)) || 1 }; }; // eslint-disable-line no-unused-vars
   const persist = async (next) => { await admin.savePromos(next.map(clean)); setList(next.map(clean)); };
   const upsert = (p) => (list.some((x) => x.id === p.id) ? list.map((x) => (x.id === p.id ? clean(p) : x)) : [...list, clean(p)]);
   const set = (patch) => setDraft((d) => ({ ...d, ...patch }));
