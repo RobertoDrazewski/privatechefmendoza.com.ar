@@ -85,10 +85,11 @@ export default function IpadAdmin() {
   const Panel = found[2];
   return (
     <div className={`shell${menu ? '' : ' collapsed'}`}>
-      <button className="menu-fab" onClick={() => toggle(true)} aria-label="Mostrar el menú">☰ Menú</button>
+      <button type="button" className="menu-fab" onClick={() => toggle(true)} onTouchEnd={(e) => { e.preventDefault(); toggle(true); }} aria-label="Mostrar el menú">☰ Menú</button>
       <aside className="side">
         <div className="side-brand"><p className="kicker">Panel de control</p><h2>{BRAND}</h2></div>
-        <button className="side-hide" onClick={() => toggle(false)}>‹ Ocultar menú</button>
+        <button type="button" className="side-hide" onClick={() => toggle(false)} onTouchEnd={(e) => { e.preventDefault(); toggle(false); }}>‹ Ocultar menú</button>
+        <a className="btn sm side-site" href="/ipad/home/index.html">Volver al sitio</a>
         <nav className="side-nav" aria-label="Secciones">
           {TABS.map(([k, label]) => <button key={k} aria-pressed={found[0] === k} onClick={() => go(k)}>{label}</button>)}
         </nav>

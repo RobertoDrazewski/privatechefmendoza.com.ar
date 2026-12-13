@@ -197,7 +197,9 @@ th, td { padding: 10px 10px 10px 0; border-bottom: 1px solid rgba(201,162,75,.12
 /* ── Menú que se guarda con el dedo ── */
 .menu-fab, .side-hide { font-size: 1rem; cursor: pointer; }
 .menu-fab { display: none; position: fixed; top: 12px; left: 12px; z-index: 30; min-height: 48px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(201,162,75,.5); background: #121214; color: #e8c872; -webkit-box-shadow: 0 6px 20px rgba(0,0,0,.5); box-shadow: 0 6px 20px rgba(0,0,0,.5); }
-.side-hide { display: block; width: 100%; min-height: 46px; margin-bottom: 14px; border-radius: 12px; border: 1px solid rgba(201,162,75,.3); background: none; color: #a29c8d; text-align: left; padding: 0 14px; }
+.side-hide { display: block; width: 100%; min-height: 56px; margin-bottom: 16px; border-radius: 14px; border: 1px solid rgba(201,162,75,.6); background: #1d1b17; color: #e8c872; font-size: 1.1rem; font-weight: 600; text-align: left; padding: 0 18px; -webkit-appearance: none; appearance: none; position: relative; z-index: 5; }
+.side-site { display: -webkit-flex; display: flex; width: 100%; margin-bottom: 14px; text-decoration: none; color: #15110a; background: #c9a24b; background: -webkit-linear-gradient(315deg, #e8c872, #c9a24b 55%, #a67c2a); background: linear-gradient(135deg, #e8c872, #c9a24b 55%, #a67c2a); border: 0; font-weight: 600; min-height: 50px; }
+@media (max-width: 899px) { .side-site { display: -webkit-inline-flex; display: inline-flex; width: auto; margin-bottom: 10px; margin-right: 8px; } }
 .shell.collapsed .menu-fab { display: block; }
 .shell.collapsed .side { display: none; }
 .shell.collapsed .main { margin-left: 0; max-width: none; padding-top: 76px; }
