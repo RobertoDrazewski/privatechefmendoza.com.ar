@@ -57,6 +57,33 @@ if (typeof Intl === 'undefined' || !Intl.NumberFormat) {
     var int = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     return (n < 0 ? '-' : '') + int + (dec ? ',' + dec : '');
   };
+  // Objeto Intl mínimo (fechas y números) para el código que lo llama directo.
+  var NAMES = {
+    es: { ml: MESL, ms: MES, dl: DIAL, ds: DIA, de: ' de ' },
+    en: { ml: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], ms: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], dl: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], ds: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], de: ' ' },
+    it: { ml: ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'], ms: ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'], dl: ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'], ds: ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'], de: ' ' }
+  };
+  var DTF = function (loc, o) { this.loc = String(loc || 'es').slice(0, 2); this.o = o || {}; };
+  DTF.prototype.format = function (d) {
+    d = d instanceof Date ? d : new Date(d);
+    var N = NAMES[this.loc] || NAMES.es, o = this.o, p = split(d, o.timeZone);
+    if (o.dateStyle === 'full') o = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+    if (!(o.weekday || o.day || o.month || o.year)) return p.d + '/' + (p.m + 1) + '/' + p.y;
+    var out = '';
+    if (o.weekday) out += (o.weekday === 'long' ? N.dl : N.ds)[p.w] + (o.day || o.month ? ', ' : ' ');
+    if (o.day) out += (o.day === '2-digit' ? two(p.d) : p.d);
+    if (o.month) out += (o.day ? (o.month === 'long' ? N.de : ' ') : '') + (o.month === 'long' ? N.ml[p.m] : o.month === 'short' ? N.ms[p.m] : (p.m + 1));
+    if (o.year) out += (o.day || o.month ? (o.month === 'long' ? N.de : ' ') : '') + p.y;
+    return out;
+  };
+  DTF.prototype.formatToParts = function (d) { return [{ type: 'literal', value: this.format(d) }]; };
+  var NF = function (loc, o) { this.loc = loc; this.o = o || {}; };
+  NF.prototype.format = function (n) {
+    var o = this.o, s = Number(n).toLocaleString(this.loc, o);
+    if (o.style === 'currency') s = (o.currency === 'USD' ? 'US$ ' : o.currency === 'ARS' ? '$ ' : (o.currency || '') + ' ') + s;
+    return s;
+  };
+  window.Intl = { DateTimeFormat: DTF, NumberFormat: NF };
 }
 
 // Carrusel del home: en este Safari los elementos no tienen scrollTo({ left }).
