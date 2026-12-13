@@ -1,3 +1,4 @@
+import { IDX } from '@shared/langs.js';
 import { useEffect, useState } from 'react';
 import { slotTime } from '@shared/constants.js';
 import { useT } from '../../i18n/index.jsx';
@@ -63,7 +64,7 @@ export default function StepPay({ b, config, goTo }) {
             {q.kids > 0 && <div><dt>{t('pay.kids')}</dt><dd>{money(q.kids)}</dd></div>}
             {q.wines > 0 && <div><dt>{t('pay.wines')}</dt><dd>{money(q.wines)}</dd></div>}
             {q.beers > 0 && <div><dt>{t('pay.beers')}</dt><dd>{money(q.beers)}</dd></div>}
-            {q.discount > 0 && <div><dt>{q.discountReason === 'promo' && q.promoTitle ? `${t('pay.discount.promo')} · ${q.promoTitle[{ es: 0, en: 1, it: 2 }[lang] ?? 0]}` : t(`pay.discount.${q.discountReason}`)}</dt><dd>− {money(q.discount)}</dd></div>}
+            {q.discount > 0 && <div><dt>{q.discountReason === 'promo' && q.promoTitle ? `${t('pay.discount.promo')} · ${q.promoTitle[IDX[lang] ?? 0]}` : t(`pay.discount.${q.discountReason}`)}</dt><dd>− {money(q.discount)}</dd></div>}
             <div><dt>{t('pay.travel')}</dt><dd>{money(q.travel)}</dd></div>
             <div className="total"><dt>{t('pay.total')}</dt><dd>{money(q.total)}</dd></div>
             {inUsd && <div className="total"><dt>{t('pay.usd.total')}</dt><dd>{usdMoney(usd.total)}</dd></div>}

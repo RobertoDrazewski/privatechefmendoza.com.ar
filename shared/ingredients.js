@@ -145,4 +145,4 @@ export const INGREDIENTS = {
   carbon: ['carbón / leña', 'charcoal / wood', 'carbone / legna', 'g', 'a'],
 };
 
-export const IDX = { es: 0, en: 1, it: 2 };
+export { IDX } from './langs.js';

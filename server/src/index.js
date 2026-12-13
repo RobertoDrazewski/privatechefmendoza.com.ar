@@ -1,5 +1,6 @@
-import { store } from './db.js';
+import { LANGS } from '../../shared/langs.js';
 import { existsSync } from 'node:fs';
+import { store } from './db.js';
 import { join } from 'node:path';
 import express from 'express';
 import helmet from 'helmet';
@@ -38,7 +39,12 @@ app.get('/dishes/:file', (req, res, next) => {
 // En producción el mismo servidor entrega el front compilado.
 if (existsSync(env.clientDist)) {
   app.use(express.static(env.clientDist));
-  app.get('/{*splat}', (_req, res) => res.sendFile(join(env.clientDist, 'index.html')));
+  // /en, /pt, /ja... (y sus subpáginas) sirven el HTML de su idioma; el resto, el español.
+  app.get('/{*splat}', (req, res) => {
+    const lang = /^\/([a-z]{2})(?:\/|$)/.exec(req.path)?.[1];
+    const file = lang && lang !== 'es' && LANGS.includes(lang) ? join(env.clientDist, lang, 'index.html') : null;
+    res.sendFile(file && existsSync(file) ? file : join(env.clientDist, 'index.html'));
+  });
 }
 
 app.use((err, _req, res, _next) => {

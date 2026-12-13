@@ -1,10 +1,10 @@
+import { IDX } from '@shared/langs.js';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../../lib/api.js';
 import { useT } from '../../i18n/index.jsx';
 import Carousel from '../Carousel.jsx';
 
-const L = { es: 0, en: 1, it: 2 };
 
 /** Promociones vigentes: carrusel debajo de la portada. El texto es del idioma de la web; la imagen no lleva letras. */
 export default function Promos() {
@@ -13,7 +13,7 @@ export default function Promos() {
   useEffect(() => { api.promos().then(setList).catch(() => {}); }, []);
   if (!list.length) return null;
   const day = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long' }).format(new Date(y, m - 1, d)); };
-  const i = L[lang] ?? 0;
+  const i = IDX[lang] ?? 0;
   return (
     <section className="wrap promos" aria-label={t('promo.label')}>
       <Carousel always className="promo-track">

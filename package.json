@@ -2,12 +2,21 @@
   "name": "private-chef-robert-drazewski",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.13" },
-  "workspaces": ["client", "server"],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "workspaces": [
+    "client",
+    "server"
+  ],
   "scripts": {
     "dev": "concurrently -n api,web -c yellow,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
     "build": "npm run build -w client",
-    "start": "npm run start -w server"
+    "start": "npm run start -w server",
+    "translate": "node scripts/translate.mjs",
+    "translate:data": "node scripts/translate-data.mjs",
+    "translate:mail": "node scripts/translate-mail.mjs",
+    "translate:all": "npm run translate && npm run translate:data && npm run translate:mail"
   },
   "devDependencies": {
     "concurrently": "^9.1.0"

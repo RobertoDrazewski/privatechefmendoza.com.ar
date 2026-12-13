@@ -15,6 +15,7 @@ import { dishAllergens } from '../../../shared/dishAllergens.js';
 import { ALLERGEN_KEYS } from '../../../shared/allergens.js';
 import { DESSERTS, LINES, SEASONS } from '../../../shared/constants.js';
 import { isoDate } from '../validation.js';
+import { expandTo12 } from '../services/extras.js';
 
 // Herramientas con IA del panel (cada llamada se cobra a la cuenta de OpenAI): tope por hora.
 const router = Router();
@@ -37,11 +38,12 @@ const ok = (res) => res.json({ ok: true });
 
 // ── Promociones ─────────────────────────────────────────
 const trio = z.tuple([z.string().trim().min(1).max(160), z.string().trim().min(1).max(160), z.string().trim().min(1).max(160)]);
+const texts = z.array(z.string().trim().min(1).max(600)).min(3).max(12);
 const promoSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]{1,40}$/),
   active: z.boolean(),
-  title: trio,
-  sub: trio,
+  title: texts,
+  sub: texts,
   pct: z.number().int().min(1).max(90),
   from: isoDate,
   to: isoDate,
@@ -49,13 +51,23 @@ const promoSchema = z.object({
 }).refine((p) => p.from <= p.to, { message: 'range' });
 
 router.get('/promos', (_req, res) => res.json({ promos: getPromos(), ai: aiEnabled() }));
-router.put('/promos', (req, res) => {
+router.put('/promos', wrap(async (req, res) => {
   const list = z.array(promoSchema).max(60).parse(req.body);
+  // Los textos se traducen a los 12 idiomas solo cuando cambian (o son nuevos).
+  const prev = new Map(getPromos().map((p) => [p.id, p]));
+  for (const p of list) {
+    const old = prev.get(p.id);
+    for (const f of ['title', 'sub']) {
+      const same = old && old[f]?.length === 12 && [0, 1, 2].every((i) => old[f][i] === p[f][i]);
+      if (same) p[f] = old[f];
+      else if (p[f].length < 12) p[f] = (await expandTo12([p[f]]))[0];
+    }
+  }
   const keep = new Set(list.map((p) => p.id));
   for (const old of getPromos()) if (!keep.has(old.id)) store.clearImage(`promo-${old.id}`);
   savePromos(list);
   ok(res);
-});
+}));
 
 const SEASON_NOW = 'Mendoza climate: dry, sunny; summer hot (35°C), autumn golden vineyards, winter cold with Andes snow, spring blossoms.';
 
@@ -73,7 +85,10 @@ router.post('/promos/copy', wrap(async (req, res) => {
   res.json(t.data);
 }));
 
-const STYLE = `Photorealistic editorial advertising photograph for a premium private-chef service in Mendoza, Argentina. Cinematic natural light, 35mm lens, shallow depth of field, professional food-photography quality: rich, appetizing dishes with real textures, steam and glossy sauces, warm colour grade, playful 1990s Argentine beer-commercial mood. The chef is the man in the reference photos: keep his face, bald head, black-rimmed glasses, full dark beard, tattooed forearms and build exactly; he ALWAYS wears a black double-breasted chef jacket (only a small occasion detail may be added to it). Absolutely no text, letters, numbers, logos, watermarks or signs anywhere in the image. Keep the lower fifth of the frame calm and uncluttered. Landscape composition.`;
+const STYLE = `Real commercial advertising photograph, shot on a full-frame camera with an 85mm lens at f/2.8, for a premium private-chef service in Mendoza, Argentina. It must look like an actual marketing photo taken by a top food-and-lifestyle photographer, not an illustration or an AI render: natural skin with pores and imperfections, real fabric and metal textures, believable lighting and shadows, warm natural golden-hour light, appetizing real dishes with steam and glossy sauces, warm colour grade, a playful 1990s Argentine beer-commercial mood. The image must make people want to book this service.
+COMPOSITION (critical, the photo will be cropped into a very wide banner): wide medium shot with generous empty space above the heads; the chef's whole head (top of the bald head included, never cut off) and every guest's whole head must sit inside the central horizontal band of the frame, roughly between 30% and 65% of its height, with nothing important in the top 25% or the bottom 25%. The chef is clearly the hero, near the centre, facing the camera or in a three-quarter view, his face fully visible and sharp. Keep the bottom fifth calm and dark.
+CHEF: the man in the reference photos; keep his face, bald head, black-rimmed glasses, full dark beard, tattooed forearms and build exactly; he ALWAYS wears a black double-breasted chef jacket (only a small occasion detail may be added to it).
+REALISM RULES, no exceptions: every object is a real, correctly built object. A frying pan or pot has exactly ONE handle (or two symmetrical side handles only on a casserole), never duplicated or fused; cutlery, glasses, plates and bottles are normal, complete and physically plausible; each person has exactly two arms, two hands and five fingers per hand, natural proportions, no merged or extra limbs; no floating or melted objects. Absolutely no text, letters, numbers, logos, watermarks or signs anywhere in the image.`;
 
 const refs = () => {
   const dir = [env.clientDist, join(env.clientDist, '../public')].find((d) => existsSync(join(d, 'chef.jpg')));
@@ -175,8 +190,9 @@ const publishSchema = slotSchema.and(z.object({
   photo: z.string().max(4_000_000).optional(),
 }));
 
-router.post('/ai/recipe/publish', (req, res) => {
+router.post('/ai/recipe/publish', wrap(async (req, res) => {
   const b = publishSchema.parse(req.body);
+  [b.dish.n, b.info.d] = (await expandTo12([b.dish.n, b.info.d])).map((x) => x);
   const base = getBase();
   const ingredients = { ...base.ingredients, ...b.ingredientsNew };
   if (b.dish.i.some(([k]) => !ingredients[k])) return res.status(400).json({ error: 'ingredient' });
@@ -191,7 +207,7 @@ router.post('/ai/recipe/publish', (req, res) => {
   if (Object.keys(b.kcalNew).length) store.putSetting('costs', { ...costsRaw, kcal: { ...(costsRaw.kcal || {}), ...b.kcalNew } });
   if (photo) store.saveImage(`dish-${idOf(b)}`, 'image/jpeg', photo);
   ok(res);
-});
+}));
 
 router.post('/ai/recipe/photo', (req, res) => {
   const b = slotSchema.and(z.object({ photo: z.string().min(100).max(4_000_000) })).parse(req.body);

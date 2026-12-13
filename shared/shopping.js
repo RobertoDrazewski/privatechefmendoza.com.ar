@@ -51,7 +51,7 @@ function shoppingTotals(sel, catalog = DEFAULT_CATALOG) {
 const trim = (n) => String(Number(n.toFixed(2)));
 
 function formatQty(unit, total, lang) {
-  if (unit === 'u') return `${Math.max(1, Math.ceil(total - 1e-9))} ${UNIT_U[lang]}`;
+  if (unit === 'u') return `${Math.max(1, Math.ceil(total - 1e-9))} ${UNIT_U[lang] || 'pcs'}`;
   const base = unit === 'g' ? 'g' : 'ml';
   const big = unit === 'g' ? 'kg' : 'L';
   if (total >= 1000) return `${trim((Math.ceil(total / 50) * 50) / 1000)} ${big}`;

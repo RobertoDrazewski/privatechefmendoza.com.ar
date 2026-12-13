@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { LANGS } from '../../shared/langs.js';
 import { DESSERTS, FORMATS, LINES, SEASONS, TIME_RE, validateSelection } from '../../shared/constants.js';
 import { CUTS } from '../../shared/grill.js';
 import { ALLERGEN_KEYS } from '../../shared/allergens.js';
@@ -37,7 +38,7 @@ export const clientSchema = z.object({
   barrio: z.string().trim().max(80).default(''),
   allergies: z.string().trim().max(500).default(''),
   allergens: z.array(z.enum(ALLERGEN_KEYS)).max(14).optional(),
-  lang: z.enum(['es', 'en', 'it']).optional(),
+  lang: z.enum(LANGS).optional(),
 });
 
 const referral = z.string().trim().toUpperCase().max(8).optional().default('');
@@ -65,5 +66,5 @@ export const reviewSchema = z.object({
   name: z.string().trim().max(24).regex(/^[^\s]*$/).default(''),
   rating: z.number().int().min(1).max(5),
   text: z.string().trim().max(600).default(''),
-  lang: z.enum(['es', 'en', 'it']).default('es'),
+  lang: z.enum(LANGS).default('es'),
 });

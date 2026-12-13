@@ -1,7 +1,7 @@
 import { admin } from '../../lib/adminApi.js';
 import { useLoad } from './hooks.jsx';
 
-const LANG = { es: 'Español', en: 'Inglés', it: 'Italiano' };
+import { LANG_NAME as LANG } from '@shared/langs.js';
 
 export default function Reviews() {
   const { data, reload } = useLoad(admin.reviews);

@@ -236,7 +236,7 @@ router.put('/pricing', (req, res) => { store.putSetting('pricing', pricingSchema
 router.delete('/pricing', (_req, res) => { store.delSetting('pricing'); res.json(DEFAULT_PRICING); });
 
 // ── Menús e ingredientes ──────────────────────────────
-const names = z.tuple([z.string().trim().min(1).max(160), z.string().trim().min(1).max(160), z.string().trim().min(1).max(160)]);
+const names = z.array(z.string().trim().min(1).max(600)).min(3).max(12);
 const dish = z.object({ n: names, i: z.array(z.tuple([z.string(), z.number().positive().max(5000)])).max(30), a: z.array(z.enum(ALLERGEN_KEYS)).max(14).optional() });
 const shape = (keys) => z.object(Object.fromEntries(keys.map((k) => [k, dish])));
 const catalogSchema = z.object({
@@ -254,7 +254,7 @@ router.delete('/catalog', (_req, res) => { store.delSetting('catalog'); res.json
 // ── Fichas de los platos: descripción, tiempos y receta ──
 const dishId = z.string().regex(/^(ver|oto|inv|pri)-(ent|main|pos)-[a-z]+$/);
 const infoSchema = z.record(dishId, z.object({
-  d: z.tuple([z.string().trim().min(1).max(600), z.string().trim().min(1).max(600), z.string().trim().min(1).max(600)]),
+  d: z.array(z.string().trim().min(1).max(600)).min(3).max(12),
   p: z.number().min(0).max(600), c: z.number().min(0).max(600), r: z.number().min(0).max(1440),
   s: z.array(z.string().trim().min(1).max(300)).max(20),
 }));

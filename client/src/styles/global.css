@@ -916,7 +916,7 @@ body { overflow-x: clip; }
 /* ── Promociones (carrusel bajo la portada) ── */
 .promos { margin-top: 28px; }
 .promo { position: relative; display: grid; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
-.promo img, .promo .promo-bg { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.promo img, .promo .promo-bg { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 42%; }
 .promo .promo-bg { background: linear-gradient(135deg, #3a290f, #0a0908 70%); }
 .promo-body { display: grid; gap: 8px; justify-items: start; padding: 18px; background: linear-gradient(160deg, var(--panel-2), var(--panel)); }
 .promo-off { padding: 4px 14px; border-radius: 999px; background: var(--gold-grad); color: #15110a; font-weight: 600; font-size: 0.85rem; }
@@ -925,7 +925,8 @@ body { overflow-x: clip; }
 .promo-body small { color: var(--gold-hi); font-size: 0.85rem; }
 @media (min-width: 760px) {
   .promo img, .promo .promo-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; aspect-ratio: auto; }
-  .promo { min-height: 380px; align-items: end; }
+  .promo { min-height: 460px; align-items: end; }
+  .promo img { object-position: 50% 40%; }
   .promo::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(10, 9, 8, 0.94) 0%, rgba(10, 9, 8, 0.6) 38%, rgba(10, 9, 8, 0) 68%); }
   .promo-body { position: relative; z-index: 1; padding: 32px 44px; background: none; }
 }
@@ -965,3 +966,22 @@ body { overflow-x: clip; }
 .ing-edit li { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; }
 .ing-edit input { width: 84px; min-height: 40px; }
 .ai-notes { margin: 0; padding-left: 18px; color: var(--mute); }
+
+/* ── Selector de idioma (12 idiomas) ── */
+.lang.lang-pop { position: relative; z-index: 80; overflow: visible; display: block; border: 0; padding: 0; background: none; }
+.lang-cur { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(201, 162, 75, 0.06); color: var(--ink); font: 500 0.82rem var(--sans); letter-spacing: 0.08em; cursor: pointer; }
+.lang-cur svg { width: 14px; height: 14px; fill: none; stroke: var(--gold-hi); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lang-list { position: absolute; right: 0; top: calc(100% + 8px); z-index: 70; list-style: none; margin: 0; padding: 8px; min-width: 180px; max-height: 70vh; overflow-y: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6); }
+.lang-list a, .lang-grid a { display: block; padding: 10px 14px; border-radius: 10px; color: var(--ink); text-decoration: none; font-size: 0.95rem; }
+.lang-list a:hover, .lang-grid a:hover { background: rgba(201, 162, 75, 0.12); }
+.lang-list a[aria-current], .lang-grid a[aria-current] { color: var(--gold-hi); font-weight: 600; }
+.lang.in-menu.lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 14px; border: 0; padding: 0; background: none; }
+.lang-grid a { border: 1px solid var(--line); text-align: center; }
+
+/* Barra de avance de la IA */
+.progress { display: grid; gap: 8px; margin-top: 14px; }
+.progress-top { display: flex; justify-content: space-between; color: var(--ink); font-size: 0.95rem; }
+.progress-top b { color: var(--gold-hi); font-variant-numeric: tabular-nums; }
+.progress-track { height: 12px; border-radius: 999px; background: rgba(201, 162, 75, 0.14); overflow: hidden; }
+.progress-track i { display: block; height: 100%; border-radius: 999px; background: var(--gold-grad); transition: width 0.3s linear; }
+.progress small { color: var(--mute); }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { admin, shrinkImage } from '../../lib/adminApi.js';
+import Progress from './Progress.jsx';
 import { SaveNote, useSave } from './hooks.jsx';
 
 const LANGS = ['Español', 'English', 'Italiano'];
@@ -121,10 +122,11 @@ export default function Promos() {
             <textarea style={{ minHeight: 110 }} value={draft.scene} onChange={(e) => set({ scene: e.target.value })} placeholder="La IA la propone al crear los textos; podés ajustarla." /></label>
           <p className="mute">La imagen sale con calidad de foto gastronómica, tomando tus fotos de la web como referencia, y siempre sin letras: el texto va aparte, en el idioma del visitante. Cada imagen se cobra en tu cuenta de OpenAI.</p>
           <div className="actions">
-            <button className="btn gold" disabled={!ai || busy || (draft.scene || '').trim().length < 20} onClick={image}>{busy === 'img' ? 'Generando (puede tardar un minuto)…' : draft.image ? 'Generar otra imagen' : 'Generar imagen con IA'}</button>
+            <button className="btn gold" disabled={!ai || busy || (draft.scene || '').trim().length < 20} onClick={image}>{busy === 'img' ? 'Generando…' : draft.image ? 'Generar otra imagen' : 'Generar imagen con IA'}</button>
             <label className="btn">Sacar foto<input type="file" accept="image/*" capture="environment" hidden onChange={(e) => { upload(e.target.files[0]); e.target.value = ''; }} /></label>
             <label className="btn">Elegir de la galería<input type="file" accept="image/*" hidden onChange={(e) => { upload(e.target.files[0]); e.target.value = ''; }} /></label>
           </div>
+          <Progress active={busy === 'img'} seconds={70} />
           {msg && <p className="err" role="alert">{msg}</p>}
         </div>
 

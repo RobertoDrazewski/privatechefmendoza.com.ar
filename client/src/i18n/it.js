@@ -1,4 +1,6 @@
 export default {
+  'meta.title': 'Private Chef Mendoza · Robert Drążewski Abad · Chef privato a domicilio', 'meta.desc': 'Chef privato a Mendoza, Argentina: menù di stagione, grigliata argentina e vini di Mendoza, cucinati a casa Sua.',
+  'meta.h1': 'Private Chef Robert Drążewski Abad · Chef privato a domicilio a Mendoza', 'meta.lead': 'Chef privato a domicilio a Mendoza, Maipú, Godoy Cruz, Luján de Cuyo e Valle de Uco.',
   'nav.menus': 'Menù', 'nav.how': 'Il servizio', 'nav.special': 'Su misura', 'nav.reviews': 'Recensioni', 'nav.book': 'Prenota',
 
   'hero.kicker': 'Chef privato · Mendoza',
