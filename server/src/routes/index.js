@@ -10,6 +10,7 @@ import payments from './payments.js';
 import reviews from './reviews.js';
 import contact from './contact.js';
 import admin from './admin.js';
+import calendar from './calendar.js';
 
 const api = Router();
 
@@ -42,6 +43,7 @@ api.use('/bookings', bookings);
 api.use('/payments', payments);
 api.use('/reviews', reviews);
 api.use('/contact', contact);
+api.use('/calendar', calendar);
 api.use('/admin', admin);
 
 export default api;

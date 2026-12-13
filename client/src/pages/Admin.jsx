@@ -9,9 +9,11 @@ import Prices from './admin/Prices.jsx';
 import Recipes from './admin/Recipes.jsx';
 import Supplies from './admin/Supplies.jsx';
 import Reviews from './admin/Reviews.jsx';
+import CalendarSync from './admin/CalendarSync.jsx';
 
 const TABS = [
   ['bookings', 'Reservas', Bookings],
+  ['calendar', 'Calendario', CalendarSync],
   ['accounting', 'Contabilidad', Accounting],
   ['clients', 'Clientes', Clients],
   ['menus', 'Menús', Menus],

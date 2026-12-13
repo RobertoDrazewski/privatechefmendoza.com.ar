@@ -17,6 +17,7 @@ import { SEASONS, LINES, DESSERTS, FORMATS, slotTime, sum } from '../../../share
 import { getBase, getCosts, getInfo } from '../catalog.js';
 import { notifyPaid, sendServiceClosing } from '../services/mailer.js';
 import { usdRate } from '../services/fx.js';
+import { syncExternal } from '../services/calendarSync.js';
 
 const router = Router();
 
@@ -134,6 +135,25 @@ router.post('/blocks/bulk', (req, res) => { const b = blockMany.parse(req.body);
 router.delete('/blocks/bulk', (req, res) => { const b = blockMany.parse(req.body); store.setBlocks([...new Set(b.dates)], false); ok(res); });
 router.post('/blocks', (req, res) => { const b = block.parse(req.body); store.addBlock(b.date, b.slot); res.status(201).json({ ok: true }); });
 router.delete('/blocks', (req, res) => { const b = block.parse(req.body); store.delBlock(b.date, b.slot); ok(res); });
+
+// ── Calendarios: lo propio y lo importado (Airbnb, Google) en una sola vista ──
+router.get('/calendar', (_req, res) => {
+  const now = Date.now();
+  const mine = store.allBookings()
+    .filter((b) => b.status === 'paid' || b.status === 'done' || (b.status === 'pending' && b.hold_until > now))
+    .map((b) => ({ date: b.date, kind: 'web', label: b.status === 'pending' ? 'Web · sin pagar' : 'Web · reservada', code: b.code }));
+  const blocks = store.allBlocks().map((k) => ({ date: k.date, kind: 'block', label: 'Bloqueado por mí' }));
+  const external = store.allExternal().map((r) => ({ date: r.date, kind: r.blocking ? 'external' : 'ignored', label: `${r.source} · ${r.summary || 'ocupado'}`, source: r.source }));
+  res.json({
+    configured: env.icalSources.length > 0 || Boolean(env.googleCalendarId && env.googleServiceAccount),
+    sources: env.icalSources.map((s) => s.name),
+    feedUrl: env.calendarToken ? `${env.siteUrl.replace(/\/$/, '')}/api/calendar/${env.calendarToken}.ics` : '',
+    status: store.getSetting('calendarSync'),
+    google: { configured: Boolean(env.googleCalendarId && env.googleServiceAccount), status: store.getSetting('googlePush') },
+    entries: [...mine, ...blocks, ...external],
+  });
+});
+router.post('/calendar/sync', async (_req, res) => res.json(await syncExternal()));
 
 // ── Clientes: se agrupan por email ────────────────────
 router.get('/clients', (_req, res) => {

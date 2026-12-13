@@ -31,6 +31,14 @@ db.exec(`
     slot TEXT NOT NULL,                        -- lunch | dinner | all
     PRIMARY KEY (date, slot)
   );
+  CREATE TABLE IF NOT EXISTS external_days (
+    source TEXT NOT NULL,                      -- nombre del calendario importado (airbnb, google...)
+    uid TEXT NOT NULL,
+    date TEXT NOT NULL,
+    summary TEXT NOT NULL DEFAULT '',
+    blocking INTEGER NOT NULL DEFAULT 1        -- 1 = ocupa el día en la web
+  );
+  CREATE INDEX IF NOT EXISTS idx_external_date ON external_days(date);
   CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY,                      -- pricing | catalog
     value TEXT NOT NULL
@@ -116,6 +124,10 @@ const q = {
   taken: db.prepare(`SELECT date, slot FROM bookings
     WHERE date BETWEEN ? AND ? AND (status IN ('paid', 'done') OR (status = 'pending' AND hold_until > ?))`),
   blocks: db.prepare('SELECT date, slot FROM blocks WHERE date BETWEEN ? AND ?'),
+  external: db.prepare('SELECT date FROM external_days WHERE blocking = 1 AND date BETWEEN ? AND ?'),
+  allExternal: db.prepare('SELECT source, uid, date, summary, blocking FROM external_days ORDER BY date'),
+  delExternal: db.prepare('DELETE FROM external_days WHERE source = ?'),
+  addExternal: db.prepare('INSERT INTO external_days (source, uid, date, summary, blocking) VALUES (?, ?, ?, ?, ?)'),
   addBlock: db.prepare('INSERT OR IGNORE INTO blocks (date, slot) VALUES (?, ?)'),
   delBlock: db.prepare('DELETE FROM blocks WHERE date = ? AND slot = ?'),
   allBookings: db.prepare('SELECT * FROM bookings ORDER BY date DESC, slot'),
@@ -169,8 +181,19 @@ export const store = {
     const put = (date, slot) => { (out[date] ||= []).push(slot); };
     q.taken.all(from, to, Date.now()).forEach((r) => put(r.date, r.slot));
     q.blocks.all(from, to).forEach((r) => put(r.date, r.slot));
+    q.external.all(from, to).forEach((r) => put(r.date, 'all')); // reservas de Airbnb u otros calendarios importados
     return out;
   },
+  /** Reemplaza todo lo importado de un calendario, en una sola transacción. */
+  replaceExternal(source, rows) {
+    db.exec('BEGIN');
+    try {
+      q.delExternal.run(source);
+      rows.forEach((r) => q.addExternal.run(source, r.uid, r.date, r.summary, r.blocking));
+      db.exec('COMMIT');
+    } catch (e) { db.exec('ROLLBACK'); throw e; }
+  },
+  allExternal: () => q.allExternal.all(),
   addBlock: (date, slot) => q.addBlock.run(date, slot),
   delBlock: (date, slot) => q.delBlock.run(date, slot),
   /** Bloquea o libera muchos días de una vez (todo el día), en una sola transacción. */

@@ -7,6 +7,7 @@ import rateLimit from 'express-rate-limit';
 import { ZodError } from 'zod';
 import { devPayments, env } from './config.js';
 import api from './routes/index.js';
+import { startCalendarSync } from './services/calendarSync.js';
 
 const app = express();
 app.disable('x-powered-by');
@@ -42,6 +43,8 @@ const STALE_MS = 24 * 60 * 60 * 1000;
 const sweep = () => { try { store.rejectStale(STALE_MS); } catch (e) { console.error('sweep', e.message); } };
 sweep();
 setInterval(sweep, 60 * 60 * 1000).unref();
+
+startCalendarSync();
 
 app.listen(env.port, () => {
   console.log(`API lista en http://localhost:${env.port}`);

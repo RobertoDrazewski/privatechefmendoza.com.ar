@@ -33,6 +33,18 @@ export const env = {
   // Captcha de Cloudflare (Turnstile). Sin las dos claves no se exige (desarrollo).
   turnstileSite: process.env.TURNSTILE_SITE_KEY || '',
   turnstileSecret: process.env.TURNSTILE_SECRET_KEY || '',
+  // Calendarios que se importan para no pisar fechas: «nombre|https://…/calendario.ics», separados por coma o salto de línea.
+  // Ej.: airbnb|https://www.airbnb.com/calendar/ical/123.ics?s=abc,google|https://calendar.google.com/calendar/ical/…/basic.ics
+  icalSources: (process.env.ICAL_IMPORT_URLS || '').split(/[\n,]+/).map((s) => s.trim()).filter(Boolean)
+    .map((s) => { const i = s.indexOf('|'); return i > 0 ? { name: s.slice(0, i).trim(), url: s.slice(i + 1).trim() } : { name: 'calendario', url: s }; })
+    .filter((s) => /^https:\/\//.test(s.url)),
+  // 1 = los días «No disponible» del calendario importado también bloquean la web (por defecto solo las reservas).
+  icalImportBlocks: process.env.ICAL_IMPORT_BLOCKS === '1',
+  // Escritura en Google Calendar (el que Airbnb Services ya tiene conectado): id del calendario y JSON de la cuenta de servicio (o ese JSON en base64).
+  googleCalendarId: process.env.GOOGLE_CALENDAR_ID || '',
+  googleServiceAccount: process.env.GOOGLE_SERVICE_ACCOUNT_JSON || '',
+  // Clave en la URL del calendario que publicamos (/api/calendar/<clave>.ics). Vacía = no se publica.
+  calendarToken: process.env.CALENDAR_TOKEN || '',
   dbPath: process.env.DB_PATH || fileURLToPath(new URL('../data/chef.db', import.meta.url)),
   clientDist: fileURLToPath(new URL('../../client/dist', import.meta.url)),
 };

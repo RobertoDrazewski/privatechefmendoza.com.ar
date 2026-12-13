@@ -8,6 +8,7 @@ import { requireCaptcha } from '../services/turnstile.js';
 import { discountFor } from '../services/referral.js';
 import { env } from '../config.js';
 import { toUsd, usdRate } from '../services/fx.js';
+import { syncIfStale } from '../services/calendarSync.js';
 
 const router = Router();
 const writeLimit = rateLimit({ windowMs: 60 * 60 * 1000, limit: 30, standardHeaders: true, legacyHeaders: false });
@@ -22,11 +23,12 @@ router.post('/quote', async (req, res) => {
   res.json({ ...q, discountReason: d.reason, referralInvalid: d.referralInvalid, usd: fx ? { rate: fx.rate, total: toUsd(q.total, fx.rate) } : null });
 });
 
-router.post('/', writeLimit, requireCaptcha, (req, res) => {
+router.post('/', writeLimit, requireCaptcha, async (req, res) => {
   const { selection, zone, date, slot, client, referral } = bookingSchema.parse(req.body); // `utensils` ya fue validado
   const d = discountFor(client.email, referral);
   const q = quote(selection, zone, d.pct);
   if (!q) return res.status(400).json({ error: 'zone' });
+  await syncIfStale(); // última mirada al calendario de Airbnb antes de ocupar el día
   const error = bookingError(date, selection);
   if (error) return res.status(409).json({ error });
 
