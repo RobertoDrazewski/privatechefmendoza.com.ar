@@ -347,6 +347,8 @@ export default {
   "suppliers.drinks": "Napoje",
   "suppliers.greens": "Microgreens",
   "suppliers.wine.d": "Winiarnia w sercu Mendozy, ponad 40 lat na rynku i ponad 50 etykiet. Oficjalny dostawca napojów.",
-  "suppliers.greens.d": "Organiczne kiełki i microgreens uprawiane w Mendozie.",
+  "suppliers.greens.d": "Firma dostarczająca nasiona i gotowe podłoże do samodzielnej uprawy ekologicznych microgreens.",
+  "suppliers.vinegar": "Octy",
+  "suppliers.vinegar.d": "Pierwsza w Argentynie winiarnia octów szczepowych. Międzynarodowe nagrody. Od 1990 roku, z doświadczeniem i tradycją rodziny Inchaurraga.",
   "suppliers.ig": "Zobacz na Instagramie",
 };

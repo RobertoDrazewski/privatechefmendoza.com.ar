@@ -347,6 +347,8 @@ export default {
   "suppliers.drinks": "ドリンク",
   "suppliers.greens": "マイクログリーン",
   "suppliers.wine.d": "メンドサの中心にあるワインショップ。40年以上の歴史と50種類以上のラベル。公式ドリンクサプライヤーです。",
-  "suppliers.greens.d": "メンドサで栽培されたオーガニックのスプラウトとマイクログリーン。",
+  "suppliers.greens.d": "有機マイクログリーンを自家栽培するための種と培地をセットで提供する会社。",
+  "suppliers.vinegar": "ビネガー",
+  "suppliers.vinegar.d": "アルゼンチン初の品種別ワインビネガー専門ワイナリー。国際的な受賞歴。1990年から、インチャウラガ家の伝統と経験とともに。",
   "suppliers.ig": "Instagramで見る",
 };

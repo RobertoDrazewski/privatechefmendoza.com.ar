@@ -347,6 +347,8 @@ export default {
   "suppliers.drinks": "饮品",
   "suppliers.greens": "微型蔬菜",
   "suppliers.wine.d": "位于门多萨市中心的葡萄酒专卖店，拥有40多年经验和50多个酒标。官方饮品供应商。",
-  "suppliers.greens.d": "在门多萨种植的有机芽苗菜和微型蔬菜。",
+  "suppliers.greens.d": "提供种子和即用基质、可自行种植有机微型蔬菜的公司。",
+  "suppliers.vinegar": "葡萄酒醋",
+  "suppliers.vinegar.d": "阿根廷首家单一品种葡萄酒醋酒庄。屡获国际奖项。自1990年起，传承因查拉加家族的经验与底蕴。",
   "suppliers.ig": "在 Instagram 查看",
 };

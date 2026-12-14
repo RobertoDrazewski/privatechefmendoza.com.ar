@@ -347,6 +347,8 @@ export default {
   "suppliers.drinks": "Getränke",
   "suppliers.greens": "Microgreens",
   "suppliers.wine.d": "Weinhandlung im Herzen von Mendoza, seit über 40 Jahren im Geschäft, mit mehr als 50 Etiketten. Offizieller Getränkelieferant.",
-  "suppliers.greens.d": "Biologische Sprossen und Microgreens, angebaut in Mendoza.",
+  "suppliers.greens.d": "Unternehmen, das Saatgut und gebrauchsfertiges Substrat für den Eigenanbau von Bio-Microgreens liefert.",
+  "suppliers.vinegar": "Essig",
+  "suppliers.vinegar.d": "Erste Essigkellerei für sortenreine Essige in Argentinien. Internationale Auszeichnungen. Seit 1990, mit der Erfahrung und Tradition der Familie Inchaurraga.",
   "suppliers.ig": "Auf Instagram ansehen",
 };

@@ -1012,11 +1012,13 @@ body:has(.mobile-menu:not([hidden])) .chat { display: none; }
 .admin-sec .field.inline input[type='checkbox'] { flex: none; width: 22px; height: 22px; margin-top: 2px; }
 .admin-sec .field.inline span { min-width: 0; overflow-wrap: anywhere; }
 
-/* Proveedores: logo redondo a la izquierda, texto a la derecha */
-.sup { align-items: center; }
-.sup-logo { display: block; width: 72px; height: 72px; border-radius: 50%; overflow: hidden; border: 1px solid var(--line); flex: none; }
-.sup-logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.sup-link { margin-top: 12px; text-decoration: none; color: var(--gold-hi); }
+/* Proveedores: logo grande arriba y descripción debajo; de a 3 por fila en pantallas anchas */
+.sup-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: stretch; }
+@media (min-width: 760px) { .sup-grid { grid-template-columns: repeat(3, 1fr); } }
+.sup { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 22px 12px; }
+.sup-logo { display: flex; align-items: center; justify-content: center; width: 100%; height: 240px; }
+.sup-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.sup p { margin: 0; }
+.sup-link { margin-top: auto; text-decoration: none; color: var(--gold-hi); }
 .sup-link svg { width: 18px; height: 18px; flex: none; }
 .sup-link:hover { border-color: var(--gold); }
-@media (max-width: 420px) { .sup-logo { width: 60px; height: 60px; } }

@@ -1,6 +1,7 @@
 import { useT } from '../../i18n/index.jsx';
 
 const SUPPLIERS = [
+  { key: 'vinegar', name: 'Alquería', group: 'vinegar', logo: '/suppliers/alqueria.png', ig: '' },
   { key: 'wine', name: 'La Casa del Vino', group: 'drinks', logo: '/suppliers/casa-del-vino.png', ig: 'https://www.instagram.com/lacasadelvinomendoza/' },
   { key: 'greens', name: 'Giokana', group: 'greens', logo: '/suppliers/giokana.png', ig: 'https://www.instagram.com/giokanamicrogreens/' },
 ];
@@ -23,21 +24,24 @@ export default function Suppliers() {
         <h2>{t('suppliers.title')}</h2>
         <p className="lead">{t('suppliers.sub')}</p>
       </div>
-      <div className="origin-grid">
+      <div className="sup-grid">
         {SUPPLIERS.map((s) => (
           <article key={s.key} className="rc sup">
-            <a href={s.ig} target="_blank" rel="noopener noreferrer" className="sup-logo" aria-label={`${s.name} - Instagram`}>
-              <img src={s.logo} alt={s.name} width="72" height="72" loading="lazy" />
-            </a>
-            <span>
-              <span className="tag">{t(`suppliers.${s.group}`)}</span>
-              <h3>{s.name}</h3>
-              <p>{t(`suppliers.${s.key}.d`)}</p>
+            {s.ig ? (
+              <a href={s.ig} target="_blank" rel="noopener noreferrer" className="sup-logo" aria-label={`${s.name} - Instagram`}>
+                <img src={s.logo} alt={s.name} loading="lazy" />
+              </a>
+            ) : (
+              <span className="sup-logo"><img src={s.logo} alt={s.name} loading="lazy" /></span>
+            )}
+            <span className="tag">{t(`suppliers.${s.group}`)}</span>
+            <p>{t(`suppliers.${s.key}.d`)}</p>
+            {s.ig && (
               <a href={s.ig} target="_blank" rel="noopener noreferrer" className="chip sup-link">
                 <InstagramGlyph />
                 {t('suppliers.ig')}
               </a>
-            </span>
+            )}
           </article>
         ))}
       </div>

@@ -347,6 +347,8 @@ export default {
   "suppliers.drinks": "Drycker",
   "suppliers.greens": "Microgreens",
   "suppliers.wine.d": "Vinbutik i hjärtat av Mendoza, med över 40 år i branschen och fler än 50 etiketter. Officiell dryckesleverantör.",
-  "suppliers.greens.d": "Ekologiska groddar och microgreens odlade i Mendoza.",
+  "suppliers.greens.d": "Företag som levererar frön och färdigt substrat för egen odling av ekologiska microgreens.",
+  "suppliers.vinegar": "Vinägrar",
+  "suppliers.vinegar.d": "Argentinas första vinodling för sortrena vinägrar. Internationella priser. Sedan 1990, med familjen Inchaurragas erfarenhet och tradition.",
   "suppliers.ig": "Visa på Instagram",
 };

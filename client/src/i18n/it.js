@@ -189,6 +189,8 @@ export default {
   'suppliers.drinks': 'Bevande',
   'suppliers.greens': 'Micro greens',
   'suppliers.wine.d': 'Enoteca nel cuore di Mendoza, con oltre 40 anni di attività e più di 50 etichette. Fornitore ufficiale di bevande.',
-  'suppliers.greens.d': 'Germogli e micro greens biologici coltivati a Mendoza.',
+  'suppliers.greens.d': 'Azienda che fornisce semi e substrato pronti all\'uso per l\'autocoltivazione di micro greens biologici.',
+  'suppliers.vinegar': 'Aceti',
+  'suppliers.vinegar.d': 'Prima Cantina di Aceti Varietali dell\'Argentina. Premi internazionali. Dal 1990, con la tradizione e l\'esperienza della Famiglia Inchaurraga.',
   'suppliers.ig': 'Vedi su Instagram',
 };

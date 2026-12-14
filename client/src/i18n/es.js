@@ -192,6 +192,8 @@ export default {
   'suppliers.drinks': 'Bebidas',
   'suppliers.greens': 'Micro greens',
   'suppliers.wine.d': 'Vinoteca en el corazón de Mendoza, con más de 40 años en el rubro y más de 50 etiquetas. Proveedor oficial de bebidas.',
-  'suppliers.greens.d': 'Brotes y micro greens orgánicos cultivados en Mendoza.',
+  'suppliers.greens.d': 'Empresa que provee semillas y sustrato listos para el autocultivo de micro greens orgánicos.',
+  'suppliers.vinegar': 'Vinagres',
+  'suppliers.vinegar.d': 'Primera Bodega de Vinagres Varietales de Argentina. Premios internacionales. Desde 1990, con la trayectoria y experiencia de Familia Inchaurraga.',
   'suppliers.ig': 'Ver en Instagram',
 };

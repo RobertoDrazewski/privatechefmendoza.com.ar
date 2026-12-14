@@ -184,6 +184,8 @@ export default {
   'suppliers.drinks': 'Drinks',
   'suppliers.greens': 'Micro greens',
   'suppliers.wine.d': 'Wine shop in the heart of Mendoza, with over 40 years in the trade and more than 50 labels. Official drinks supplier.',
-  'suppliers.greens.d': 'Organic sprouts and micro greens grown in Mendoza.',
+  'suppliers.greens.d': 'Company that supplies seeds and ready-to-use substrate for growing organic micro greens at home.',
+  'suppliers.vinegar': 'Vinegars',
+  'suppliers.vinegar.d': 'First Varietal Vinegar Winery in Argentina. International awards. Since 1990, with the experience and track record of the Inchaurraga Family.',
   'suppliers.ig': 'View on Instagram',
 };
