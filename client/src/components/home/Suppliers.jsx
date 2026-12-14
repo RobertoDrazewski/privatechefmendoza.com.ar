@@ -1,7 +1,7 @@
 import { useT } from '../../i18n/index.jsx';
 
 const SUPPLIERS = [
-  { key: 'vinegar', name: 'Alquería', group: 'vinegar', logo: '/suppliers/alqueria.png', ig: 'https://www.instagram.com/alqueriavinagresvarietales/' },
+  { key: 'vinegar', name: 'Alquería', group: 'vinegar', logo: '/suppliers/alqueria.png', light: true, ig: 'https://www.instagram.com/alqueriavinagresvarietales/' },
   { key: 'wine', name: 'La Casa del Vino', group: 'drinks', logo: '/suppliers/casa-del-vino.png', ig: 'https://www.instagram.com/lacasadelvinomendoza/' },
   { key: 'greens', name: 'Giokana', group: 'greens', logo: '/suppliers/giokana.png', ig: 'https://www.instagram.com/giokanamicrogreens/' },
 ];
@@ -28,11 +28,11 @@ export default function Suppliers() {
         {SUPPLIERS.map((s) => (
           <article key={s.key} className="rc sup">
             {s.ig ? (
-              <a href={s.ig} target="_blank" rel="noopener noreferrer" className="sup-logo" aria-label={`${s.name} - Instagram`}>
+              <a href={s.ig} target="_blank" rel="noopener noreferrer" className={`sup-logo${s.light ? ' light' : ''}`} aria-label={`${s.name} - Instagram`}>
                 <img src={s.logo} alt={s.name} loading="lazy" />
               </a>
             ) : (
-              <span className="sup-logo"><img src={s.logo} alt={s.name} loading="lazy" /></span>
+              <span className={`sup-logo${s.light ? ' light' : ''}`}><img src={s.logo} alt={s.name} loading="lazy" /></span>
             )}
             <span className="tag">{t(`suppliers.${s.group}`)}</span>
             <p>{t(`suppliers.${s.key}.d`)}</p>
