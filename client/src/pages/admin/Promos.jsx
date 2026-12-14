@@ -24,7 +24,7 @@ const nthSunday = (m, n) => { // m: 1-12; n-ésimo domingo del mes (próximo añ
 
 // Ideas listas para usar: la fecha se calcula sola (próxima vez que ocurre).
 const IDEAS = [
-  ['Vendimia: almuerzo después del Carrusel', () => nextOn(2, 26, 9), 'Vendimia, la temporada más alta de Mendoza: almuerzo privado para hasta 20 personas después del Carrusel de la Vendimia, con el chef cocinando en vivo y los invitados todavía con el ánimo de la fiesta.'],
+  ['Vendimia: almuerzos después del Carrusel', () => nextOn(2, 26, 9), 'Vendimia, la temporada más alta de Mendoza: almuerzo privado para hasta 20 personas después del Carrusel de la Vendimia, con el chef cocinando en vivo y los invitados todavía con el ánimo de la fiesta.'],
   ['Vendimia: cena antes de la Fiesta', () => nextOn(2, 26, 9), 'Vendimia: cena privada exclusiva antes de la Fiesta de la Vendimia para los turistas que llegan a Mendoza, con vista lejana al anfiteatro iluminado y el chef sirviendo.'],
   ['Reyes Magos', () => nextOn(1, 4, 3), 'Día de Reyes (6 de enero): los tres Reyes Magos comiendo los platos del chef en una mesa larga, con coronas y capas, y el chef sirviéndoles.'],
   ['San Valentín', () => nextOn(2, 12, 3), 'San Valentín con 50 % de descuento: «si cocino para vos, tu pareja y tu amante». Mesa íntima con tres comensales, velas y el chef sirviendo con picardía.'],
