@@ -133,6 +133,7 @@ export default {
   'about.p2': 'Trabajo con productos frescos y orgánicos, todo elaborado a mano, sin procesados ni aditivos industriales. Las verduras provienen de pequeños productores locales, para fomentar su crecimiento, y cada menú se crea por estación para garantizar la frescura.',
   'about.p3': 'Lo que más se vende no es el plato, sino la experiencia: su cocina se llena de aromas y, si lo desea, conversamos; soy muy sociable y con gusto respondo sus preguntas. Si prefiere el silencio, trabajo con total profesionalismo.',
   'about.p4': 'Trabajo solo por recomendación y fuera de las redes sociales: la confidencialidad y la privacidad de cada hogar se respetan siempre. Quienes ya fueron clientes pueden dejar su opinión en esta web.',
+  'nav.suppliers': 'Proveedores',
   'nav.referral': 'Recomendaciones', 'wine.perfect': 'Maridaje perfecto',
   'ref.share.code': 'Su código de reserva', 'ref.share.ph': 'Ej.: AB12CD34', 'ref.share.send': 'Enviar a un amigo', 'ref.share.copy': 'Copiar enlace', 'ref.share.copied': 'Enlace copiado', 'ref.share.contact': 'Contactar',
   'ref.share.note': 'El enlace lleva el código ya cargado: quien lo reciba solo debe reservar.', 'ref.share.msg': 'Le recomiendo a Robert Drążewski Abad, chef privado en Mendoza. Con este enlace tendrá un 20 % de descuento en su primer servicio: {link}',

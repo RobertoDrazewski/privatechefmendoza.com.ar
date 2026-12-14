@@ -125,6 +125,7 @@ export default {
   'about.p2': 'I work with fresh, organic produce, everything made by hand, with nothing processed and no industrial additives. Vegetables come from small local growers, to support their growth, and every menu is created by season to guarantee freshness.',
   'about.p3': 'What matters most is not the dish but the experience: your kitchen fills with aromas and, if you wish, we talk; I am very sociable and happy to answer your questions. If you prefer silence, I work with complete professionalism.',
   'about.p4': 'I work by recommendation only, away from social media: the confidentiality and privacy of every home are always respected. Past clients can leave a review on this website.',
+  'nav.suppliers': 'Suppliers',
   'nav.referral': 'Referrals', 'wine.perfect': 'Perfect pairing',
   'ref.share.code': 'Your booking code', 'ref.share.ph': 'e.g. AB12CD34', 'ref.share.send': 'Send to a friend', 'ref.share.copy': 'Copy link', 'ref.share.copied': 'Link copied', 'ref.share.contact': 'Contact',
   'ref.share.note': 'The link carries the code already filled in: whoever receives it only has to book.', 'ref.share.msg': 'I recommend Robert Drążewski Abad, private chef in Mendoza. With this link you get 20% off your first service: {link}',

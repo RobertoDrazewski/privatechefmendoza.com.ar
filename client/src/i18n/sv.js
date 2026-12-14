@@ -261,6 +261,7 @@ export default {
   "contact.error": "Vi kunde inte skicka din förfrågan. Försök igen om några minuter.",
   "contact.note": "Dina uppgifter används endast för att besvara dig och behandlas med full sekretess.",
   "footer.admin": "Administration",
+  "nav.suppliers": "Leverantörer",
   "nav.referral": "Rekommendationer",
   "wine.perfect": "Perfekt matchning",
   "ref.share.code": "Din bokningskod",

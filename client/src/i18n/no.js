@@ -261,6 +261,7 @@ export default {
   "contact.error": "Vi kunne ikke sende forespørselen din. Vennligst prøv igjen om noen minutter.",
   "contact.note": "Opplysningene dine brukes kun for å svare deg og behandles med full konfidensialitet.",
   "footer.admin": "Administrasjon",
+  "nav.suppliers": "Leverandører",
   "nav.referral": "Anbefalinger",
   "wine.perfect": "Perfekt vinanbefaling",
   "ref.share.code": "Din bestillingskode",

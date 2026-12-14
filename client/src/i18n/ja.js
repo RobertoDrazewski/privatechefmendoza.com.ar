@@ -261,6 +261,7 @@ export default {
   "contact.error": "お問い合わせを送信できませんでした。数分後にもう一度お試しください。",
   "contact.note": "お客様の情報はご返信のためだけに使用され、厳重に秘密が守られます。",
   "footer.admin": "管理",
+  "nav.suppliers": "仕入れ先",
   "nav.referral": "ご紹介",
   "wine.perfect": "最高のペアリング",
   "ref.share.code": "ご予約コード",

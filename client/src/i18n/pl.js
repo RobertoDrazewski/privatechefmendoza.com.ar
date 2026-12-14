@@ -261,6 +261,7 @@ export default {
   "contact.error": "Nie udało się wysłać Pana/Pani zapytania. Proszę spróbować ponownie za kilka minut.",
   "contact.note": "Pana/Pani dane są wykorzystywane wyłącznie do udzielenia odpowiedzi i są traktowane z pełną poufnością.",
   "footer.admin": "Administracja",
+  "nav.suppliers": "Dostawcy",
   "nav.referral": "Polecenia",
   "wine.perfect": "Idealne połączenie",
   "ref.share.code": "Pana/Pani kod rezerwacji",

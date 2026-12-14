@@ -130,6 +130,7 @@ export default {
   'about.p2': 'Lavoro con prodotti freschi e biologici, tutto fatto a mano, senza prodotti trasformati né additivi industriali. Le verdure arrivano da piccoli produttori locali, per sostenerne la crescita, e ogni menù è creato per stagione per garantire la freschezza.',
   'about.p3': 'Ciò che conta di più non è il piatto ma l’esperienza: la Sua cucina si riempie di profumi e, se lo desidera, conversiamo; sono molto socievole e rispondo volentieri alle Sue domande. Se preferisce il silenzio, lavoro con assoluta professionalità.',
   'about.p4': 'Lavoro solo su segnalazione e lontano dai social: la riservatezza e la privacy di ogni casa sono sempre rispettate. Chi è già stato cliente può lasciare un’opinione su questo sito.',
+  'nav.suppliers': 'Fornitori',
   'nav.referral': 'Segnalazioni', 'wine.perfect': 'Abbinamento perfetto',
   'ref.share.code': 'Il Suo codice di prenotazione', 'ref.share.ph': 'Es.: AB12CD34', 'ref.share.send': 'Invia a un amico', 'ref.share.copy': 'Copia il link', 'ref.share.copied': 'Link copiato', 'ref.share.contact': 'Contatti',
   'ref.share.note': 'Il link contiene già il codice: chi lo riceve deve solo prenotare.', 'ref.share.msg': 'Le consiglio Robert Drążewski Abad, chef privato a Mendoza. Con questo link avrà il 20 % di sconto sul primo servizio: {link}',

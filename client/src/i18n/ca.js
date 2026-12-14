@@ -261,6 +261,7 @@ export default {
   "contact.error": "No hem pogut enviar la seva consulta. Si us plau, ho intenti de nou d'aquí a uns minuts.",
   "contact.note": "Les seves dades s'utilitzen només per respondre-li i es tracten amb total confidencialitat.",
   "footer.admin": "Administració",
+  "nav.suppliers": "Proveïdors",
   "nav.referral": "Recomanacions",
   "wine.perfect": "Maridatge perfecte",
   "ref.share.code": "El seu codi de reserva",

@@ -261,6 +261,7 @@ export default {
   "contact.error": "Não foi possível enviar sua consulta. Por favor, tente novamente em alguns minutos.",
   "contact.note": "Seus dados são usados apenas para lhe responder e são tratados com total confidencialidade.",
   "footer.admin": "Administração",
+  "nav.suppliers": "Fornecedores",
   "nav.referral": "Indicações",
   "wine.perfect": "Harmonização perfeita",
   "ref.share.code": "Seu código de reserva",

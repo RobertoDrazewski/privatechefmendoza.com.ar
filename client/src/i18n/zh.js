@@ -261,6 +261,7 @@ export default {
   "contact.error": "我们未能发送您的咨询。请稍后几分钟再试一次。",
   "contact.note": "您的信息仅用于回复您，并会被严格保密。",
   "footer.admin": "管理",
+  "nav.suppliers": "供应商",
   "nav.referral": "推荐",
   "wine.perfect": "完美搭配",
   "ref.share.code": "您的预订代码",

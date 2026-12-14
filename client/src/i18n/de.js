@@ -261,6 +261,7 @@ export default {
   "contact.error": "Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es in ein paar Minuten erneut.",
   "contact.note": "Ihre Daten werden ausschließlich zur Beantwortung Ihrer Anfrage verwendet und vertraulich behandelt.",
   "footer.admin": "Verwaltung",
+  "nav.suppliers": "Lieferanten",
   "nav.referral": "Empfehlungen",
   "wine.perfect": "Perfekte Weinbegleitung",
   "ref.share.code": "Ihr Buchungscode",
