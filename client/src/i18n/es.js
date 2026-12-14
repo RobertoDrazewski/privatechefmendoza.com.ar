@@ -186,4 +186,11 @@ export default {
   'rv.sub': 'Deje sus estrellas y, si quiere, unas palabras. Puede firmar con su nombre de pila o de forma anónima.',
   'rv.text': 'Su opinión (opcional)',
   'rv.thanks': 'Muchas gracias. Su opinión fue recibida y se publicará una vez revisada.',
+  'suppliers.title': 'Nuestros proveedores',
+  'suppliers.sub': 'Trabajamos con comercios y productores locales de Mendoza, elegidos por su calidad.',
+  'suppliers.drinks': 'Bebidas',
+  'suppliers.greens': 'Micro greens',
+  'suppliers.wine.d': 'Vinoteca en el corazón de Mendoza, con más de 40 años en el rubro y más de 50 etiquetas. Proveedor oficial de bebidas.',
+  'suppliers.greens.d': 'Brotes y micro greens orgánicos cultivados en Mendoza.',
+  'suppliers.ig': 'Ver en Instagram',
 };

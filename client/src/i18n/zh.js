@@ -341,4 +341,11 @@ export default {
   "aboutme.s3": "天然酵种、面包和披萨",
   "aboutme.s4": "食品安全（HACCP）",
   "aboutme.s5": "西班牙语、英语和意大利语",
+  "suppliers.title": "我们的供应商",
+  "suppliers.sub": "我们与门多萨本地的商店和生产者合作，以品质为选择标准。",
+  "suppliers.drinks": "饮品",
+  "suppliers.greens": "微型蔬菜",
+  "suppliers.wine.d": "位于门多萨市中心的葡萄酒专卖店，拥有40多年经验和50多个酒标。官方饮品供应商。",
+  "suppliers.greens.d": "在门多萨种植的有机芽苗菜和微型蔬菜。",
+  "suppliers.ig": "在 Instagram 查看",
 };

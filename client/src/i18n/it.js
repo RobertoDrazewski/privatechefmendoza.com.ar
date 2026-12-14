@@ -183,4 +183,11 @@ export default {
   'rv.sub': 'Lasci le Sue stelle e, se vuole, qualche parola. Può firmare con il nome di battesimo o in forma anonima.',
   'rv.text': 'La Sua opinione (facoltativa)',
   'rv.thanks': 'Grazie di cuore. La Sua opinione è stata ricevuta e sarà pubblicata dopo la verifica.',
+  'suppliers.title': 'I nostri fornitori',
+  'suppliers.sub': 'Lavoriamo con negozi e produttori locali di Mendoza, scelti per la loro qualità.',
+  'suppliers.drinks': 'Bevande',
+  'suppliers.greens': 'Micro greens',
+  'suppliers.wine.d': 'Enoteca nel cuore di Mendoza, con oltre 40 anni di attività e più di 50 etichette. Fornitore ufficiale di bevande.',
+  'suppliers.greens.d': 'Germogli e micro greens biologici coltivati a Mendoza.',
+  'suppliers.ig': 'Vedi su Instagram',
 };

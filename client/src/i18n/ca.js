@@ -341,4 +341,11 @@ export default {
   "aboutme.s3": "Massa mare, pa i pizza",
   "aboutme.s4": "Seguretat alimentària (HACCP)",
   "aboutme.s5": "Espanyol, anglès i italià",
+  "suppliers.title": "Els nostres proveïdors",
+  "suppliers.sub": "Treballem amb comerços i productors locals de Mendoza, triats per la seva qualitat.",
+  "suppliers.drinks": "Begudes",
+  "suppliers.greens": "Micro greens",
+  "suppliers.wine.d": "Vinoteca al cor de Mendoza, amb més de 40 anys al sector i més de 50 etiquetes. Proveïdor oficial de begudes.",
+  "suppliers.greens.d": "Brots i micro greens orgànics cultivats a Mendoza.",
+  "suppliers.ig": "Veure a Instagram",
 };

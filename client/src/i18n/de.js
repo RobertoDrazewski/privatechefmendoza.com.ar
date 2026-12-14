@@ -341,4 +341,11 @@ export default {
   "aboutme.s3": "Sauerteig, Brot und Pizza",
   "aboutme.s4": "Lebensmittelsicherheit (HACCP)",
   "aboutme.s5": "Spanisch, Englisch und Italienisch",
+  "suppliers.title": "Unsere Lieferanten",
+  "suppliers.sub": "Wir arbeiten mit lokalen Geschäften und Erzeugern aus Mendoza, ausgewählt nach ihrer Qualität.",
+  "suppliers.drinks": "Getränke",
+  "suppliers.greens": "Microgreens",
+  "suppliers.wine.d": "Weinhandlung im Herzen von Mendoza, seit über 40 Jahren im Geschäft, mit mehr als 50 Etiketten. Offizieller Getränkelieferant.",
+  "suppliers.greens.d": "Biologische Sprossen und Microgreens, angebaut in Mendoza.",
+  "suppliers.ig": "Auf Instagram ansehen",
 };

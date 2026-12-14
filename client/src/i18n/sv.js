@@ -341,4 +341,11 @@ export default {
   "aboutme.s3": "Surdeg, bröd och pizza",
   "aboutme.s4": "Livsmedelssäkerhet (HACCP)",
   "aboutme.s5": "Spanska, engelska och italienska",
+  "suppliers.title": "Våra leverantörer",
+  "suppliers.sub": "Vi arbetar med lokala butiker och producenter i Mendoza, utvalda för sin kvalitet.",
+  "suppliers.drinks": "Drycker",
+  "suppliers.greens": "Microgreens",
+  "suppliers.wine.d": "Vinbutik i hjärtat av Mendoza, med över 40 år i branschen och fler än 50 etiketter. Officiell dryckesleverantör.",
+  "suppliers.greens.d": "Ekologiska groddar och microgreens odlade i Mendoza.",
+  "suppliers.ig": "Visa på Instagram",
 };

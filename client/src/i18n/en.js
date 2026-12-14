@@ -178,4 +178,11 @@ export default {
   'rv.sub': 'Leave your stars and, if you wish, a few words. You can sign with your first name or anonymously.',
   'rv.text': 'Your review (optional)',
   'rv.thanks': 'Thank you very much. Your review was received and will be published once checked.',
+  'suppliers.title': 'Our suppliers',
+  'suppliers.sub': 'We work with local shops and producers in Mendoza, chosen for their quality.',
+  'suppliers.drinks': 'Drinks',
+  'suppliers.greens': 'Micro greens',
+  'suppliers.wine.d': 'Wine shop in the heart of Mendoza, with over 40 years in the trade and more than 50 labels. Official drinks supplier.',
+  'suppliers.greens.d': 'Organic sprouts and micro greens grown in Mendoza.',
+  'suppliers.ig': 'View on Instagram',
 };

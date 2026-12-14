@@ -6,6 +6,7 @@ import Italian from '../components/home/Italian.jsx';
 import Grill from '../components/home/Grill.jsx';
 import Kids from '../components/home/Kids.jsx';
 import Origin from '../components/home/Origin.jsx';
+import Suppliers from '../components/home/Suppliers.jsx';
 import Special from '../components/home/Special.jsx';
 import How from '../components/home/How.jsx';
 import Community from '../components/home/Community.jsx';
@@ -22,6 +23,7 @@ export default function Home() {
       <Grill />
       <Kids />
       <Origin />
+      <Suppliers />
       <Special />
       <How />
       <Community />

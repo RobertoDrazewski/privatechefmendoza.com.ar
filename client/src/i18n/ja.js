@@ -341,4 +341,11 @@ export default {
   "aboutme.s3": "サワードウ、パン、ピッツァ",
   "aboutme.s4": "食品安全（HACCP）",
   "aboutme.s5": "スペイン語、英語、イタリア語",
+  "suppliers.title": "私たちのサプライヤー",
+  "suppliers.sub": "メンドサの地元の店舗と生産者の中から、品質を基準に選んだ方々と協力しています。",
+  "suppliers.drinks": "ドリンク",
+  "suppliers.greens": "マイクログリーン",
+  "suppliers.wine.d": "メンドサの中心にあるワインショップ。40年以上の歴史と50種類以上のラベル。公式ドリンクサプライヤーです。",
+  "suppliers.greens.d": "メンドサで栽培されたオーガニックのスプラウトとマイクログリーン。",
+  "suppliers.ig": "Instagramで見る",
 };

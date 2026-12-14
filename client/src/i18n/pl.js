@@ -341,4 +341,11 @@ export default {
   "aboutme.s3": "Sourdough, chleb i pizza",
   "aboutme.s4": "Bezpieczeństwo żywności (HACCP)",
   "aboutme.s5": "Hiszpański, angielski i włoski",
+  "suppliers.title": "Nasi dostawcy",
+  "suppliers.sub": "Współpracujemy z lokalnymi sklepami i producentami z Mendozy, wybranymi ze względu na jakość.",
+  "suppliers.drinks": "Napoje",
+  "suppliers.greens": "Microgreens",
+  "suppliers.wine.d": "Winiarnia w sercu Mendozy, ponad 40 lat na rynku i ponad 50 etykiet. Oficjalny dostawca napojów.",
+  "suppliers.greens.d": "Organiczne kiełki i microgreens uprawiane w Mendozie.",
+  "suppliers.ig": "Zobacz na Instagramie",
 };

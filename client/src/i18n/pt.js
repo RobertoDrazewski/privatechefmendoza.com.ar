@@ -341,4 +341,11 @@ export default {
   "aboutme.s3": "Massa madre, pão e pizza",
   "aboutme.s4": "Segurança alimentar (HACCP)",
   "aboutme.s5": "Espanhol, inglês e italiano",
+  "suppliers.title": "Nossos fornecedores",
+  "suppliers.sub": "Trabalhamos com lojas e produtores locais de Mendoza, escolhidos pela sua qualidade.",
+  "suppliers.drinks": "Bebidas",
+  "suppliers.greens": "Micro greens",
+  "suppliers.wine.d": "Vinoteca no coração de Mendoza, com mais de 40 anos no ramo e mais de 50 rótulos. Fornecedor oficial de bebidas.",
+  "suppliers.greens.d": "Brotos e micro greens orgânicos cultivados em Mendoza.",
+  "suppliers.ig": "Ver no Instagram",
 };
