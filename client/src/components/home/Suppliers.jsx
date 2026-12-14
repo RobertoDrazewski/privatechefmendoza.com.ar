@@ -1,7 +1,7 @@
 import { useT } from '../../i18n/index.jsx';
 
 const SUPPLIERS = [
-  { key: 'vinegar', name: 'Alquería', group: 'vinegar', logo: '/suppliers/alqueria.png', ig: '' },
+  { key: 'vinegar', name: 'Alquería', group: 'vinegar', logo: '/suppliers/alqueria.png', ig: 'https://www.instagram.com/alqueriavinagresvarietales/' },
   { key: 'wine', name: 'La Casa del Vino', group: 'drinks', logo: '/suppliers/casa-del-vino.png', ig: 'https://www.instagram.com/lacasadelvinomendoza/' },
   { key: 'greens', name: 'Giokana', group: 'greens', logo: '/suppliers/giokana.png', ig: 'https://www.instagram.com/giokanamicrogreens/' },
 ];
