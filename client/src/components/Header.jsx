@@ -4,7 +4,7 @@ import { BRAND } from '@shared/constants.js';
 import { LANGS, LANG_NAME, useT } from '../i18n/index.jsx';
 import { langPrefix } from '@shared/langs.js';
 
-const LINKS = ['about', 'menus', 'italian', 'grill', 'special', 'suppliers', 'how', 'referral', 'contact'];
+const LINKS = ['about', 'menus', 'italian', 'grill', 'special', 'suppliers', 'terranea', 'how', 'referral', 'contact'];
 
 export default function Header() {
   const { t, lang, setLang } = useT();

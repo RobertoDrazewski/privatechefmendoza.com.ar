@@ -262,6 +262,7 @@ export default {
   "contact.note": "Seus dados são usados apenas para lhe responder e são tratados com total confidencialidade.",
   "footer.admin": "Administração",
   "nav.suppliers": "Fornecedores",
+  "nav.terranea": "Terranea",
   "nav.referral": "Indicações",
   "wine.perfect": "Harmonização perfeita",
   "ref.share.code": "Seu código de reserva",
@@ -351,4 +352,9 @@ export default {
   "suppliers.vinegar": "Vinagres",
   "suppliers.vinegar.d": "Primeira Vinícola de Vinagres Varietais da Argentina. Prêmios internacionais. Desde 1990, com a trajetória e a experiência da Família Inchaurraga.",
   "suppliers.ig": "Ver no Instagram",
+  "terranea.title": "Parceria com a Terranea Casa Rural",
+  "terranea.badge": "Em breve, verão de 2027",
+  "terranea.bio": "Antiga casona restaurada em Russell, Maipú, numa propriedade de 6 hectares com vinhedo, olival e uma lagoa com deck. Hospeda até 7 pessoas.",
+  "terranea.coop": "Trabalhamos em conjunto: cozinhamos nos eventos e sunsets da propriedade, recebemos reservas que nos são encaminhadas e a Terranea nos recomenda aos seus hóspedes. As reservas da hospedagem são feitas no site deles.",
+  "terranea.alt": "Terranea Casa Rural, casona restaurada e propriedade",
 };

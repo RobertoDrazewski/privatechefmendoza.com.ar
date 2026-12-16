@@ -262,6 +262,7 @@ export default {
   "contact.note": "Dina uppgifter används endast för att besvara dig och behandlas med full sekretess.",
   "footer.admin": "Administration",
   "nav.suppliers": "Leverantörer",
+  "nav.terranea": "Terranea",
   "nav.referral": "Rekommendationer",
   "wine.perfect": "Perfekt matchning",
   "ref.share.code": "Din bokningskod",
@@ -351,4 +352,9 @@ export default {
   "suppliers.vinegar": "Vinägrar",
   "suppliers.vinegar.d": "Argentinas första vinodling för sortrena vinägrar. Internationella priser. Sedan 1990, med familjen Inchaurragas erfarenhet och tradition.",
   "suppliers.ig": "Visa på Instagram",
+  "terranea.title": "Samarbete med Terranea Casa Rural",
+  "terranea.badge": "Kommer snart, sommaren 2027",
+  "terranea.bio": "Restaurerad gammal casona i Russell, Maipú, på en gård om 6 hektar med vingård, olivlund och en sjö med brygga. Rymmer upp till 7 gäster.",
+  "terranea.coop": "Vi arbetar tillsammans: vi lagar mat vid gårdens evenemang och sunsets, tar emot bokningar som hänvisas till oss och Terranea rekommenderar oss till sina gäster. Bokning av boendet sker på deras webbplats.",
+  "terranea.alt": "Terranea Casa Rural, restaurerad casona och gård",
 };

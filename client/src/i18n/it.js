@@ -131,6 +131,7 @@ export default {
   'about.p3': 'Ciò che conta di più non è il piatto ma l’esperienza: la Sua cucina si riempie di profumi e, se lo desidera, conversiamo; sono molto socievole e rispondo volentieri alle Sue domande. Se preferisce il silenzio, lavoro con assoluta professionalità.',
   'about.p4': 'Lavoro solo su segnalazione e lontano dai social: la riservatezza e la privacy di ogni casa sono sempre rispettate. Chi è già stato cliente può lasciare un’opinione su questo sito.',
   'nav.suppliers': 'Fornitori',
+  'nav.terranea': 'Terranea',
   'nav.referral': 'Segnalazioni', 'wine.perfect': 'Abbinamento perfetto',
   'ref.share.code': 'Il Suo codice di prenotazione', 'ref.share.ph': 'Es.: AB12CD34', 'ref.share.send': 'Invia a un amico', 'ref.share.copy': 'Copia il link', 'ref.share.copied': 'Link copiato', 'ref.share.contact': 'Contatti',
   'ref.share.note': 'Il link contiene già il codice: chi lo riceve deve solo prenotare.', 'ref.share.msg': 'Le consiglio Robert Drążewski Abad, chef privato a Mendoza. Con questo link avrà il 20 % di sconto sul primo servizio: {link}',
@@ -193,4 +194,9 @@ export default {
   'suppliers.vinegar': 'Aceti',
   'suppliers.vinegar.d': 'Prima Cantina di Aceti Varietali dell\'Argentina. Premi internazionali. Dal 1990, con la tradizione e l\'esperienza della Famiglia Inchaurraga.',
   'suppliers.ig': 'Vedi su Instagram',
+  'terranea.title': 'Collaborazione con Terranea Casa Rural',
+  'terranea.badge': 'Prossimamente, estate 2027',
+  'terranea.bio': 'Antica casona restaurata a Russell, Maipú, in una tenuta di 6 ettari con vigneto, uliveto e un laghetto con molo. Ospita fino a 7 persone.',
+  'terranea.coop': 'Lavoriamo insieme: cuciniamo negli eventi e nei sunset della tenuta, riceviamo prenotazioni che ci vengono segnalate e Terranea ci consiglia ai suoi ospiti. Le prenotazioni dell\'alloggio si effettuano sul loro sito web.',
+  'terranea.alt': 'Terranea Casa Rural, casona restaurata e tenuta',
 };

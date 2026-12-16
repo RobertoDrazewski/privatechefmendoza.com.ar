@@ -262,6 +262,7 @@ export default {
   "contact.note": "お客様の情報はご返信のためだけに使用され、厳重に秘密が守られます。",
   "footer.admin": "管理",
   "nav.suppliers": "仕入れ先",
+  "nav.terranea": "Terranea",
   "nav.referral": "ご紹介",
   "wine.perfect": "最高のペアリング",
   "ref.share.code": "ご予約コード",
@@ -351,4 +352,9 @@ export default {
   "suppliers.vinegar": "ビネガー",
   "suppliers.vinegar.d": "アルゼンチン初の品種別ワインビネガー専門ワイナリー。国際的な受賞歴。1990年から、インチャウラガ家の伝統と経験とともに。",
   "suppliers.ig": "Instagramで見る",
+  "terranea.title": "Terranea Casa Rural との提携",
+  "terranea.badge": "まもなく、2027年夏",
+  "terranea.bio": "マイプーのルッセルにある、修復された古い邸宅。6ヘクタールの敷地にブドウ畑、オリーブ畑、桟橋のある池があり、最大7名が宿泊できます。",
+  "terranea.coop": "私たちは共同で取り組んでいます。敷地で開催されるイベントやサンセットで調理を担当し、ご紹介いただいた予約を受け付け、Terraneaは宿泊のお客様に私たちを紹介します。宿泊のご予約は同施設のウェブサイトで行います。",
+  "terranea.alt": "Terranea Casa Rural、修復された邸宅と敷地",
 };

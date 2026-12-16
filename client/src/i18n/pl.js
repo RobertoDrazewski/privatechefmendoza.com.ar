@@ -262,6 +262,7 @@ export default {
   "contact.note": "Pana/Pani dane są wykorzystywane wyłącznie do udzielenia odpowiedzi i są traktowane z pełną poufnością.",
   "footer.admin": "Administracja",
   "nav.suppliers": "Dostawcy",
+  "nav.terranea": "Terranea",
   "nav.referral": "Polecenia",
   "wine.perfect": "Idealne połączenie",
   "ref.share.code": "Pana/Pani kod rezerwacji",
@@ -351,4 +352,9 @@ export default {
   "suppliers.vinegar": "Octy",
   "suppliers.vinegar.d": "Pierwsza w Argentynie winiarnia octów szczepowych. Międzynarodowe nagrody. Od 1990 roku, z doświadczeniem i tradycją rodziny Inchaurraga.",
   "suppliers.ig": "Zobacz na Instagramie",
+  "terranea.title": "Współpraca z Terranea Casa Rural",
+  "terranea.badge": "Wkrótce, lato 2027",
+  "terranea.bio": "Odnowiona stara casona w Russell, Maipú, na 6-hektarowej posiadłości z winnicą, gajem oliwnym i jeziorkiem z pomostem. Pomieści do 7 osób.",
+  "terranea.coop": "Działamy razem: gotujemy podczas wydarzeń i sunsetów w posiadłości, przyjmujemy rezerwacje, które nam polecają, a Terranea poleca nas swoim gościom. Rezerwacji noclegów dokonuje się na ich stronie internetowej.",
+  "terranea.alt": "Terranea Casa Rural, odnowiona casona i posiadłość",
 };

@@ -262,6 +262,7 @@ export default {
   "contact.note": "您的信息仅用于回复您，并会被严格保密。",
   "footer.admin": "管理",
   "nav.suppliers": "供应商",
+  "nav.terranea": "Terranea",
   "nav.referral": "推荐",
   "wine.perfect": "完美搭配",
   "ref.share.code": "您的预订代码",
@@ -351,4 +352,9 @@ export default {
   "suppliers.vinegar": "葡萄酒醋",
   "suppliers.vinegar.d": "阿根廷首家单一品种葡萄酒醋酒庄。屡获国际奖项。自1990年起，传承因查拉加家族的经验与底蕴。",
   "suppliers.ig": "在 Instagram 查看",
+  "terranea.title": "与 Terranea Casa Rural 合作",
+  "terranea.badge": "即将推出，2027年夏季",
+  "terranea.bio": "位于迈普鲁拉塞尔的修复老宅，坐落在占地6公顷的庄园内，拥有葡萄园、橄榄园和带码头的湖泊。最多可入住7人。",
+  "terranea.coop": "我们携手合作：在庄园举办的活动和日落晚宴中由我们掌厨，接收转介的预订，Terranea 也会向住客推荐我们。住宿预订请在其官方网站完成。",
+  "terranea.alt": "Terranea Casa Rural，修复的老宅与庄园",
 };

@@ -126,6 +126,7 @@ export default {
   'about.p3': 'What matters most is not the dish but the experience: your kitchen fills with aromas and, if you wish, we talk; I am very sociable and happy to answer your questions. If you prefer silence, I work with complete professionalism.',
   'about.p4': 'I work by recommendation only, away from social media: the confidentiality and privacy of every home are always respected. Past clients can leave a review on this website.',
   'nav.suppliers': 'Suppliers',
+  'nav.terranea': 'Terranea',
   'nav.referral': 'Referrals', 'wine.perfect': 'Perfect pairing',
   'ref.share.code': 'Your booking code', 'ref.share.ph': 'e.g. AB12CD34', 'ref.share.send': 'Send to a friend', 'ref.share.copy': 'Copy link', 'ref.share.copied': 'Link copied', 'ref.share.contact': 'Contact',
   'ref.share.note': 'The link carries the code already filled in: whoever receives it only has to book.', 'ref.share.msg': 'I recommend Robert Drążewski Abad, private chef in Mendoza. With this link you get 20% off your first service: {link}',
@@ -188,4 +189,9 @@ export default {
   'suppliers.vinegar': 'Vinegars',
   'suppliers.vinegar.d': 'First Varietal Vinegar Winery in Argentina. International awards. Since 1990, with the experience and track record of the Inchaurraga Family.',
   'suppliers.ig': 'View on Instagram',
+  'terranea.title': 'Partnership with Terranea Casa Rural',
+  'terranea.badge': 'Coming soon, summer 2027',
+  'terranea.bio': 'Restored old farmhouse in Russell, Maipú, on a 6-hectare estate with vineyard, olive grove and a lagoon with a dock. Sleeps up to 7 guests.',
+  'terranea.coop': 'We work together: we cook at the events and sunsets held at the estate, we receive bookings referred to us, and Terranea recommends us to its guests. Accommodation bookings are made on their website.',
+  'terranea.alt': 'Terranea Casa Rural, restored farmhouse and estate',
 };

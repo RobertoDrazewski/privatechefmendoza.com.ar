@@ -1023,3 +1023,19 @@ body:has(.mobile-menu:not([hidden])) .chat { display: none; }
 .sup-link { margin-top: auto; text-decoration: none; color: var(--gold-hi); }
 .sup-link svg { width: 18px; height: 18px; flex: none; }
 .sup-link:hover { border-color: var(--gold); }
+
+/* ── Terranea: colaboración (carrusel de fotos + tarjeta) ── */
+.ter { display: grid; gap: 20px; align-items: stretch; }
+.ter .car { min-width: 0; }
+.ter .car-track { gap: 0; border-radius: var(--radius); border: 1px solid var(--line); }
+.ter-slide { aspect-ratio: 4 / 3; background: #0e0e10; }
+.ter-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ter .car-ctl { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 16px; }
+.rc.ter-card { grid-template-columns: 1fr; gap: 14px; align-content: start; }
+.ter-card p { color: var(--ink); font-size: 0.96rem; }
+.ter-card .tag { font-size: 0.72rem; }
+.sup-logo.ter-logo { height: 150px; }
+@media (min-width: 900px) {
+  .ter { grid-template-columns: 1.25fr 1fr; gap: 32px; }
+  .ter-slide { aspect-ratio: 5 / 4; }
+}

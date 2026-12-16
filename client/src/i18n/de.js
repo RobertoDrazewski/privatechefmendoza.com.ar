@@ -262,6 +262,7 @@ export default {
   "contact.note": "Ihre Daten werden ausschließlich zur Beantwortung Ihrer Anfrage verwendet und vertraulich behandelt.",
   "footer.admin": "Verwaltung",
   "nav.suppliers": "Lieferanten",
+  "nav.terranea": "Terranea",
   "nav.referral": "Empfehlungen",
   "wine.perfect": "Perfekte Weinbegleitung",
   "ref.share.code": "Ihr Buchungscode",
@@ -351,4 +352,9 @@ export default {
   "suppliers.vinegar": "Essig",
   "suppliers.vinegar.d": "Erste Essigkellerei für sortenreine Essige in Argentinien. Internationale Auszeichnungen. Seit 1990, mit der Erfahrung und Tradition der Familie Inchaurraga.",
   "suppliers.ig": "Auf Instagram ansehen",
+  "terranea.title": "Partnerschaft mit Terranea Casa Rural",
+  "terranea.badge": "Demnächst, Sommer 2027",
+  "terranea.bio": "Restauriertes altes Landhaus in Russell, Maipú, auf einem 6 Hektar großen Anwesen mit Weinberg, Olivenhain und einem See mit Steg. Platz für bis zu 7 Gäste.",
+  "terranea.coop": "Wir arbeiten zusammen: Wir kochen bei den Events und Sunsets auf dem Anwesen, erhalten vermittelte Buchungen, und Terranea empfiehlt uns seinen Gästen. Unterkunftsbuchungen erfolgen auf der Website von Terranea.",
+  "terranea.alt": "Terranea Casa Rural, restauriertes Landhaus und Anwesen",
 };

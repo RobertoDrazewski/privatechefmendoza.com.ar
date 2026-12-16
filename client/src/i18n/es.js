@@ -134,6 +134,7 @@ export default {
   'about.p3': 'Lo que más se vende no es el plato, sino la experiencia: su cocina se llena de aromas y, si lo desea, conversamos; soy muy sociable y con gusto respondo sus preguntas. Si prefiere el silencio, trabajo con total profesionalismo.',
   'about.p4': 'Trabajo solo por recomendación y fuera de las redes sociales: la confidencialidad y la privacidad de cada hogar se respetan siempre. Quienes ya fueron clientes pueden dejar su opinión en esta web.',
   'nav.suppliers': 'Proveedores',
+  'nav.terranea': 'Terranea',
   'nav.referral': 'Recomendaciones', 'wine.perfect': 'Maridaje perfecto',
   'ref.share.code': 'Su código de reserva', 'ref.share.ph': 'Ej.: AB12CD34', 'ref.share.send': 'Enviar a un amigo', 'ref.share.copy': 'Copiar enlace', 'ref.share.copied': 'Enlace copiado', 'ref.share.contact': 'Contactar',
   'ref.share.note': 'El enlace lleva el código ya cargado: quien lo reciba solo debe reservar.', 'ref.share.msg': 'Le recomiendo a Robert Drążewski Abad, chef privado en Mendoza. Con este enlace tendrá un 20 % de descuento en su primer servicio: {link}',
@@ -196,4 +197,9 @@ export default {
   'suppliers.vinegar': 'Vinagres',
   'suppliers.vinegar.d': 'Primera Bodega de Vinagres Varietales de Argentina. Premios internacionales. Desde 1990, con la trayectoria y experiencia de Familia Inchaurraga.',
   'suppliers.ig': 'Ver en Instagram',
+  'terranea.title': 'Alianza con Terranea Casa Rural',
+  'terranea.badge': 'Próximamente, verano 2027',
+  'terranea.bio': 'Casona antigua restaurada en Russell, Maipú, en una finca de 6 hectáreas con viñedo, olivar y una laguna con muelle. Aloja hasta 7 personas.',
+  'terranea.coop': 'Trabajamos en conjunto: cocinamos en los eventos y sunsets de la finca, recibimos reservas que nos derivan y Terranea nos recomienda a sus huéspedes. Las reservas del alojamiento se realizan en su sitio web.',
+  'terranea.alt': 'Terranea Casa Rural, casona restaurada y finca',
 };
