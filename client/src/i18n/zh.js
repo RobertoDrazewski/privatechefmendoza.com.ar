@@ -357,4 +357,5 @@ export default {
   "terranea.bio": "位于迈普鲁拉塞尔的修复老宅，坐落在占地6公顷的庄园内，拥有葡萄园、橄榄园和带码头的湖泊。最多可入住7人。",
   "terranea.coop": "我们携手合作：在庄园举办的活动和日落晚宴中由我们掌厨，接收转介的预订，Terranea 也会向住客推荐我们。住宿预订请在其官方网站完成。",
   "terranea.alt": "Terranea Casa Rural，修复的老宅与庄园",
+  "terranea.book": "在 Terranea 预订",
 };

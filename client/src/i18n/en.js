@@ -194,4 +194,5 @@ export default {
   'terranea.bio': 'Restored old farmhouse in Russell, Maipú, on a 6-hectare estate with vineyard, olive grove and a lagoon with a dock. Sleeps up to 7 guests.',
   'terranea.coop': 'We work together: we cook at the events and sunsets held at the estate, we receive bookings referred to us, and Terranea recommends us to its guests. Accommodation bookings are made on their website.',
   'terranea.alt': 'Terranea Casa Rural, restored farmhouse and estate',
+  'terranea.book': 'Book at Terranea',
 };

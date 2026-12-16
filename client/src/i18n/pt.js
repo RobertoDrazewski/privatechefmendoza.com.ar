@@ -357,4 +357,5 @@ export default {
   "terranea.bio": "Antiga casona restaurada em Russell, Maipú, numa propriedade de 6 hectares com vinhedo, olival e uma lagoa com deck. Hospeda até 7 pessoas.",
   "terranea.coop": "Trabalhamos em conjunto: cozinhamos nos eventos e sunsets da propriedade, recebemos reservas que nos são encaminhadas e a Terranea nos recomenda aos seus hóspedes. As reservas da hospedagem são feitas no site deles.",
   "terranea.alt": "Terranea Casa Rural, casona restaurada e propriedade",
+  "terranea.book": "Reservar na Terranea",
 };

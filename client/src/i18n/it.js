@@ -199,4 +199,5 @@ export default {
   'terranea.bio': 'Antica casona restaurata a Russell, Maipú, in una tenuta di 6 ettari con vigneto, uliveto e un laghetto con molo. Ospita fino a 7 persone.',
   'terranea.coop': 'Lavoriamo insieme: cuciniamo negli eventi e nei sunset della tenuta, riceviamo prenotazioni che ci vengono segnalate e Terranea ci consiglia ai suoi ospiti. Le prenotazioni dell\'alloggio si effettuano sul loro sito web.',
   'terranea.alt': 'Terranea Casa Rural, casona restaurata e tenuta',
+  'terranea.book': 'Prenota da Terranea',
 };

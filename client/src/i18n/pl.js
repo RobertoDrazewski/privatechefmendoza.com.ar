@@ -357,4 +357,5 @@ export default {
   "terranea.bio": "Odnowiona stara casona w Russell, Maipú, na 6-hektarowej posiadłości z winnicą, gajem oliwnym i jeziorkiem z pomostem. Pomieści do 7 osób.",
   "terranea.coop": "Działamy razem: gotujemy podczas wydarzeń i sunsetów w posiadłości, przyjmujemy rezerwacje, które nam polecają, a Terranea poleca nas swoim gościom. Rezerwacji noclegów dokonuje się na ich stronie internetowej.",
   "terranea.alt": "Terranea Casa Rural, odnowiona casona i posiadłość",
+  "terranea.book": "Zarezerwuj w Terranea",
 };

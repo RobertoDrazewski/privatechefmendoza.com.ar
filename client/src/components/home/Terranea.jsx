@@ -1,6 +1,7 @@
 import { useT } from '../../i18n/index.jsx';
 import Carousel from '../Carousel.jsx';
 
+const SITE = 'https://terraneacasarural.com.ar';
 const IG = 'https://www.instagram.com/terraneacasarural/';
 const PHOTOS = ['casa', 'laguna', 'atardecer', 'comedor', 'estar', 'olivar', 'vinedo'];
 
@@ -36,10 +37,15 @@ export default function Terranea() {
           <span className="tag">{t('terranea.badge')}</span>
           <p>{t('terranea.bio')}</p>
           <p>{t('terranea.coop')}</p>
-          <a href={IG} target="_blank" rel="noopener noreferrer" className="chip sup-link">
-            <InstagramGlyph />
-            {t('suppliers.ig')}
-          </a>
+          <div className="ter-actions">
+            <a href={SITE} target="_blank" rel="noopener noreferrer" className="btn gold ter-btn">
+              {t('terranea.book')}
+            </a>
+            <a href={IG} target="_blank" rel="noopener noreferrer" className="chip sup-link ter-btn">
+              <InstagramGlyph />
+              {t('suppliers.ig')}
+            </a>
+          </div>
         </article>
       </div>
     </section>

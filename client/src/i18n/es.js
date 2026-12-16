@@ -202,4 +202,5 @@ export default {
   'terranea.bio': 'Casona antigua restaurada en Russell, Maipú, en una finca de 6 hectáreas con viñedo, olivar y una laguna con muelle. Aloja hasta 7 personas.',
   'terranea.coop': 'Trabajamos en conjunto: cocinamos en los eventos y sunsets de la finca, recibimos reservas que nos derivan y Terranea nos recomienda a sus huéspedes. Las reservas del alojamiento se realizan en su sitio web.',
   'terranea.alt': 'Terranea Casa Rural, casona restaurada y finca',
+  'terranea.book': 'Reservar en Terranea',
 };

@@ -357,4 +357,5 @@ export default {
   "terranea.bio": "Restauriertes altes Landhaus in Russell, Maipú, auf einem 6 Hektar großen Anwesen mit Weinberg, Olivenhain und einem See mit Steg. Platz für bis zu 7 Gäste.",
   "terranea.coop": "Wir arbeiten zusammen: Wir kochen bei den Events und Sunsets auf dem Anwesen, erhalten vermittelte Buchungen, und Terranea empfiehlt uns seinen Gästen. Unterkunftsbuchungen erfolgen auf der Website von Terranea.",
   "terranea.alt": "Terranea Casa Rural, restauriertes Landhaus und Anwesen",
+  "terranea.book": "Bei Terranea buchen",
 };

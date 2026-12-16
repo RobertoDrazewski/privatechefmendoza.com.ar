@@ -357,4 +357,5 @@ export default {
   "terranea.bio": "Restaurert gammel casona i Russell, Maipú, på en eiendom på 6 hektar med vingård, oliventrær og en innsjø med brygge. Har plass til opptil 7 gjester.",
   "terranea.coop": "Vi samarbeider: vi lager mat på eiendommens arrangementer og sunsets, tar imot bookinger som henvises til oss, og Terranea anbefaler oss til sine gjester. Booking av overnatting skjer på deres nettside.",
   "terranea.alt": "Terranea Casa Rural, restaurert casona og eiendom",
+  "terranea.book": "Bestill hos Terranea",
 };
