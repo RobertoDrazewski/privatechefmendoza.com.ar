@@ -137,7 +137,7 @@ export default {
   "choose.fridge.hint": "Mit diesen Informationen gestalte ich das Menü vor meiner Ankunft und bestätige es Ihnen. Das Ergebnis hängt von den verfügbaren Produkten ab.",
   "date.title": "Datum und Uhrzeit auswählen",
   "date.min": "Reservierungen erfordern mindestens {n} Tage Vorlauf.",
-  "date.season": "Termine für {season}, die Jahreszeit Ihres Menüs.",
+  "date.seasonAuto": "Das Menü folgt der Jahreszeit des gewählten Datums: {season}.",
   "date.pick": "Wählen Sie einen Tag, um die Uhrzeit festzulegen.",
   "date.time": "Startzeit",
   "date.timeHint": "Zu der Uhrzeit, die Sie bevorzugen.",

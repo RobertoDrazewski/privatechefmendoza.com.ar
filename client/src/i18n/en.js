@@ -74,7 +74,7 @@ export default {
   'choose.fridge.ph': 'List the products you have (meat, vegetables, dairy, pantry), any restrictions and the number of guests…',
   'choose.fridge.hint': 'With this information I will design the menu before I arrive and confirm it with you. The result depends on the products available.',
 
-  'date.title': 'Select a date and time', 'date.min': 'Bookings require at least {n} days’ notice.', 'date.season': '{season} dates, the season of your menu.',
+  'date.title': 'Select a date and time', 'date.min': 'Bookings require at least {n} days’ notice.', 'date.seasonAuto': 'The menu follows the season of the date you choose: {season}.',
   'date.pick': 'Select a day to choose the time.',
   'date.time': 'Start time', 'date.timeHint': 'Whatever time suits you best.',
 

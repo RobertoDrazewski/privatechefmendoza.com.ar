@@ -1,9 +1,9 @@
-import { seasonOf, toISO } from '@shared/constants.js';
+import { toISO } from '@shared/constants.js';
 import { useT } from '../../i18n/index.jsx';
 import Icon from '../Icon.jsx';
 
 /** Calendario controlado: el padre aporta mes, disponibilidad y límites. */
-export default function Calendar({ cursor, onCursor, taken, value, onPick, min, max, season }) {
+export default function Calendar({ cursor, onCursor, taken, value, onPick, min, max }) {
   const { lang } = useT();
   const fmt = (opts, d) => new Intl.DateTimeFormat(lang, opts).format(d);
   const first = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
@@ -25,7 +25,7 @@ export default function Calendar({ cursor, onCursor, taken, value, onPick, min, 
         {Array.from({ length: days }, (_, i) => {
           const iso = toISO(new Date(cursor.getFullYear(), cursor.getMonth(), i + 1));
           const full = (taken[iso] || []).length > 0;
-          const off = iso < min || iso > max || full || (season && seasonOf(iso) !== season);
+          const off = iso < min || iso > max || full;
           return (
             <button key={iso} type="button" className={full ? 'full' : ''} disabled={off} aria-pressed={iso === value} onClick={() => onPick(iso)}>
               {i + 1}

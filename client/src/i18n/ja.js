@@ -137,7 +137,7 @@ export default {
   "choose.fridge.hint": "この情報をもとに、ご到着前にメニューを設計し、ご確認いただきます。仕上がりはご用意いただける食材によって異なります。",
   "date.title": "日付と時間を選択してください",
   "date.min": "ご予約は少なくとも {n} 日前までにお願いいたします。",
-  "date.season": "{season}の日時、メニューの季節です。",
+  "date.seasonAuto": "メニューは選んだ日付の季節に合わせます：{season}。",
   "date.pick": "時間を選ぶには日付を選択してください。",
   "date.time": "開始時刻",
   "date.timeHint": "ご希望の時間でかまいません。",

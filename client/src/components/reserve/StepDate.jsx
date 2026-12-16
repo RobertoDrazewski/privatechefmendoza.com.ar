@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { LIMITS, addDays, toISO } from '@shared/constants.js';
+import { LIMITS, addDays, seasonOf, toISO } from '@shared/constants.js';
 import { useT } from '../../i18n/index.jsx';
 import { api } from '../../lib/api.js';
 import Icon from '../Icon.jsx';
@@ -12,7 +12,7 @@ const MINUTES = ['00', '15', '30', '45'];
 export default function StepDate({ b }) {
   const { t } = useT();
   const { s, dispatch } = b;
-  const restricted = s.format === 'menu' || s.format === 'grill';
+  const seasonal = s.format === 'menu' || s.format === 'grill';
 
   const [hh, mm] = (s.slot || ':').split(':');
   const setTime = (h, m) => dispatch({ type: 'patch', patch: { slot: `${h}:${m}` } });
@@ -41,15 +41,12 @@ export default function StepDate({ b }) {
   return (
     <>
       <h2>{t('date.title')}</h2>
-      <p className="note">
-        {t('date.min', { n: LIMITS.minNoticeDays })}
-        {restricted && ` ${t('date.season', { season: t(`season.${s.season}`) })}`}
-      </p>
+      <p className="note">{t('date.min', { n: LIMITS.minNoticeDays })}</p>
       <Calendar
         cursor={cursor} onCursor={setCursor} taken={taken} min={min} max={max} value={s.date}
-        season={restricted ? s.season : null}
-        onPick={(date) => dispatch({ type: 'patch', patch: { date, slot: '' } })}
+        onPick={(date) => dispatch({ type: 'patch', patch: { date, slot: '', season: seasonOf(date) } })}
       />
+      {s.date && seasonal && <p className="note">{t('date.seasonAuto', { season: t(`season.${s.season}`) })}</p>}
       {s.date ? (
         <div className="time-pick">
           <span className="ico"><Icon name="clock" /></span>

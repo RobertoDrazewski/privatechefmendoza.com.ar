@@ -137,7 +137,7 @@ export default {
   "choose.fridge.hint": "有了这些信息，我会在抵达前为您设计菜单并与您确认。最终结果取决于现有食材。",
   "date.title": "请选择日期和时间",
   "date.min": "预订需至少提前 {n} 天。",
-  "date.season": "{season} 的日期，属于您菜单的季节。",
+  "date.seasonAuto": "菜单将按所选日期的季节安排：{season}。",
   "date.pick": "请选择一天以选择时间。",
   "date.time": "开始时间",
   "date.timeHint": "您方便的时间。",

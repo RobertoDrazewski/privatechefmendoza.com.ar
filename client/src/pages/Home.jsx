@@ -22,9 +22,9 @@ export default function Home() {
       <Italian />
       <Grill />
       <Kids />
+      <Special />
       <Origin />
       <Suppliers />
-      <Special />
       <How />
       <Community />
       <Contact />

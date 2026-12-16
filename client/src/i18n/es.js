@@ -79,7 +79,7 @@ export default {
   'choose.fridge.ph': 'Detalle los productos con que cuenta (carnes, verduras, lácteos, despensa), las restricciones y el número de comensales…',
   'choose.fridge.hint': 'Con esta información diseñaré el menú antes de mi llegada y se lo confirmaré. El resultado depende de los productos disponibles.',
 
-  'date.title': 'Seleccione fecha y horario', 'date.min': 'Las reservas requieren al menos {n} días de anticipación.', 'date.season': 'Fechas de {season}, estación de su menú.',
+  'date.title': 'Seleccione fecha y horario', 'date.min': 'Las reservas requieren al menos {n} días de anticipación.', 'date.seasonAuto': 'El menú sigue la estación de la fecha elegida: {season}.',
   'date.pick': 'Seleccione un día para elegir la hora.',
   'date.time': 'Hora de inicio', 'date.timeHint': 'A la hora que usted prefiera.',
 

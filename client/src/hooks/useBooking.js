@@ -29,8 +29,9 @@ const initial = (format) => ({
   ok: { grill: false, access: false, terms: false },
 });
 
-const dateFits = (s, format = s.format, season = s.season) =>
-  !s.date || !['menu', 'grill'].includes(format) || seasonOf(s.date) === season;
+// Menú y parrillada toman la estación de la fecha elegida; la fecha nunca queda bloqueada por la estación.
+const seasonal = (format) => format === 'menu' || format === 'grill';
+const withDateSeason = (s) => (s.date && seasonal(s.format) ? { ...s, season: seasonOf(s.date) } : s);
 
 function reducer(s, a) {
   switch (a.type) {
@@ -44,9 +45,10 @@ function reducer(s, a) {
       return { ...s, persons: a.value, starters: {}, lines: {}, desserts: {}, format };
     }
     case 'format':
-      return { ...s, format: a.value, date: dateFits(s, a.value) ? s.date : '', slot: dateFits(s, a.value) ? s.slot : '' };
+      return withDateSeason({ ...s, format: a.value });
     case 'season':
-      return { ...s, season: a.value, date: dateFits(s, s.format, a.value) ? s.date : '', slot: dateFits(s, s.format, a.value) ? s.slot : '' };
+      // Con una fecha ya elegida de otra estación, se vuelve a elegir el día.
+      return s.date && seasonal(s.format) && seasonOf(s.date) !== a.value ? { ...s, season: a.value, date: '', slot: '' } : { ...s, season: a.value };
     case 'count': {
       // No se puede superar la cantidad de comensales entre todas las opciones del grupo.
       const group = s[a.group];

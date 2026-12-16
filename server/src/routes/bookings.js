@@ -3,6 +3,7 @@ import rateLimit from 'express-rate-limit';
 import { codeSchema, bookingSchema, quoteSchema } from '../validation.js';
 import { newCode, store } from '../db.js';
 import { quote } from '../pricing.js';
+import { seasonOf } from '../../../shared/constants.js';
 import { bookingError, newHold } from '../services/booking.js';
 import { requireCaptcha } from '../services/turnstile.js';
 import { discountFor } from '../services/referral.js';
@@ -12,11 +13,17 @@ import { toUsd, usdRate } from '../services/fx.js';
 import { syncIfStale } from '../services/calendarSync.js';
 
 const router = Router();
+// Menú y parrillada toman la estación de la fecha elegida: la fecha nunca se bloquea por la estación.
+const withSeason = (selection, date) => {
+  if (date && (selection.format === 'menu' || selection.format === 'grill')) selection.season = seasonOf(date);
+};
+
 const writeLimit = rateLimit({ windowMs: 60 * 60 * 1000, limit: 30, standardHeaders: true, legacyHeaders: false });
 
 // Presupuesto: el precio aparece recién en el último paso.
 router.post('/quote', async (req, res) => {
   const { selection, zone, email, referral, date } = quoteSchema.parse(req.body);
+  withSeason(selection, date);
   const d = bestDiscount(discountFor(email, referral), date);
   const q = quote(selection, zone, d.pct);
   if (!q) return res.status(400).json({ error: 'zone' });
@@ -26,6 +33,7 @@ router.post('/quote', async (req, res) => {
 
 router.post('/', writeLimit, requireCaptcha, async (req, res) => {
   const { selection, zone, date, slot, client, referral } = bookingSchema.parse(req.body); // `utensils` ya fue validado
+  withSeason(selection, date);
   const d = bestDiscount(discountFor(client.email, referral), date);
   const q = quote(selection, zone, d.pct);
   if (!q) return res.status(400).json({ error: 'zone' });

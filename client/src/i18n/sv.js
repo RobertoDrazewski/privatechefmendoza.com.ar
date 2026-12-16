@@ -137,7 +137,7 @@ export default {
   "choose.fridge.hint": "Med denna information utformar jag menyn innan min ankomst och bekräftar den för er. Resultatet beror på de tillgängliga produkterna.",
   "date.title": "Välj datum och tid",
   "date.min": "Bokningar kräver minst {n} dagars framförhållning.",
-  "date.season": "Datum i {season}, säsongen för er meny.",
+  "date.seasonAuto": "Menyn följer årstiden för det valda datumet: {season}.",
   "date.pick": "Välj en dag för att välja tid.",
   "date.time": "Starttid",
   "date.timeHint": "Vid den tid ni önskar.",
