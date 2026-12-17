@@ -352,6 +352,8 @@ export default {
   "suppliers.vinegar": "Vinagres",
   "suppliers.vinegar.d": "Primeira Vinícola de Vinagres Varietais da Argentina. Prêmios internacionais. Desde 1990, com a trajetória e a experiência da Família Inchaurraga.",
   "suppliers.ig": "Ver no Instagram",
+  "suppliers.meat": "Carnes",
+  "suppliers.meat.d": "Carnes de primeira qualidade. Abate próprio e controlado. 6 filiais em Mendoza e mais de 20 anos de experiência.",
   "terranea.title": "Parceria com a Terranea Casa Rural",
   "terranea.badge": "Em breve, verão de 2027",
   "terranea.bio": "Antiga casona restaurada em Russell, Maipú, numa propriedade de 6 hectares com vinhedo, olival e uma lagoa com deck. Hospeda até 7 pessoas.",

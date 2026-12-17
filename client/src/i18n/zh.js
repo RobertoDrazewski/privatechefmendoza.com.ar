@@ -352,6 +352,8 @@ export default {
   "suppliers.vinegar": "葡萄酒醋",
   "suppliers.vinegar.d": "阿根廷首家单一品种葡萄酒醋酒庄。屡获国际奖项。自1990年起，传承因查拉加家族的经验与底蕴。",
   "suppliers.ig": "在 Instagram 查看",
+  "suppliers.meat": "肉类",
+  "suppliers.meat.d": "优质肉类，自有且受控的屠宰。在门多萨拥有6家分店，经验超过20年。",
   "terranea.title": "与 Terranea Casa Rural 合作",
   "terranea.badge": "即将推出，2027年夏季",
   "terranea.bio": "位于迈普鲁拉塞尔的修复老宅，坐落在占地6公顷的庄园内，拥有葡萄园、橄榄园和带码头的湖泊。最多可入住7人。",

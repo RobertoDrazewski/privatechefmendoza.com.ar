@@ -189,6 +189,8 @@ export default {
   'suppliers.vinegar': 'Vinegars',
   'suppliers.vinegar.d': 'First Varietal Vinegar Winery in Argentina. International awards. Since 1990, with the experience and track record of the Inchaurraga Family.',
   'suppliers.ig': 'View on Instagram',
+  'suppliers.meat': 'Meat',
+  'suppliers.meat.d': 'Top-quality meat with its own controlled slaughter. 6 branches in Mendoza and more than 20 years of experience.',
   'terranea.title': 'Partnership with Terranea Casa Rural',
   'terranea.badge': 'Coming soon, summer 2027',
   'terranea.bio': 'Restored old farmhouse in Russell, Maipú, on a 6-hectare estate with vineyard, olive grove and a lagoon with a dock. Sleeps up to 7 guests.',

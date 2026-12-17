@@ -352,6 +352,8 @@ export default {
   "suppliers.vinegar": "Essig",
   "suppliers.vinegar.d": "Erste Essigkellerei für sortenreine Essige in Argentinien. Internationale Auszeichnungen. Seit 1990, mit der Erfahrung und Tradition der Familie Inchaurraga.",
   "suppliers.ig": "Auf Instagram ansehen",
+  "suppliers.meat": "Fleisch",
+  "suppliers.meat.d": "Fleisch erster Qualität. Eigene, kontrollierte Schlachtung. 6 Filialen in Mendoza und mehr als 20 Jahre Erfahrung.",
   "terranea.title": "Partnerschaft mit Terranea Casa Rural",
   "terranea.badge": "Demnächst, Sommer 2027",
   "terranea.bio": "Restauriertes altes Landhaus in Russell, Maipú, auf einem 6 Hektar großen Anwesen mit Weinberg, Olivenhain und einem See mit Steg. Platz für bis zu 7 Gäste.",

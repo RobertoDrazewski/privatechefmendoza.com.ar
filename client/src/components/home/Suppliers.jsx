@@ -3,6 +3,7 @@ import { useT } from '../../i18n/index.jsx';
 const SUPPLIERS = [
   { key: 'vinegar', name: 'Alquería', group: 'vinegar', logo: '/suppliers/alqueria.png', light: true, ig: 'https://www.instagram.com/alqueriavinagresvarietales/' },
   { key: 'wine', name: 'La Casa del Vino', group: 'drinks', logo: '/suppliers/casa-del-vino.png', ig: 'https://www.instagram.com/lacasadelvinomendoza/' },
+  { key: 'meat', name: 'Carnes Arenas', group: 'meat', logo: '/suppliers/carnes-arenas.png', ig: 'https://www.instagram.com/carnesarenas.mza/' },
   { key: 'greens', name: 'Giokana', group: 'greens', logo: '/suppliers/giokana.png', ig: 'https://www.instagram.com/giokanamicrogreens/' },
 ];
 

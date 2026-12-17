@@ -352,6 +352,8 @@ export default {
   "suppliers.vinegar": "Octy",
   "suppliers.vinegar.d": "Pierwsza w Argentynie winiarnia octów szczepowych. Międzynarodowe nagrody. Od 1990 roku, z doświadczeniem i tradycją rodziny Inchaurraga.",
   "suppliers.ig": "Zobacz na Instagramie",
+  "suppliers.meat": "Mięso",
+  "suppliers.meat.d": "Mięso najwyższej jakości. Własny, kontrolowany ubój. 6 oddziałów w Mendozie i ponad 20 lat doświadczenia.",
   "terranea.title": "Współpraca z Terranea Casa Rural",
   "terranea.badge": "Wkrótce, lato 2027",
   "terranea.bio": "Odnowiona stara casona w Russell, Maipú, na 6-hektarowej posiadłości z winnicą, gajem oliwnym i jeziorkiem z pomostem. Pomieści do 7 osób.",

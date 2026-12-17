@@ -352,6 +352,8 @@ export default {
   "suppliers.vinegar": "Vinägrar",
   "suppliers.vinegar.d": "Argentinas första vinodling för sortrena vinägrar. Internationella priser. Sedan 1990, med familjen Inchaurragas erfarenhet och tradition.",
   "suppliers.ig": "Visa på Instagram",
+  "suppliers.meat": "Kött",
+  "suppliers.meat.d": "Kött av högsta kvalitet. Eget kontrollerat slakt. 6 butiker i Mendoza och över 20 års erfarenhet.",
   "terranea.title": "Samarbete med Terranea Casa Rural",
   "terranea.badge": "Kommer snart, sommaren 2027",
   "terranea.bio": "Restaurerad gammal casona i Russell, Maipú, på en gård om 6 hektar med vingård, olivlund och en sjö med brygga. Rymmer upp till 7 gäster.",

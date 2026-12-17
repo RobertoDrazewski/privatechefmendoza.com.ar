@@ -352,6 +352,8 @@ export default {
   "suppliers.vinegar": "Eddik",
   "suppliers.vinegar.d": "Argentinas første vingård for sortsrene eddiker. Internasjonale priser. Siden 1990, med familien Inchaurragas erfaring og tradisjon.",
   "suppliers.ig": "Se på Instagram",
+  "suppliers.meat": "Kjøtt",
+  "suppliers.meat.d": "Kjøtt av førsteklasses kvalitet. Eget, kontrollert slakteri. 6 filialer i Mendoza og over 20 års erfaring.",
   "terranea.title": "Samarbeid med Terranea Casa Rural",
   "terranea.badge": "Kommer snart, sommeren 2027",
   "terranea.bio": "Restaurert gammel casona i Russell, Maipú, på en eiendom på 6 hektar med vingård, oliventrær og en innsjø med brygge. Har plass til opptil 7 gjester.",

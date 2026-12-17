@@ -352,6 +352,8 @@ export default {
   "suppliers.vinegar": "ビネガー",
   "suppliers.vinegar.d": "アルゼンチン初の品種別ワインビネガー専門ワイナリー。国際的な受賞歴。1990年から、インチャウラガ家の伝統と経験とともに。",
   "suppliers.ig": "Instagramで見る",
+  "suppliers.meat": "精肉",
+  "suppliers.meat.d": "最高品質の肉。自社での管理された食肉処理。メンドーサに6店舗、20年以上の経験。",
   "terranea.title": "Terranea Casa Rural との提携",
   "terranea.badge": "まもなく、2027年夏",
   "terranea.bio": "マイプーのルッセルにある、修復された古い邸宅。6ヘクタールの敷地にブドウ畑、オリーブ畑、桟橋のある池があり、最大7名が宿泊できます。",

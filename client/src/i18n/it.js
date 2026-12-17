@@ -194,6 +194,8 @@ export default {
   'suppliers.vinegar': 'Aceti',
   'suppliers.vinegar.d': 'Prima Cantina di Aceti Varietali dell\'Argentina. Premi internazionali. Dal 1990, con la tradizione e l\'esperienza della Famiglia Inchaurraga.',
   'suppliers.ig': 'Vedi su Instagram',
+  'suppliers.meat': 'Carni',
+  'suppliers.meat.d': 'Carni di prima qualità. Macellazione propria e controllata. 6 sedi a Mendoza e oltre 20 anni di esperienza.',
   'terranea.title': 'Collaborazione con Terranea Casa Rural',
   'terranea.badge': 'Prossimamente, estate 2027',
   'terranea.bio': 'Antica casona restaurata a Russell, Maipú, in una tenuta di 6 ettari con vigneto, uliveto e un laghetto con molo. Ospita fino a 7 persone.',
