@@ -63,6 +63,17 @@ db.exec(`
     data BLOB NOT NULL,
     created_at INTEGER NOT NULL
   );
+  CREATE TABLE IF NOT EXISTS metrics (
+    id INTEGER PRIMARY KEY,
+    day TEXT NOT NULL,
+    event TEXT NOT NULL,
+    place TEXT,
+    visitor TEXT,                              -- código que cambia cada día: no identifica a nadie
+    lang TEXT,
+    origin TEXT,
+    device TEXT
+  );
+  CREATE INDEX IF NOT EXISTS idx_metrics_day ON metrics(day, event);
   CREATE TABLE IF NOT EXISTS reviews (
     id INTEGER PRIMARY KEY,
     booking_id INTEGER,                        -- ya no se exige: cualquiera puede opinar
@@ -241,5 +252,26 @@ export const store = {
   saveImage: (id, mime, buf) => q.putImage.run(id, mime, buf, Date.now()),
   image: (id) => q.getImage.get(id) || null,
   clearImage: (id) => q.delImage.run(id),
+  addMetric: (m) => db.prepare('INSERT INTO metrics (day, event, place, visitor, lang, origin, device) VALUES (?,?,?,?,?,?,?)').run(m.day, m.event, m.place, m.visitor, m.lang, m.origin, m.device),
+  /** Resumen de visitas de los últimos `days` días (hasta hoy, hora de Mendoza). */
+  metricsReport(days, today) {
+    const from = new Date(new Date(`${today}T12:00:00`).getTime() - (days - 1) * 86_400_000).toLocaleDateString('sv-SE');
+    const one = (sql, ...p) => db.prepare(sql).get(from, ...p);
+    const n = (event) => one('SELECT COUNT(*) AS n FROM metrics WHERE day >= ? AND event = ?', event).n;
+    const perDay = Object.fromEntries(db.prepare("SELECT day, COUNT(*) AS n FROM metrics WHERE day >= ? AND event = 'visit' GROUP BY day").all(from).map((r) => [r.day, r.n]));
+    const series = [];
+    for (let i = days - 1; i >= 0; i--) {
+      const d = new Date(new Date(`${today}T12:00:00`).getTime() - i * 86_400_000).toLocaleDateString('sv-SE');
+      series.push({ day: d, visits: perDay[d] || 0 });
+    }
+    const group = (col, event) => db.prepare(`SELECT COALESCE(${col}, 'n/d') AS name, COUNT(*) AS n FROM metrics WHERE day >= ? AND event = ? GROUP BY 1 ORDER BY n DESC LIMIT 8`).all(from, event);
+    return {
+      days, visits: n('visit'),
+      people: one("SELECT COUNT(DISTINCT day || visitor) AS n FROM metrics WHERE day >= ? AND event = 'visit'").n,
+      reserve: n('reserve'), instagram: n('instagram'), terranea: n('terranea'), series,
+      origins: group('origin', 'visit'), devices: group('device', 'visit'), langs: group('lang', 'visit'), places: group('place', 'instagram'),
+      since: db.prepare('SELECT MIN(day) AS d FROM metrics').get().d || null,
+    };
+  },
   photoCodes: () => new Set(q.photoCodes.all().map((r) => r.code)),
 };

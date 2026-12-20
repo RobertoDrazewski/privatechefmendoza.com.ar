@@ -15,6 +15,7 @@ import { LangProvider, loadDict } from './i18n/index.jsx';
 import { DEFAULT_LANG, LANGS, langFromPath, langPrefix } from '@shared/langs.js';
 import { CatalogProvider } from './catalog.jsx';
 import App from './App.jsx';
+import { startMetrics } from './lib/metrics.js';
 
 // En la raíz (español): quien ya eligió otro idioma, o navega en otro idioma, pasa a su versión. Los buscadores se quedan en español.
 let lang = langFromPath(window.location.pathname);
@@ -33,6 +34,7 @@ try {
 } catch { /* sin almacenamiento */ }
 
 if (!leaving) loadDict(lang).catch(() => loadDict('en')).then((dict) => {
+  startMetrics();
   createRoot(document.getElementById('root')).render(
     <React.StrictMode>
       <BrowserRouter basename={langPrefix(lang)}>

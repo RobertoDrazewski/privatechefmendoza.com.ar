@@ -33,6 +33,8 @@ export const admin = {
   delBlocks: (dates) => call('/blocks/bulk', 'DELETE', { dates }),
   clients: () => call('/clients'),
   accounting: () => call('/accounting'),
+  metrics: (days) => call(`/metrics?days=${days}`),
+  integration: () => call('/integration'),
   expenses: () => call('/expenses'),
   addExpense: (e) => call('/expenses', 'POST', e),
   delExpense: (id) => call(`/expenses/${id}`, 'DELETE'),

@@ -45,6 +45,8 @@ export const env = {
   googleServiceAccount: process.env.GOOGLE_SERVICE_ACCOUNT_JSON || '',
   // Clave en la URL del calendario que publicamos (/api/calendar/<clave>.ics). Vacía = no se publica.
   calendarToken: process.env.CALENDAR_TOKEN || '',
+  // Clave compartida con la web de Terranea (header x-integracion-clave). Vacía = la sincronización queda desactivada.
+  integrationKey: process.env.INTEGRATION_KEY || '',
   dbPath: process.env.DB_PATH || fileURLToPath(new URL('../data/chef.db', import.meta.url)),
   clientDist: fileURLToPath(new URL('../../client/dist', import.meta.url)),
 };

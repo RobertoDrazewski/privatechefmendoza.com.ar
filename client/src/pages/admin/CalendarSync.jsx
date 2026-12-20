@@ -6,6 +6,8 @@ const KIND = {
   web: { label: 'Reserva de la web', cls: 'web' },
   external: { label: 'Reservado en Airbnb', cls: 'external' },
   block: { label: 'Bloqueado por mí', cls: 'block' },
+  terranea: { label: 'Huéspedes en Terranea', cls: 'terranea' },
+  terraneaEvent: { label: 'Evento en Terranea', cls: 'terraneaEvent' },
 };
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const iso = (y, m, d) => `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
@@ -27,6 +29,7 @@ export default function CalendarSync() {
 
   const byDate = {};
   data.entries.filter((e) => e.kind !== 'ignored').forEach((e) => { (byDate[e.date] ||= []).push(e); });
+  Object.values(byDate).forEach((l) => l.sort((a, b) => (a.kind === 'terranea') - (b.kind === 'terranea')));
   const today = todayIso();
   const move = (n) => { const d = new Date(cur.y, cur.m + n, 1); setCur({ y: d.getFullYear(), m: d.getMonth() }); setSel(''); };
 
@@ -35,7 +38,8 @@ export default function CalendarSync() {
   const cells = [...Array(first).fill(null), ...Array.from({ length: total }, (_, i) => i + 1)];
 
   const list = sel ? byDate[sel] || [] : [];
-  const onlyMine = list.length > 0 && list.every((e) => e.kind === 'block');
+  const real = list.filter((e) => e.kind !== 'terranea');
+  const onlyMine = real.length > 0 && real.every((e) => e.kind === 'block');
   const last = data.status;
   const g = data.google;
 
@@ -55,7 +59,7 @@ export default function CalendarSync() {
             if (!d) return <span key={i} />;
             const date = iso(cur.y, cur.m, d);
             const l = byDate[date] || [];
-            const kinds = new Set(l.map((e) => e.kind));
+            const kinds = new Set(l.map((e) => e.kind).filter((k) => k !== 'terranea'));
             const cls = ['cal-day', l[0] ? KIND[l[0].kind].cls : '', date < today ? 'past' : '', date === today ? 'today' : '', kinds.size > 1 || l.filter((e) => e.kind === 'web').length > 1 ? 'clash' : ''].join(' ');
             return <button key={i} type="button" className={cls} aria-pressed={sel === date} onClick={() => setSel(sel === date ? '' : date)}>{d}</button>;
           })}
@@ -63,6 +67,8 @@ export default function CalendarSync() {
         <p className="cal-legend">
           <span><i className="dot web" />Web</span>
           <span><i className="dot external" />Airbnb</span>
+          <span><i className="dot terranea" />Huéspedes de Terranea</span>
+          <span><i className="dot terraneaEvent" />Evento Terranea</span>
           <span><i className="dot block" />Bloqueado por mí</span>
         </p>
       </section>
@@ -71,12 +77,12 @@ export default function CalendarSync() {
         <section className="card cal-detail">
           <h3 style={{ textTransform: 'capitalize' }}>{longDate(sel)}</h3>
           {list.length === 0 && <p className="mute">Día libre.</p>}
-          {list.map((e, i) => <p key={i} className="cal-entry"><i className={`dot ${KIND[e.kind].cls}`} />{e.kind === 'external' ? `${KIND.external.label}${e.label ? ` · ${e.label.split(' · ').slice(1).join(' · ')}` : ''}` : KIND[e.kind].label}{e.code ? ` · ${e.code}` : ''}</p>)}
-          {list.length === 0 && <button className="btn gold" disabled={busy} onClick={() => run(() => admin.addBlock(sel, 'all'))}>{busy ? 'Bloqueando…' : 'Bloquear este día'}</button>}
+          {list.map((e, i) => <p key={i} className="cal-entry"><i className={`dot ${KIND[e.kind].cls}`} />{e.kind === 'external' || e.kind === 'terranea' || e.kind === 'terraneaEvent' ? `${KIND[e.kind].label}${e.label ? ` · ${e.label.split(' · ').slice(1).join(' · ')}` : ''}` : KIND[e.kind].label}{e.code ? ` · ${e.code}` : ''}</p>)}
+          {real.length === 0 && <button className="btn gold" disabled={busy} onClick={() => run(() => admin.addBlock(sel, 'all'))}>{busy ? 'Bloqueando…' : 'Bloquear este día'}</button>}
           {onlyMine && <button className="btn" disabled={busy} onClick={() => run(() => admin.delBlock(sel, 'all'))}>{busy ? 'Liberando…' : 'Liberar este día'}</button>}
           {list.some((e) => e.kind === 'web') && <p className="mute">Esta reserva se gestiona en la pestaña Reservas.</p>}
           {list.some((e) => e.kind === 'external') && <p className="mute">Viene de Airbnb: se libera desde Airbnb.</p>}
-          {(list.length === 0 || onlyMine) && <p className="mute">El cambio le llega a Airbnb en unos minutos (Airbnb puede tardar algunas horas más en mostrarlo).</p>}
+          {(real.length === 0 || onlyMine) && <p className="mute">El cambio le llega a Airbnb en unos minutos (Airbnb puede tardar algunas horas más en mostrarlo).</p>}
         </section>
       )}
 

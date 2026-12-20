@@ -43,6 +43,11 @@ const block = z.object({ date: isoDate, slot: z.literal('all').default('all') })
 const received = (b) => (b.status === 'paid' || b.status === 'done' ? b.quote.total : 0);
 
 router.get('/check', (_req, res) => ok(res));
+router.get('/metrics', (req, res) => {
+  const days = Math.min(Math.max(Number(req.query.days) || 30, 1), 365);
+  res.json(store.metricsReport(days, new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Argentina/Mendoza' })));
+});
+router.get('/integration', (_req, res) => res.json({ enabled: Boolean(env.integrationKey), terranea: store.getSetting('terraneaSync') }));
 
 // ── Reservas ───────────────────────────────────────────
 // Cada reserva trae su plan de tiempos y el costo estimado de los productos a los precios vigentes.
@@ -150,7 +155,7 @@ router.get('/calendar', (_req, res) => {
     .filter((b) => b.status === 'paid' || b.status === 'done' || (b.status === 'pending' && b.hold_until > now))
     .map((b) => ({ date: b.date, kind: 'web', label: b.status === 'pending' ? 'Web · sin pagar' : 'Web · reservada', code: b.code }));
   const blocks = store.allBlocks().map((k) => ({ date: k.date, kind: 'block', label: 'Bloqueado por mí' }));
-  const external = store.allExternal().map((r) => ({ date: r.date, kind: r.blocking ? 'external' : 'ignored', label: `${r.source} · ${r.summary || 'ocupado'}`, source: r.source }));
+  const external = store.allExternal().map((r) => ({ date: r.date, kind: r.source === 'terranea' ? (r.blocking ? 'terraneaEvent' : 'terranea') : r.blocking ? 'external' : 'ignored', label: `${r.source} · ${r.summary || 'ocupado'}`, source: r.source }));
   res.json({
     configured: env.icalSources.length > 0 || Boolean(env.googleCalendarId && env.googleServiceAccount),
     sources: env.icalSources.map((s) => s.name),

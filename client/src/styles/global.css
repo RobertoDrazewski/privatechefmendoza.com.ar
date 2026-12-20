@@ -887,6 +887,9 @@ body { overflow-x: clip; }
 .cal-legend span, .cal-entry { display: inline-flex; align-items: center; gap: 8px; }
 .cal-entry { margin: 0; }
 .dot { display: inline-block; width: 12px; height: 12px; border-radius: 4px; flex: none; }
+.cal-day.terranea:not(.external):not(.web) { background: #2f6b4f; color: #fff; border-color: transparent; }
+.cal-day.terraneaEvent { background: #8a3d6b; color: #fff; border-color: transparent; }
+.dot.terranea { background: #2f6b4f; } .dot.terraneaEvent { background: #8a3d6b; }
 .dot.web { background: #c9a24b; } .dot.external { background: #3b6ea5; } .dot.block { background: #6d6558; }
 .cal-detail { border-color: var(--gold); }
 .cal-status { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
@@ -1043,3 +1046,15 @@ body:has(.mobile-menu:not([hidden])) .chat { display: none; }
 .ter-actions { display: grid; gap: 10px; margin-top: 6px; }
 .ter-actions .ter-btn { width: 100%; justify-content: center; text-align: center; text-decoration: none; box-sizing: border-box; }
 .ter-actions .chip.ter-btn { margin-top: 0; }
+
+/* Visitas */
+.visits-period { display: flex; gap: .4rem; }
+.visits-bars { display: flex; align-items: flex-end; gap: 2px; height: 9rem; margin: .75rem 0 .4rem; }
+.visits-bars div { flex: 1; height: 100%; display: flex; align-items: flex-end; min-width: 0; }
+.visits-bars i { display: block; width: 100%; min-height: 2px; background: #c9a24b; border-radius: 2px 2px 0 0; }
+.visits-foot { display: flex; justify-content: space-between; gap: .5rem; font-size: .85rem; }
+.visits-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.visits-list ul { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .55rem; }
+.visits-list li { position: relative; display: flex; justify-content: space-between; gap: .75rem; padding: .35rem .5rem; overflow: hidden; border-radius: 6px; }
+.visits-list li i { position: absolute; inset: 0 auto 0 0; background: rgba(201, 162, 75, .22); z-index: 0; }
+.visits-list li span, .visits-list li b { position: relative; z-index: 1; }
