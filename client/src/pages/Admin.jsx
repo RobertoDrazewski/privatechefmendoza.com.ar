@@ -22,7 +22,7 @@ const TABS = [
   ['home', 'INICIO', House, 'INICIO', null],
   ['bookings', 'RESERVAS', ClipboardList, 'RESERVAS', Bookings],
   ['calendar', 'CALENDARIO', CalendarDays, 'CALEND.', CalendarSync],
-  ['accounting', 'CONTABILIDAD', ChartColumn, 'CONTAB.', Accounting],
+  ['accounting', 'NÚMEROS', ChartColumn, 'NÚMEROS', Accounting],
   ['visits', 'VISITAS', Eye, 'VISITAS', Visits],
   ['clients', 'CLIENTES', Users, 'CLIENTES', Clients],
   ['menus', 'MENÚS', ChefHat, 'MENÚS', Menus],
