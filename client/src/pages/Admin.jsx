@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { BookOpen, ChartColumn, ChefHat, ClipboardList, CalendarDays, Eye, Globe, House, LogOut, Megaphone, ShoppingBasket, Star, Store, Tag, Users } from 'lucide-react';
 import { admin, token } from '../lib/adminApi.js';
 import { BRAND } from '@shared/constants.js';
 import Accounting from './admin/Accounting.jsx';
@@ -12,20 +13,25 @@ import Reviews from './admin/Reviews.jsx';
 import CalendarSync from './admin/CalendarSync.jsx';
 import Promos from './admin/Promos.jsx';
 import Visits from './admin/Visits.jsx';
-import PushToggle from './admin/PushToggle.jsx';
+import ClockWeather, { useWeather } from './admin/ClockWeather.jsx';
+import Overview from './admin/Overview.jsx';
+import Providers from './admin/Providers.jsx';
 
+// id, nombre, ícono, nombre corto para la barra de abajo del celular, pantalla
 const TABS = [
-  ['bookings', 'Reservas', Bookings],
-  ['calendar', 'Calendario', CalendarSync],
-  ['accounting', 'Contabilidad', Accounting],
-  ['visits', 'Visitas', Visits],
-  ['clients', 'Clientes', Clients],
-  ['menus', 'Menús', Menus],
-  ['recipes', 'Recetas', Recipes],
-  ['supplies', 'Insumos', Supplies],
-  ['prices', 'Tarifas', Prices],
-  ['promos', 'Promociones', Promos],
-  ['reviews', 'Reseñas', Reviews],
+  ['home', 'INICIO', House, 'INICIO', null],
+  ['bookings', 'RESERVAS', ClipboardList, 'RESERVAS', Bookings],
+  ['calendar', 'CALENDARIO', CalendarDays, 'CALEND.', CalendarSync],
+  ['accounting', 'CONTABILIDAD', ChartColumn, 'CONTAB.', Accounting],
+  ['visits', 'VISITAS', Eye, 'VISITAS', Visits],
+  ['clients', 'CLIENTES', Users, 'CLIENTES', Clients],
+  ['menus', 'MENÚS', ChefHat, 'MENÚS', Menus],
+  ['recipes', 'RECETAS', BookOpen, 'RECETAS', Recipes],
+  ['supplies', 'INSUMOS', ShoppingBasket, 'INSUMOS', Supplies],
+  ['providers', 'PROVEEDORES', Store, 'PROVEED.', Providers],
+  ['prices', 'TARIFAS', Tag, 'TARIFAS', Prices],
+  ['promos', 'PROMOCIONES', Megaphone, 'PROMOS', Promos],
+  ['reviews', 'RESEÑAS', Star, 'RESEÑAS', Reviews],
 ];
 
 function Login({ onOk }) {
@@ -56,7 +62,8 @@ function Login({ onOk }) {
 export default function Admin() {
   const [authed, setAuthed] = useState(false);
   const [checking, setChecking] = useState(!!token.get());
-  const [tab, setTab] = useState('bookings');
+  const [tab, setTab] = useState('home');
+  const weather = useWeather();
 
   useEffect(() => {
     document.title = `Admin · ${BRAND}`;
@@ -66,21 +73,27 @@ export default function Admin() {
   if (checking) return null;
   if (!authed) return <Login onOk={() => setAuthed(true)} />;
 
-  const Panel = TABS.find(([k]) => k === tab)[2];
+  const Panel = TABS.find(([k]) => k === tab)[4];
+  const go = (k) => { setTab(k); window.scrollTo(0, 0); };
   return (
-    <main className="wrap admin">
-      <header className="admin-top">
-        <div><p className="kicker">Panel de control</p><h2>{BRAND}</h2></div>
-        <div className="admin-actions">
-          <PushToggle />
-          <a className="btn sm" href="/">Volver a la web</a>
-          <button className="btn sm" onClick={() => { token.clear(); window.location.assign('/'); }}>Salir</button>
+    <div className="admin shell">
+      <header className="sh-head">
+        <span className="sh-brand"><img src="/sello.svg" alt="" width="36" height="36" />Private Chef Mendoza</span>
+        <ClockWeather weather={weather} />
+        <div className="sh-actions">
+          <span className="sh-me"><span className="sh-avatar">C</span><span className="sh-name">Chef</span></span>
+          <a className="sh-icon" href="/" aria-label="Volver a la web"><Globe size={24} /><span>VOLVER A LA WEB</span></a>
+          <button type="button" className="sh-icon" aria-label="Salir" onClick={() => { token.clear(); window.location.assign('/'); }}><LogOut size={24} /><span>SALIR</span></button>
         </div>
       </header>
-      <nav className="admin-nav" aria-label="Secciones">
-        {TABS.map(([k, label]) => <button key={k} aria-pressed={tab === k} onClick={() => setTab(k)}>{label}</button>)}
+      <nav className="sh-nav" aria-label="Herramientas">
+        {TABS.map(([k, label, Ico, short]) => (
+          <button key={k} type="button" className={tab === k ? 'on' : ''} aria-current={tab === k ? 'page' : undefined} aria-label={label} onClick={() => go(k)}>
+            <Ico size={24} /><span className="n-long">{label}</span><span className="n-short">{short}</span>
+          </button>
+        ))}
       </nav>
-      <Panel />
-    </main>
+      <main className="sh-main"><div className="sh-wrap">{tab === 'home' ? <Overview weather={weather} go={go} /> : <Panel />}</div></main>
+    </div>
   );
 }

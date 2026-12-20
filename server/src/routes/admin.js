@@ -51,6 +51,45 @@ const block = z.object({ date: isoDate, slot: z.literal('all').default('all') })
 const received = (b) => (b.status === 'paid' || b.status === 'done' ? b.quote.total : 0);
 
 router.get('/check', (_req, res) => ok(res));
+
+// Clima de Maipú, sin clave ni costo: se guarda 15 minutos para no consultar de más.
+let weatherCache = { at: 0, data: null };
+router.get('/weather', async (_req, res) => {
+  if (weatherCache.data && Date.now() - weatherCache.at < 15 * 60 * 1000) return res.json(weatherCache.data);
+  try {
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=-33.0&longitude=-68.79&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FArgentina%2FMendoza&forecast_days=4';
+    const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    if (!r.ok) throw new Error(String(r.status));
+    const j = await r.json();
+    weatherCache = { at: Date.now(), data: {
+      now: { temp: Math.round(j.current.temperature_2m), code: j.current.weather_code, wind: Math.round(j.current.wind_speed_10m), humidity: j.current.relative_humidity_2m },
+      days: j.daily.time.map((d, i) => ({ date: d, code: j.daily.weather_code[i], max: Math.round(j.daily.temperature_2m_max[i]), min: Math.round(j.daily.temperature_2m_min[i]), rain: j.daily.precipitation_probability_max[i] })),
+    } };
+    res.json(weatherCache.data);
+  } catch (e) {
+    if (weatherCache.data) return res.json(weatherCache.data);
+    res.status(502).json({ error: 'weather' });
+  }
+});
+
+// Agenda de proveedores de eventos (baños, mesas y sillas, cocina, mozos).
+const txt = (v, n = 160) => String(v ?? '').trim().slice(0, n);
+const providerOf = (b = {}) => ({ name: txt(b.name, 120), trade: txt(b.trade, 120), contact: txt(b.contact), whatsapp: String(b.whatsapp ?? '').replace(/\D/g, '').slice(0, 20), phone: txt(b.phone, 120), email: txt(b.email, 120), note: txt(b.note, 1000) });
+router.get('/providers', (_req, res) => res.json(store.providers()));
+router.post('/providers', (req, res) => {
+  const p = providerOf(req.body);
+  if (!p.name) return res.status(400).json({ error: 'invalid' });
+  res.status(201).json({ ok: true, id: store.addProvider(p) });
+});
+router.put('/providers/:id', (req, res) => {
+  const p = providerOf(req.body);
+  const id = Number(req.params.id) || 0;
+  if (!p.name) return res.status(400).json({ error: 'invalid' });
+  if (!store.providerExists(id)) return res.status(404).json({ error: 'not_found' });
+  store.editProvider(id, p);
+  ok(res);
+});
+router.delete('/providers/:id', (req, res) => { store.delProvider(Number(req.params.id) || 0); ok(res); });
 router.get('/metrics', (req, res) => {
   const days = Math.min(Math.max(Number(req.query.days) || 30, 1), 365);
   res.json(store.metricsReport(days, new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Argentina/Mendoza' })));

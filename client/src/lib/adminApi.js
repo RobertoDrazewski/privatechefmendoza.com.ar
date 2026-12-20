@@ -18,6 +18,10 @@ async function call(path, method = 'GET', body) {
 
 export const admin = {
   check: () => call('/check'),
+  weather: () => call('/weather'),
+  providers: () => call('/providers'),
+  saveProvider: (id, body) => call(id ? `/providers/${id}` : '/providers', id ? 'PUT' : 'POST', body),
+  delProvider: (id) => call(`/providers/${id}`, 'DELETE'),
   pushKey: () => call('/push/key'),
   pushSubscribe: (sub) => call('/push/subscribe', 'POST', sub),
   pushUnsubscribe: (endpoint) => call('/push/unsubscribe', 'POST', { endpoint }),

@@ -45,6 +45,10 @@ db.exec(`
     auth TEXT NOT NULL,
     created_at INTEGER NOT NULL
   );
+  CREATE TABLE IF NOT EXISTS providers (
+    id INTEGER PRIMARY KEY, name TEXT NOT NULL, trade TEXT NOT NULL DEFAULT '', contact TEXT NOT NULL DEFAULT '',
+    whatsapp TEXT NOT NULL DEFAULT '', phone TEXT NOT NULL DEFAULT '', email TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT ''
+  );
   CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY,                      -- pricing | catalog
     value TEXT NOT NULL
@@ -192,10 +196,35 @@ const q = {
   delImage: db.prepare('DELETE FROM images WHERE id = ?'),
 };
 
+// Proveedores de eventos de la zona de Maipú: se cargan una sola vez; después se editan o se borran desde el panel.
+if (!db.prepare("SELECT 1 FROM settings WHERE key = 'providers_seeded'").get()) {
+  const seed = [
+
+    ['E.V.J. Group', 'Baños químicos', 'Antártida Argentina 351, Maipú', '5492616730022', '', 'Baños químicos portátiles y módulos VIP para eventos, con desagote en el Gran Mendoza. Datos tomados de su sitio web evjgroup.com.'],
+    ['Saniservi', 'Baños químicos', 'Bruno Morón 3433, Coquimbito, Maipú', '5492615687881', '', 'Alquiler de baños químicos para eventos, con servicio de limpieza y mantenimiento. Datos tomados de saniservi.com.'],
+    ["Sanit's Cuyo", 'Baños químicos', 'Las Heras y Guaymallén (reparto en el Gran Mendoza)', '5492616796997', '', 'Baños químicos para eventos, con entrega y retiro. Datos tomados de sanitscuyo.com.'],
+    ['Makyguchi Sillas Tiffany', 'Mesas y sillas', 'Maipú', '5492613052376', '', 'Alquiler de sillas Tiffany, mobiliario y ambientación. Contacto tomado de su página de Facebook.'],
+    ['Banquetes Adamo', 'Mesas y sillas · Equipo de cocina', 'Ozamis 1659, General Gutiérrez, Maipú', '5492616438988', '(0261) 497-2505', 'Alquiler de mesas, sillas, living, vajilla, hornos y calefactores; logística para eventos. Segundo celular 261 691-2255.'],
+    ['Gye Banquetes y Living Gabriel', 'Mesas y sillas · Equipo de cocina', 'Usandivaras 833, Maipú', '5492615432933', '(0261) 481-1022', 'Mesas redondas y tablones, sillas, cubresillas, vajilla, hornos y freezers; servicio de banquete hasta 300 personas. Otro celular 261 659-7207.'],
+    ['Staff Catering & Servicios', 'Equipo de cocina · Vajilla', 'Loria Oeste 165, Godoy Cruz', '', '(0261) 439-8042', 'Vajilla y equipamiento para fiestas, catering, sonido e iluminación. Teléfono fijo: confirmar por llamada si atienden WhatsApp.'],
+    ['El Marquez Eventos', 'Mozos y ayudantes de cocina', 'Adolfo Calle 1910, Guaymallén', '5492615998187', '', 'Catering propio con equipo de cocina y mozos. Contacto tomado de su sitio web elmarquezeventos.com.ar.'],
+    ['La Lucía Catering', 'Mozos y ayudantes de cocina', 'Av. Sarmiento 658, Ciudad de Mendoza', '5492615415072', '', 'Catering con staff de cocina y servicio, parrillas en vivo. Consultas por WhatsApp según su sitio lalucia.ar.'],
+    ['Newface Personal para Eventos', 'Mozos y ayudantes de cocina', 'Oficina en CABA; personal activo en Mendoza', '5491170500155', '', 'Mozos, bartenders, baristas y sommelier para eventos, con libreta sanitaria y ART. Presupuesto en 24 horas, según newface.com.ar.']
+  ];
+  const ins = db.prepare('INSERT INTO providers (name, trade, contact, whatsapp, phone, note) VALUES (?, ?, ?, ?, ?, ?)');
+  for (const row of seed) ins.run(...row);
+  db.prepare("INSERT INTO settings (key, value) VALUES ('providers_seeded', '1')").run();
+}
+
 const parse = (row) =>
   row && { ...row, selection: JSON.parse(row.selection), client: JSON.parse(row.client), quote: JSON.parse(row.quote) };
 
 export const store = {
+  providers: () => db.prepare('SELECT * FROM providers ORDER BY name COLLATE NOCASE').all(),
+  providerExists: (id) => Boolean(db.prepare('SELECT 1 FROM providers WHERE id = ?').get(id)),
+  addProvider: (p) => Number(db.prepare('INSERT INTO providers (name, trade, contact, whatsapp, phone, email, note) VALUES (?, ?, ?, ?, ?, ?, ?)').run(p.name, p.trade, p.contact, p.whatsapp, p.phone, p.email, p.note).lastInsertRowid),
+  editProvider: (id, p) => db.prepare('UPDATE providers SET name = ?, trade = ?, contact = ?, whatsapp = ?, phone = ?, email = ?, note = ? WHERE id = ?').run(p.name, p.trade, p.contact, p.whatsapp, p.phone, p.email, p.note, id),
+  delProvider: (id) => db.prepare('DELETE FROM providers WHERE id = ?').run(id),
   insertBooking: (b) => q.insertBooking.run(b),
   bookingByCode: (code) => parse(q.byCode.get(code)),
   /** Reserva el envío del correo de confirmación: true solo la primera vez (evita duplicados con el webhook). */
