@@ -12,7 +12,7 @@ export const env = {
   // URL pública de la API para el webhook (opcional; en local se confirma al volver del pago).
   webhookUrl: process.env.WEBHOOK_URL || '',
   mpToken: process.env.MP_ACCESS_TOKEN || '',
-  adminToken: process.env.ADMIN_TOKEN || '',
+  adminToken: (process.env.ADMIN_TOKEN || '').trim().replace(/^(['"])(.*)\1$/, '$2').trim(),
   // Contacto público (opcional): se muestra si el cliente debe escribirme antes de reservar.
   contactWhatsapp: (process.env.CONTACT_WHATSAPP || '').replace(/\D/g, ''),
   contactEmail: process.env.CONTACT_EMAIL || '',

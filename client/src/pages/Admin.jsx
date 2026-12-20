@@ -36,11 +36,11 @@ const TABS = [
 
 function Login({ onOk }) {
   const [value, setValue] = useState('');
-  const [error, setError] = useState(false);
+  const [error, setError] = useState('');
   const submit = async (e) => {
     e.preventDefault();
-    token.set(value.trim());
-    try { await admin.check(); onOk(); } catch { token.clear(); setError(true); }
+    token.set(value.trim().replace(/^(['"])(.*)\1$/, '$2').trim());
+    try { await admin.check(); onOk(); } catch (err) { token.clear(); setError(err.status === 429 ? 'Demasiados intentos. Probá en unos minutos.' : err.status === 404 ? 'Clave incorrecta.' : 'No se pudo conectar con el servidor. Probá de nuevo.'); }
   };
   return (
     <main className="wrap admin-login">
@@ -51,7 +51,7 @@ function Login({ onOk }) {
           <span>Clave de administrador</span>
           <input type="password" autoComplete="current-password" value={value} onChange={(e) => setValue(e.target.value)} autoFocus />
         </label>
-        {error && <p className="err">Clave incorrecta.</p>}
+        {error && <p className="err">{error}</p>}
         <button className="btn gold" disabled={!value}>Entrar</button>
         <a className="btn" href="/">Volver a la web</a>
       </form>
