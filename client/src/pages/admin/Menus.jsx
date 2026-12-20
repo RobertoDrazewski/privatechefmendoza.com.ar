@@ -44,7 +44,7 @@ export default function Menus() {
             const d = dish(cat, course, key);
             return (
               <article className="card dish" key={id}>
-                <button className="dish-head" onClick={() => setOpen(open === id ? '' : id)} aria-expanded={open === id}>
+                <button className="dish-head menu-head" onClick={() => setOpen(open === id ? '' : id)} aria-expanded={open === id}>
                   <strong>{KEY_LABEL[key]}</strong><span className="mute">{d.n[0]}</span>
                 </button>
                 {open === id && (
