@@ -2,6 +2,7 @@ import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import { store } from '../db.js';
 import { requireCaptcha } from '../services/turnstile.js';
+import { notifySafe } from '../services/push.js';
 import { reviewSchema } from '../validation.js';
 
 const router = Router();
@@ -17,6 +18,7 @@ router.post('/', writeLimit, requireCaptcha, (req, res) => {
   if (req.body?.website) return res.status(201).json({ ok: true }); // campo trampa para bots: se descarta en silencio
   const { name, rating, text, lang } = reviewSchema.parse(req.body);
   store.addReview({ name: name || 'Anónimo', rating, text, lang });
+  notifySafe({ title: 'Reseña por aprobar', body: `${rating} estrellas de ${name || 'Anónimo'}` });
   res.status(201).json({ ok: true });
 });
 

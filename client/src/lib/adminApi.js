@@ -18,6 +18,11 @@ async function call(path, method = 'GET', body) {
 
 export const admin = {
   check: () => call('/check'),
+  pushKey: () => call('/push/key'),
+  pushSubscribe: (sub) => call('/push/subscribe', 'POST', sub),
+  pushUnsubscribe: (endpoint) => call('/push/unsubscribe', 'POST', { endpoint }),
+  pushTest: () => call('/push/test', 'POST'),
+  pushPending: () => call('/push/pending'),
   bookings: () => call('/bookings'),
   usdRate: () => call('/usd-rate'),
   setUsdRate: (manual) => call('/usd-rate', 'PUT', { manual }),

@@ -12,6 +12,7 @@ import Reviews from './admin/Reviews.jsx';
 import CalendarSync from './admin/CalendarSync.jsx';
 import Promos from './admin/Promos.jsx';
 import Visits from './admin/Visits.jsx';
+import PushToggle from './admin/PushToggle.jsx';
 
 const TABS = [
   ['bookings', 'Reservas', Bookings],
@@ -71,6 +72,7 @@ export default function Admin() {
       <header className="admin-top">
         <div><p className="kicker">Panel de control</p><h2>{BRAND}</h2></div>
         <div className="admin-actions">
+          <PushToggle />
           <a className="btn sm" href="/">Volver a la web</a>
           <button className="btn sm" onClick={() => { token.clear(); window.location.assign('/'); }}>Salir</button>
         </div>

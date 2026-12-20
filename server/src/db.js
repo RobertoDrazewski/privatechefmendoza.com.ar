@@ -39,6 +39,12 @@ db.exec(`
     blocking INTEGER NOT NULL DEFAULT 1        -- 1 = ocupa el día en la web
   );
   CREATE INDEX IF NOT EXISTS idx_external_date ON external_days(date);
+  CREATE TABLE IF NOT EXISTS push_subs (
+    endpoint TEXT PRIMARY KEY,
+    p256dh TEXT NOT NULL,
+    auth TEXT NOT NULL,
+    created_at INTEGER NOT NULL
+  );
   CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY,                      -- pricing | catalog
     value TEXT NOT NULL
@@ -163,6 +169,10 @@ const q = {
   delBooking: db.prepare('DELETE FROM bookings WHERE code = ?'),
   editBooking: db.prepare('UPDATE bookings SET date = ?, slot = ?, client = ? WHERE code = ?'),
   rejectStale: db.prepare("UPDATE bookings SET status = 'rejected' WHERE status = 'pending' AND hold_until < ?"),
+  pushSubs: db.prepare('SELECT endpoint, p256dh, auth FROM push_subs'),
+  addPushSub: db.prepare('INSERT INTO push_subs (endpoint, p256dh, auth, created_at) VALUES (?, ?, ?, ?) ON CONFLICT(endpoint) DO UPDATE SET p256dh = excluded.p256dh, auth = excluded.auth'),
+  delPushSub: db.prepare('DELETE FROM push_subs WHERE endpoint = ?'),
+  pendingCount: db.prepare("SELECT (SELECT COUNT(*) FROM bookings WHERE status = 'pending' AND hold_until > ?) + (SELECT COUNT(*) FROM reviews WHERE hidden = 1) AS n"),
   getSetting: db.prepare('SELECT value FROM settings WHERE key = ?'),
   putSetting: db.prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value'),
   delSetting: db.prepare('DELETE FROM settings WHERE key = ?'),
@@ -235,6 +245,11 @@ export const store = {
   editBooking: (code, date, slot, client) => q.editBooking.run(date, slot, JSON.stringify(client), code),
   /** Reservas que nunca se pagaron y cuya espera ya venció pasan a «Rechazada». */
   rejectStale: (olderThanMs) => Number(q.rejectStale.run(Date.now() - olderThanMs).changes),
+  pushSubs: () => q.pushSubs.all(),
+  addPushSub: (endpoint, p256dh, auth) => q.addPushSub.run(endpoint, p256dh, auth, Date.now()),
+  delPushSub: (endpoint) => q.delPushSub.run(endpoint),
+  /** Lo que espera atención: reservas sin pagar con el lugar retenido y reseñas por aprobar. */
+  pendingCount: () => q.pendingCount.get(Date.now()).n,
   getSetting: (key) => { const r = q.getSetting.get(key); return r ? JSON.parse(r.value) : null; },
   putSetting: (key, value) => q.putSetting.run(key, JSON.stringify(value)),
   delSetting: (key) => q.delSetting.run(key),

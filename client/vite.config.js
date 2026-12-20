@@ -16,6 +16,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['chef.jpg', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'],
       workbox: {
+        importScripts: ['push-sw.js'],
         navigateFallbackDenylist: [/^\/api/, /^\/ipad/, /^\/sitemap\.xml$/, /^\/robots\.txt$/],
         globPatterns: ['**/*.{js,css,html,woff2,jpg,png}'],
         // Las fotos de los platos no se descargan al instalar: se guardan a medida que se miran.

@@ -20,6 +20,7 @@ import { usdRate } from '../services/fx.js';
 import { syncExternal } from '../services/calendarSync.js';
 import { pushToGoogle } from '../services/googleCalendar.js';
 import adminAi from './adminAi.js';
+import { vapidPublicKey, saveSubscription, dropSubscription, pushNotify } from '../services/push.js';
 import { ALLERGEN_KEYS } from '../../../shared/allergens.js';
 
 // Cada vez que cambia un bloqueo se avisa enseguida al calendario de Google (y de ahí a Airbnb), sin esperar los 15 minutos.
@@ -38,6 +39,13 @@ router.use((req, res, next) => {
 });
 
 router.use(adminAi);
+
+// Avisos al celular: clave pública, alta y baja de dispositivos y aviso de prueba.
+router.get('/push/key', (_req, res) => res.json({ key: vapidPublicKey() }));
+router.post('/push/subscribe', (req, res) => (saveSubscription(req.body) ? res.json({ ok: true }) : res.status(400).json({ error: 'invalid' })));
+router.post('/push/unsubscribe', (req, res) => { dropSubscription(String(req.body?.endpoint || '')); res.json({ ok: true }); });
+router.post('/push/test', async (_req, res) => res.json({ sent: await pushNotify({ title: 'Private Chef Mendoza', body: 'Los avisos están funcionando en este dispositivo.' }) }));
+router.get('/push/pending', (_req, res) => res.json({ pending: store.pendingCount() }));
 const ok = (res) => res.json({ ok: true });
 const block = z.object({ date: isoDate, slot: z.literal('all').default('all') });
 const received = (b) => (b.status === 'paid' || b.status === 'done' ? b.quote.total : 0);

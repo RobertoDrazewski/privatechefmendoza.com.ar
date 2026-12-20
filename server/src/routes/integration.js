@@ -5,6 +5,7 @@ import { addDays, LIMITS, toISO } from '../../../shared/constants.js';
 import { env } from '../config.js';
 import { store } from '../db.js';
 import { isoDate } from '../validation.js';
+import { notifySafe } from '../services/push.js';
 
 const router = Router();
 const MAX_RANGE = 90;
@@ -65,7 +66,20 @@ router.post('/terranea', (req, res) => {
     if (e.type !== 'chef') continue; // un sunset sin cena no ocupa al chef
     rows.push({ uid: `evento-${e.id}`, date: e.date, summary: `${e.title || 'cena'}${e.time ? ` ${e.time}` : ''} · ${e.people} personas`, blocking: 1 });
   }
+  const had = store.getSetting('terraneaSync');
+  const known = new Set(store.allExternal().filter((r) => r.source === 'terranea').map((r) => r.uid));
   store.replaceExternal('terranea', rows);
+  if (had) {
+    // Aviso solo de lo que antes no estaba: una cena nueva en Terranea ocupa el día; una estadía nueva es una oportunidad.
+    const today = toISO(new Date());
+    const fresh = new Map();
+    for (const r of rows) if (!known.has(r.uid) && r.date >= today && !fresh.has(r.uid)) fresh.set(r.uid, r);
+    for (const [uid, r] of [...fresh].slice(0, 3)) {
+      notifySafe(uid.startsWith('evento-')
+        ? { title: 'Terranea te sumó una cena', body: `${r.date}. ${r.summary}` }
+        : { title: 'Nueva estadía en Terranea', body: r.summary });
+    }
+  }
   store.putSetting('terraneaSync', { at: Date.now(), stays: b.stays.length, events: b.events.length });
   res.json({ ok: true, days: rows.length });
 });

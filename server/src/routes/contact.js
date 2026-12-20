@@ -2,6 +2,7 @@ import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
 import { requireCaptcha } from '../services/turnstile.js';
+import { notifySafe } from '../services/push.js';
 import { sendContact } from '../services/mailer.js';
 
 const router = Router();
@@ -22,6 +23,7 @@ router.post('/', requireCaptcha, async (req, res, next) => {
   try {
     const body = contactSchema.parse(req.body);
     await sendContact(body);
+    notifySafe({ title: 'Nueva consulta', body: `${body.name}: ${body.message}`.slice(0, 160) });
     res.json({ ok: true });
   } catch (e) {
     if (e instanceof z.ZodError) return next(e);

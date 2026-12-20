@@ -39,6 +39,7 @@ import { IDX, LANGS } from '../../../shared/langs.js';
 
 import { MAIL as MAIL_BASE } from './mailText.js';
 import { expand } from './langText.js';
+import { notifySafe } from './push.js';
 
 /** Textos del correo en cualquiera de los 12 idiomas (los que no están traducidos usan el inglés). */
 const MAIL = new Proxy({}, { get: (_t, lang) => expand('mail', MAIL_BASE, lang) });
@@ -178,6 +179,7 @@ export async function notifyPaid(code) {
     if (!store.claimMail(code)) return;
     const b = store.bookingByCode(code);
     if (!b) return;
+    notifySafe({ title: 'Pago confirmado', body: `${b.date} · ${b.selection?.persons || ''} personas · ${b.client?.name || ''}`.trim() });
     try {
       await sendBookingConfirmation(b);
     } catch (e) {

@@ -6,6 +6,7 @@ import { quote } from '../pricing.js';
 import { seasonOf } from '../../../shared/constants.js';
 import { bookingError, newHold } from '../services/booking.js';
 import { requireCaptcha } from '../services/turnstile.js';
+import { notifySafe } from '../services/push.js';
 import { discountFor } from '../services/referral.js';
 import { bestDiscount } from '../services/promos.js';
 import { env } from '../config.js';
@@ -60,6 +61,7 @@ router.post('/', writeLimit, requireCaptcha, async (req, res) => {
     accepted_at: Date.now(), // hora en que aceptó las condiciones (`accepts` es obligatorio)
     created_at: Date.now(),
   });
+  notifySafe({ title: 'Nueva reserva sin pagar', body: `${date} · ${selection.persons} personas · ${client.name || ''}`.trim() });
   res.status(201).json({ code, quote: q });
 });
 
