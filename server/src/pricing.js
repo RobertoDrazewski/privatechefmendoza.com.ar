@@ -128,8 +128,8 @@ export function quote(selection, zoneId, discountPct = 0) {
   const team = teamOf(P, selection, zone);
   const teamCharge = team.charged ? team.total : 0;
   const discount = round100((fee * discountPct) / 100);
-  // `fee` ya incluye a los ayudantes cuando se cobran (así se ve en el resumen y en el comprobante); `chefFee` es solo el del chef.
-  return { currency: P.currency, fee: fee + teamCharge, chefFee: fee, team, materials, materialsIncluded: selection.format === 'grill', wines, beers, kids, discount, travel, total: fee + teamCharge + materials + wines + beers + kids - discount + travel };
+  // `teamCharge`: lo que se le cobra al cliente por los ayudantes (0 si el costo lo asume el chef).
+  return { currency: P.currency, fee, team, teamCharge, materials, materialsIncluded: selection.format === 'grill', wines, beers, kids, discount, travel, total: fee + teamCharge + materials + wines + beers + kids - discount + travel };
 }
 
 // ── Simulador de rentabilidad (panel de administración) ───────────────────────

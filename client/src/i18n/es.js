@@ -92,7 +92,7 @@ export default {
   'ok.terms': 'Acepto las condiciones: pago anticipado, servicio sin atención de mesa y cancelación sin reembolso (se retiene el costo de los productos frescos y el día reservado).', 'ok.terms.link': 'Ver las condiciones completas',
 
   'pay.title': 'Resumen y pago', 'pay.service': 'Servicio', 'pay.guests': 'Comensales', 'pay.when': 'Fecha y horario', 'pay.where': 'Lugar', 'pay.fee': 'Honorario del chef',
-  'pay.travel': 'Traslado de ida y vuelta', 'pay.total': 'Total', 'pay.discount.referred': 'Descuento por recomendación (20 %)', 'pay.discount.credit': 'Descuento por su recomendación previa (20 %)',
+  'pay.team': 'Ayudantes de cocina', 'pay.travel': 'Traslado de ida y vuelta', 'pay.total': 'Total', 'pay.discount.referred': 'Descuento por recomendación (20 %)', 'pay.discount.credit': 'Descuento por su recomendación previa (20 %)',
   'pay.referral.invalid': 'El código de recomendación ingresado no es válido o no corresponde a un nuevo cliente. No se aplicó el descuento.',
   'pay.note': 'Los productos son seleccionados, adquiridos y transportados por el chef con cadena de frío. El pago es anticipado y confirma la reserva.', 'pay.btn': 'Pagar con Mercado Pago',
   'pay.loading': 'Calculando…', 'pay.sending': 'Procesando…', 'pay.materials': 'Productos e insumos', 'pay.fee.grill': 'Parrilla (honorario y productos)',

@@ -88,7 +88,7 @@ export default {
   'ok.terms': 'Accetto le condizioni: pagamento anticipato, servizio senza assistenza al tavolo e cancellazione senza rimborso (si trattengono il costo degli ingredienti freschi e il giorno riservato).', 'ok.terms.link': 'Vedi le condizioni complete',
 
   'pay.title': 'Riepilogo e pagamento', 'pay.service': 'Servizio', 'pay.guests': 'Ospiti', 'pay.when': 'Data e orario', 'pay.where': 'Luogo', 'pay.fee': 'Compenso dello chef',
-  'pay.travel': 'Trasferimento andata e ritorno', 'pay.total': 'Totale', 'pay.discount.referred': 'Sconto per segnalazione (20 %)',
+  'pay.team': 'Aiutanti di cucina', 'pay.travel': 'Trasferimento andata e ritorno', 'pay.total': 'Totale', 'pay.discount.referred': 'Sconto per segnalazione (20 %)',
   'pay.discount.credit': 'Sconto per la Sua segnalazione precedente (20 %)',
   'pay.referral.invalid': 'Il codice di segnalazione inserito non è valido o non appartiene a un nuovo cliente. Lo sconto non è stato applicato.',
   'pay.note': 'I prodotti sono selezionati, acquistati e trasportati dallo chef con catena del freddo. Il pagamento è anticipato e conferma la prenotazione.', 'pay.btn': 'Paga con Mercado Pago',

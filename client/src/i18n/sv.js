@@ -160,6 +160,7 @@ export default {
   "pay.when": "Datum och tid",
   "pay.where": "Plats",
   "pay.fee": "Kockens arvode",
+  "pay.team": "Köksassistenter",
   "pay.travel": "Tur och retur-transport",
   "pay.total": "Totalt",
   "pay.discount.referred": "Rabatt för rekommendation (20 %)",

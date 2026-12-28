@@ -160,6 +160,7 @@ export default {
   "pay.when": "Дата и время",
   "pay.where": "Место",
   "pay.fee": "Гонорар шеф-повара",
+  "pay.team": "Помощники на кухне",
   "pay.travel": "Трансфер туда и обратно",
   "pay.total": "Итого",
   "pay.discount.referred": "Скидка за рекомендацию (20 %)",

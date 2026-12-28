@@ -160,6 +160,7 @@ export default {
   "pay.when": "Data i horari",
   "pay.where": "Lloc",
   "pay.fee": "Honorari del xef",
+  "pay.team": "Ajudants de cuina",
   "pay.travel": "Trasllat d'anada i tornada",
   "pay.total": "Total",
   "pay.discount.referred": "Descompte per recomanació (20 %)",

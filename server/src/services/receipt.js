@@ -91,7 +91,7 @@ export function buildReceipt(b) {
   y += 14;
 
   heading(t.amountsH);
-  const lines = [[t.fee, q.fee], [t.materials, q.materialsIncluded ? 0 : q.materials], [t.wines, q.wines], [t.kids, q.kids], [t.travel, q.travel]];
+  const lines = [[t.fee, q.fee], [t.team, q.teamCharge || 0], [t.materials, q.materialsIncluded ? 0 : q.materials], [t.wines, q.wines], [t.kids, q.kids], [t.travel, q.travel]];
   for (const [k, v] of lines) if (v > 0) row(k, money(v, lang));
   if (q.discount > 0) row(t.discount, `− ${money(q.discount, lang)}`);
   doc.moveTo(L, y).lineTo(R, y).lineWidth(0.6).strokeColor(LINE).stroke();

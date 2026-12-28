@@ -569,7 +569,8 @@
    "privacy": "Trabalho por indicação e garanto a privacidade e a confidencialidade de cada casa. Toda a comunicação é feita pelo site e por e-mail, para que fique registrada.",
    "detail": "Detalhes completos da sua seleção",
    "terms": "Condições completas",
-   "foot": "Documento emitido automaticamente assim que o pagamento for recebido."
+   "foot": "Documento emitido automaticamente assim que o pagamento for recebido.",
+   "team": "Ajudantes de cozinha"
   },
   "de": {
    "title": "Buchungsbeleg",
@@ -607,7 +608,8 @@
    "privacy": "Ich arbeite auf Empfehlung und garantiere die Privatsphäre und Vertraulichkeit jedes Hauses. Sämtliche Kommunikation erfolgt über die Website und per E-Mail, damit sie dokumentiert ist.",
    "detail": "Vollständige Details Ihrer Auswahl",
    "terms": "Vollständige Bedingungen",
-   "foot": "Automatisch ausgestelltes Dokument, sobald die Zahlung eingegangen ist."
+   "foot": "Automatisch ausgestelltes Dokument, sobald die Zahlung eingegangen ist.",
+   "team": "Küchenhilfen"
   },
   "ca": {
    "title": "Comprovant de reserva",
@@ -645,7 +647,8 @@
    "privacy": "Treballo per recomanació i garanteixo la privacitat i la confidencialitat de cada llar. Tota la comunicació es fa a través del web i del correu electrònic, perquè quedi registrada.",
    "detail": "Detall complet de la vostra selecció",
    "terms": "Condicions completes",
-   "foot": "Document emès automàticament en acreditar-se el pagament."
+   "foot": "Document emès automàticament en acreditar-se el pagament.",
+   "team": "Ajudants de cuina"
   },
   "ru": {
    "title": "Квитанция о бронировании",
@@ -683,7 +686,8 @@
    "privacy": "Я работаю по рекомендациям и гарантирую приватность и конфиденциальность каждого дома. Вся коммуникация ведётся через сайт и электронную почту, чтобы она была зафиксирована.",
    "detail": "Полные сведения о вашем выборе",
    "terms": "Полные условия",
-   "foot": "Документ автоматически выдается после зачисления платежа."
+   "foot": "Документ автоматически выдается после зачисления платежа.",
+   "team": "Помощники на кухне"
   },
   "pl": {
    "title": "Potwierdzenie rezerwacji",
@@ -721,7 +725,8 @@
    "privacy": "Pracuję z polecenia i gwarantuję prywatność oraz poufność każdego domu. Cała komunikacja odbywa się za pośrednictwem strony internetowej i e-maila, tak aby była rejestrowana.",
    "detail": "Pełne szczegóły Państwa wyboru",
    "terms": "Pełne warunki",
-   "foot": "Dokument wystawiany automatycznie po zaksięgowaniu płatności."
+   "foot": "Dokument wystawiany automatycznie po zaksięgowaniu płatności.",
+   "team": "Pomocnicy kuchenni"
   },
   "sv": {
    "title": "Bokningskvitto",
@@ -759,7 +764,8 @@
    "privacy": "Jag arbetar via rekommendation och garanterar varje hem integritet och konfidentialitet. All kommunikation sker via webbplatsen och e-post, så att den registreras.",
    "detail": "Fullständig detalj av ditt val",
    "terms": "Fullständiga villkor",
-   "foot": "Dokument utfärdat automatiskt när betalningen har mottagits."
+   "foot": "Dokument utfärdat automatiskt när betalningen har mottagits.",
+   "team": "Köksassistenter"
   },
   "no": {
    "title": "Reservasbekreftelse",
@@ -797,7 +803,8 @@
    "privacy": "Jeg arbeider på anbefaling og garanterer personvernet og konfidensialiteten i hvert hjem. All kommunikasjon foregår via nettsiden og e-post, slik at den blir registrert.",
    "detail": "Fullstendige detaljer om ditt valg",
    "terms": "Fullstendige vilkår",
-   "foot": "Dokument utstedt automatisk når betalingen er mottatt."
+   "foot": "Dokument utstedt automatisk når betalingen er mottatt.",
+   "team": "Kjøkkenassistenter"
   },
   "ja": {
    "title": "予約確認書",
@@ -835,7 +842,8 @@
    "privacy": "私は紹介制でお仕事をしており、各ご家庭のプライバシーと機密保持をお約束します。すべての連絡は、記録が残るようウェブサイトおよびメールを通じて行われます。",
    "detail": "お選びいただいた内容の詳細",
    "terms": "利用条件の全文",
-   "foot": "お支払い確認後、自動的に発行される書類です。"
+   "foot": "お支払い確認後、自動的に発行される書類です。",
+   "team": "キッチンアシスタント"
   },
   "zh": {
    "title": "预订收据",
@@ -873,7 +881,8 @@
    "privacy": "我通过推荐开展工作，并保证每一户人家的隐私与保密性。所有沟通均通过网站和电子邮件进行，以便留有记录。",
    "detail": "您所选项目的完整详情",
    "terms": "完整条款",
-   "foot": "付款到账后自动出具的文件。"
+   "foot": "付款到账后自动出具的文件。",
+   "team": "厨房助手"
   }
  }
 }

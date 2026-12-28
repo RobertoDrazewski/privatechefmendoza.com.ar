@@ -160,6 +160,7 @@ export default {
   "pay.when": "Data e horário",
   "pay.where": "Local",
   "pay.fee": "Honorário do chef",
+  "pay.team": "Ajudantes de cozinha",
   "pay.travel": "Deslocamento de ida e volta",
   "pay.total": "Total",
   "pay.discount.referred": "Desconto por indicação (20 %)",

@@ -160,6 +160,7 @@ export default {
   "pay.when": "Datum und Uhrzeit",
   "pay.where": "Ort",
   "pay.fee": "Honorar des Kochs",
+  "pay.team": "Küchenhilfen",
   "pay.travel": "Hin- und Rückfahrt",
   "pay.total": "Gesamt",
   "pay.discount.referred": "Rabatt durch Empfehlung (20 %)",

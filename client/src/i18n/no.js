@@ -160,6 +160,7 @@ export default {
   "pay.when": "Dato og tidspunkt",
   "pay.where": "Sted",
   "pay.fee": "Kokkens honorar",
+  "pay.team": "Kjøkkenassistenter",
   "pay.travel": "Transport tur og retur",
   "pay.total": "Total",
   "pay.discount.referred": "Rabatt ved anbefaling (20 %)",

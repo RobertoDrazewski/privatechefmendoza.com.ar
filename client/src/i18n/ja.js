@@ -160,6 +160,7 @@ export default {
   "pay.when": "日付と時間",
   "pay.where": "場所",
   "pay.fee": "シェフの料金",
+  "pay.team": "キッチンアシスタント",
   "pay.travel": "往復の移動費",
   "pay.total": "合計",
   "pay.discount.referred": "ご紹介割引（20％）",

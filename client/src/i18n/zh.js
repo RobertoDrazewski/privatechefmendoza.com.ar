@@ -160,6 +160,7 @@ export default {
   "pay.when": "日期和时间",
   "pay.where": "地点",
   "pay.fee": "厨师服务费",
+  "pay.team": "厨房助手",
   "pay.travel": "往返交通费",
   "pay.total": "合计",
   "pay.discount.referred": "推荐折扣（20%）",

@@ -86,7 +86,7 @@ export default {
   'ok.grill': 'I have my own grill (churrasquera) and space to cook.', 'ok.access': 'I will arrange the chef’s access at the gate or reception.',
   'ok.terms': 'I accept the conditions: advance payment, service without table service and cancellation without refund (the cost of the fresh ingredients and the reserved day are retained).', 'ok.terms.link': 'View the full conditions',
 
-  'pay.title': 'Summary and payment', 'pay.service': 'Service', 'pay.guests': 'Guests', 'pay.when': 'Date and time', 'pay.where': 'Venue', 'pay.fee': 'Chef’s fee', 'pay.travel': 'Round-trip travel',
+  'pay.title': 'Summary and payment', 'pay.service': 'Service', 'pay.guests': 'Guests', 'pay.when': 'Date and time', 'pay.where': 'Venue', 'pay.fee': 'Chef’s fee', 'pay.team': 'Kitchen assistants', 'pay.travel': 'Round-trip travel',
   'pay.total': 'Total', 'pay.discount.referred': 'Referral discount (20%)', 'pay.discount.credit': 'Discount for your earlier referral (20%)',
   'pay.referral.invalid': 'The referral code entered is not valid or does not belong to a new client. No discount was applied.',
   'pay.note': 'The products are selected, purchased and transported by the chef with an unbroken cold chain. Payment is made in advance and confirms the booking.', 'pay.btn': 'Pay with Mercado Pago',

@@ -60,6 +60,7 @@ export default function StepPay({ b, config, goTo }) {
         {q ? (
           <>
             <div><dt>{t(grill ? 'pay.fee.grill' : 'pay.fee')}</dt><dd>{money(q.fee)}</dd></div>
+            {q.teamCharge > 0 && <div><dt>{t('pay.team')}</dt><dd>{money(q.teamCharge)}</dd></div>}
             {q.materials > 0 && <div><dt>{t('pay.materials')}</dt><dd>{money(q.materials)}</dd></div>}
             {q.kids > 0 && <div><dt>{t('pay.kids')}</dt><dd>{money(q.kids)}</dd></div>}
             {q.wines > 0 && <div><dt>{t('pay.wines')}</dt><dd>{money(q.wines)}</dd></div>}
