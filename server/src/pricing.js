@@ -3,7 +3,9 @@ import { FORMATS, LINES, DESSERTS, sum } from '../../shared/constants.js';
 import { CUTS } from '../../shared/grill.js';
 import { materialsCost } from '../../shared/shopping.js';
 import { lineCost } from '../../shared/costs.js';
-import { getBase, getCosts } from './catalog.js';
+import { getBase, getCosts, getInfo } from './catalog.js';
+import { publicInfo } from '../../shared/dishinfo.js';
+import { servicePlan } from '../../shared/timing.js';
 import { WINES } from '../../shared/wines.js';
 
 // Precios y zonas. VALORES DE EJEMPLO: definir los reales en el panel (Tarifas) antes de publicar.
@@ -28,6 +30,11 @@ export const DEFAULT_PRICING = {
   materials: { markupPct: 15, dietPerPerson: 30000 },
   // Traslado en Uber ida y vuelta: km (solo ida) × 2 × tarifa, con mínimo.
   travel: { perKm: 900, minimum: 8000 },
+  // Ayudantes de cocina: hasta `soloMax` comensales el chef va solo; hasta `oneMax`, con 1 ayudante; más, con 2.
+  // Cada ayudante cobra la hora (todo el servicio: llegada, servicio y limpieza, redondeado hacia arriba a la hora),
+  // su Uber de ida y vuelta (igual que el del chef, según la zona) y el seguro por día que cubre accidentes in itinere.
+  // `charge`: si está activo se suma al total que paga el cliente; si no, queda como costo propio.
+  team: { soloMax: 5, oneMax: 10, hourly: 8000, insurancePerDay: 12000, charge: true },
   // km aproximados desde el punto de partida (Maipú). Editable.
   zones: [
     { id: 'maipu', name: 'Maipú', km: 6 },
@@ -48,12 +55,25 @@ export const DEFAULT_PRICING = {
 export function getPricing() {
   const s = store.getSetting('pricing') || {};
   const fee = Object.fromEntries(FORMATS.map((k) => [k, { ...DEFAULT_PRICING.fee[k], ...(s.fee?.[k] || {}) }]));
-  return { ...DEFAULT_PRICING, ...s, fee, materials: { ...DEFAULT_PRICING.materials, ...(s.materials || {}) }, kids: { ...DEFAULT_PRICING.kids, ...(s.kids || {}) } };
+  return { ...DEFAULT_PRICING, ...s, fee, materials: { ...DEFAULT_PRICING.materials, ...(s.materials || {}) }, kids: { ...DEFAULT_PRICING.kids, ...(s.kids || {}) }, team: { ...DEFAULT_PRICING.team, ...(s.team || {}) } };
 }
 const zoneById = (id) => getPricing().zones.find((z) => z.id === id);
 
 const round100 = (n) => Math.round(n / 100) * 100;
 const travelOf = (P, zone) => Math.max(P.travel.minimum, round100(zone.km * 2 * P.travel.perKm));
+
+/** Ayudantes del servicio y su costo: horas trabajadas, Uber de cada uno y seguro del día. */
+export const helpersFor = (P, persons) => (persons <= P.team.soloMax ? 0 : persons <= P.team.oneMax ? 1 : 2);
+function teamOf(P, sel, zone) {
+  const helpers = helpersFor(P, sel.persons);
+  if (!helpers) return { helpers: 0, hours: 0, labor: 0, uber: 0, insurance: 0, total: 0, charged: P.team.charge };
+  const plan = servicePlan(sel, { ...getBase(), info: publicInfo(getInfo()) });
+  const hours = Math.max(1, Math.ceil(plan.totalMin / 60));
+  const labor = round100(helpers * hours * P.team.hourly);
+  const uber = round100(helpers * travelOf(P, zone));
+  const insurance = round100(helpers * P.team.insurancePerDay);
+  return { helpers, hours, labor, uber, insurance, total: labor + uber + insurance, charged: P.team.charge };
+}
 
 /** Honorario por persona y por plato. */
 function feeOf(P, sel) {
@@ -105,8 +125,11 @@ export function quote(selection, zoneId, discountPct = 0) {
   const wines = winesOf(selection);
   const beers = beersOf(selection);
   const kids = kidsOf(P, selection);
+  const team = teamOf(P, selection, zone);
+  const teamCharge = team.charged ? team.total : 0;
   const discount = round100((fee * discountPct) / 100);
-  return { currency: P.currency, fee, materials, materialsIncluded: selection.format === 'grill', wines, beers, kids, discount, travel, total: fee + materials + wines + beers + kids - discount + travel };
+  // `fee` ya incluye a los ayudantes cuando se cobran (así se ve en el resumen y en el comprobante); `chefFee` es solo el del chef.
+  return { currency: P.currency, fee: fee + teamCharge, chefFee: fee, team, materials, materialsIncluded: selection.format === 'grill', wines, beers, kids, discount, travel, total: fee + teamCharge + materials + wines + beers + kids - discount + travel };
 }
 
 // ── Simulador de rentabilidad (panel de administración) ───────────────────────
@@ -144,14 +167,16 @@ export function simulate(sel, zoneId) {
   const range = cogsRange(P, sel);
   const markup = 1 + P.materials.markupPct / 100;
   const travel = travelOf(P, zone);
+  const team = teamOf(P, sel, zone);
+  const teamCharge = team.charged ? team.total : 0;
   // Menú: los productos se cobran aparte con margen. Parrilla: el honorario ya los incluye, así que se descuentan.
   const charged = (n) => (sel.format === 'menu' || sel.format === 'italian' ? round100(n * markup) : sel.format === 'diet' ? n : 0);
-  const net = (cost) => fee + charged(cost) - cost;
+  const net = (cost) => fee + teamCharge - team.total + charged(cost) - cost;
   return {
-    currency: P.currency, fee, travel,
+    currency: P.currency, fee, travel, team,
     materials: { min: charged(range.min), max: charged(range.max) },
     cost: range,
     net: { best: net(range.min), worst: net(range.max) },
-    total: { min: fee + charged(range.min) + travel, max: fee + charged(range.max) + travel },
+    total: { min: fee + teamCharge + charged(range.min) + travel, max: fee + teamCharge + charged(range.max) + travel },
   };
 }

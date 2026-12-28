@@ -296,7 +296,7 @@ export default function Bookings() {
                 <p className="mute"><strong>Pago en dólares por transferencia:</strong> US$ {b.usd_amount.toLocaleString('es-AR')} (cotización $ {Math.round(b.usd_rate).toLocaleString('es-AR')}){b.status === 'pending' ? ' · esperando la transferencia' : ''}</p>
               )}
               <p className="mute">
-                Honorario {money(q.fee)}{q.discount ? ` (− ${money(q.discount)})` : ''} · Productos {q.materialsIncluded ? 'incluidos' : money(q.materials || 0)} · Traslado {money(q.travel)}
+                Honorario {money(q.chefFee ?? q.fee)}{q.discount ? ` (− ${money(q.discount)})` : ''}{q.team?.helpers > 0 ? ` · ${q.team.helpers} ayudante${q.team.helpers > 1 ? 's' : ''} ${money(q.team.total)} (${q.team.hours} h + Uber + seguro)${q.team.charged ? '' : ' · a tu cargo'}` : ''} · Productos {q.materialsIncluded ? 'incluidos' : money(q.materials || 0)} · Traslado {money(q.travel)}
                 {b.cogs != null && <> · Costo estimado de productos {money(b.cogs)}</>}
               </p>
               <p className="mute">Llegar a las {b.plan.arrival} · duración estimada {hours(b.plan.totalMin)} ({hours(b.plan.leadMin)} de preparación previa)</p>

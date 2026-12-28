@@ -269,6 +269,7 @@ const pricingSchema = z.object({
   kids: z.object({ perDish: z.number().min(0) }).default({ perDish: 28000 }),
   materials: z.object({ markupPct: z.number().min(0).max(200), dietPerPerson: z.number().min(0) }),
   travel: z.object({ perKm: z.number().min(0), minimum: z.number().min(0) }),
+  team: z.object({ soloMax: z.number().int().min(0).max(20), oneMax: z.number().int().min(0).max(20), hourly: z.number().min(0), insurancePerDay: z.number().min(0), charge: z.boolean() }).default({ soloMax: 5, oneMax: 10, hourly: 8000, insurancePerDay: 12000, charge: true }),
   zones: z.array(z.object({ id: z.string().regex(/^[a-z0-9-]{2,40}$/), name: z.string().trim().min(1).max(60), km: z.number().min(0).max(500) })).min(1).max(60),
 });
 // Cotización del dólar para los pagos en USD: automática (oficial) o fijada a mano.
