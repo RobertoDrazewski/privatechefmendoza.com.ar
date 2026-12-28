@@ -62,7 +62,8 @@ function eventDays(e) {
 }
 
 // «Reserved» / «Reservado» es una reserva real; «Not available» / «No disponible» es un bloqueo del anfitrión.
-// Los bloqueos pueden ser el eco de lo que publicamos nosotros, así que por defecto no se importan (ICAL_IMPORT_BLOCKS=1 para hacerlo).
+// Los bloqueos del anfitrión en Airbnb también cierran el día en la web. Si Airbnb devuelve el eco de un bloqueo nuestro,
+// se libera solo cuando Airbnb actualiza su calendario (ICAL_IMPORT_BLOCKS=0 para no importarlos).
 const isBlock = (summary = '') => /not available|no disponible|blocked|bloquead/i.test(summary);
 
 async function pull(source) {

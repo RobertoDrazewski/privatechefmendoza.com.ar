@@ -39,7 +39,7 @@ export const env = {
     .map((s) => { const i = s.indexOf('|'); return i > 0 ? { name: s.slice(0, i).trim(), url: s.slice(i + 1).trim() } : { name: 'calendario', url: s }; })
     .filter((s) => /^https:\/\//.test(s.url)),
   // 1 = los días «No disponible» del calendario importado también bloquean la web (por defecto solo las reservas).
-  icalImportBlocks: process.env.ICAL_IMPORT_BLOCKS === '1',
+  icalImportBlocks: process.env.ICAL_IMPORT_BLOCKS !== '0',
   // Escritura en Google Calendar (el que Airbnb Services ya tiene conectado): id del calendario y JSON de la cuenta de servicio (o ese JSON en base64).
   googleCalendarId: process.env.GOOGLE_CALENDAR_ID || '',
   googleServiceAccount: process.env.GOOGLE_SERVICE_ACCOUNT_JSON || '',
