@@ -1,16 +1,16 @@
-import { LIMITS, addDays, toISO } from '../../../shared/constants.js';
+import { LIMITS, addDays, noticeDaysFor, toISO } from '../../../shared/constants.js';
 import { store } from '../db.js';
 
 const HOLD_MS = 30 * 60 * 1000;
 export const newHold = () => Date.now() + HOLD_MS;
 
 /** Valida fecha y disponibilidad. La estación no limita la fecha: el menú toma la de la fecha elegida. Devuelve un código de error o null. */
-export function bookingError(date, _selection, ignoreCode) {
+export function bookingError(date, selection, ignoreCode) {
   const [y, m, d] = date.split('-').map(Number);
   if (toISO(new Date(y, m - 1, d)) !== date) return 'date';
 
   const today = new Date();
-  const min = toISO(addDays(today, LIMITS.minNoticeDays));
+  const min = toISO(addDays(today, noticeDaysFor(selection?.persons)));
   const max = toISO(new Date(today.getFullYear(), today.getMonth() + LIMITS.monthsAhead, today.getDate()));
   if (date < min || date > max) return 'date';
 

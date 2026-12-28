@@ -1,6 +1,8 @@
 export const BRAND = 'Private Chef Robert Drążewski Abad';
 
-export const LIMITS = { menuMax: 5, italianMin: 2, italianMax: 8, grillMax: 20, kidsMax: 10, beersMax: 24, minNoticeDays: 3, monthsAhead: 6 };
+export const LIMITS = { menuMax: 5, italianMin: 2, italianMax: 8, grillMax: 20, kidsMax: 10, beersMax: 24, minNoticeDays: 3, bigGroupMin: 6, bigGroupNoticeDays: 7, monthsAhead: 6 };
+/** Días mínimos de aviso: los grupos de 6 o más necesitan una semana para programar al equipo. */
+export const noticeDaysFor = (persons) => (Number(persons) >= LIMITS.bigGroupMin ? LIMITS.bigGroupNoticeDays : LIMITS.minNoticeDays);
 export const FORMATS = ['menu', 'italian', 'grill', 'diet', 'fridge'];
 export const LINES = ['vegano', 'vegetariano', 'carne', 'pescado'];
 export const DESSERTS = ['vegano', 'lactosa', 'gluten', 'full'];

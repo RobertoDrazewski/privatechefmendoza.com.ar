@@ -2,7 +2,7 @@ import { useMemo, useReducer } from 'react';
 import { WINE_MAX, WINE_TOTAL_MAX } from '@shared/wines.js';
 import { BEER_MAX, BEER_TOTAL_MAX } from '@shared/beers.js';
 import { KIDS_KEYS } from '@shared/kids.js';
-import { FORMATS, LIMITS, TIME_RE, personsMax, personsMin, seasonOf, sum, toISO, validateSelection } from '@shared/constants.js';
+import { FORMATS, LIMITS, TIME_RE, addDays, personsMax, personsMin, noticeDaysFor, seasonOf, sum, toISO, validateSelection } from '@shared/constants.js';
 
 export const STEPS = ['who', 'format', 'choose', 'date', 'details', 'pay'];
 export const STEP_ICONS = { who: 'users', format: 'hat', choose: 'list', date: 'calendar', details: 'pin', pay: 'card' };
@@ -42,7 +42,9 @@ function reducer(s, a) {
       let format = s.format;
       if (a.value > LIMITS.menuMax) format = format === 'menu' ? 'grill' : format === 'grill' ? 'grill' : format === 'italian' && a.value <= LIMITS.italianMax ? 'italian' : '';
       if (format === 'italian' && a.value < LIMITS.italianMin) format = '';
-      return { ...s, persons: a.value, starters: {}, lines: {}, desserts: {}, format };
+      // Con 6 o más comensales hace falta una semana de aviso: si la fecha ya elegida queda corta, se vuelve a elegir.
+      const tooSoon = s.date && s.date < toISO(addDays(new Date(), noticeDaysFor(a.value)));
+      return { ...s, persons: a.value, starters: {}, lines: {}, desserts: {}, format, ...(tooSoon ? { date: '', slot: '' } : {}) };
     }
     case 'format':
       return withDateSeason({ ...s, format: a.value });

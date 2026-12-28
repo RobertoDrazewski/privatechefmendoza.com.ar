@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { LIMITS, addDays, seasonOf, toISO } from '@shared/constants.js';
+import { LIMITS, addDays, noticeDaysFor, seasonOf, toISO } from '@shared/constants.js';
 import { useT } from '../../i18n/index.jsx';
 import { api } from '../../lib/api.js';
 import Icon from '../Icon.jsx';
@@ -17,13 +17,14 @@ export default function StepDate({ b }) {
   const [hh, mm] = (s.slot || ':').split(':');
   const setTime = (h, m) => dispatch({ type: 'patch', patch: { slot: `${h}:${m}` } });
 
+  const notice = noticeDaysFor(s.persons);
   const { min, max } = useMemo(() => {
     const now = new Date();
     return {
-      min: toISO(addDays(now, LIMITS.minNoticeDays)),
+      min: toISO(addDays(now, notice)),
       max: toISO(new Date(now.getFullYear(), now.getMonth() + LIMITS.monthsAhead, now.getDate())),
     };
-  }, []);
+  }, [notice]);
 
   const [cursor, setCursor] = useState(() => {
     const d = new Date(`${s.date || min}T00:00`);
@@ -41,7 +42,7 @@ export default function StepDate({ b }) {
   return (
     <>
       <h2>{t('date.title')}</h2>
-      <p className="note">{t('date.min', { n: LIMITS.minNoticeDays })}</p>
+      <p className="note">{t('date.min', { n: notice })}</p>
       <Calendar
         cursor={cursor} onCursor={setCursor} taken={taken} min={min} max={max} value={s.date}
         onPick={(date) => dispatch({ type: 'patch', patch: { date, slot: '', season: seasonOf(date) } })}
